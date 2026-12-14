@@ -4,7 +4,7 @@ import { asset } from "@/lib/asset";
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 import { about, departments } from "@/content/report";
-import { departmentIcons } from "../Icons";
+import { audienceIcons, departmentIcons } from "../Icons";
 import { Reveal } from "../motion";
 
 /** يبرز «قطاع النمو» داخل جملة التعريف من دون تغيير صياغتها. */
@@ -68,6 +68,27 @@ export function DepartmentsHub() {
           </Reveal>
           <Reveal delay={0.15}>
             <p className="sector__role">{about.role}</p>
+          </Reveal>
+
+          {/* من يخدمهم القطاع: قائمة مختصرة ضمن التمهيد */}
+          <Reveal delay={0.2} className="serve">
+            <h3 className="serve__title">{about.audienceHeading}</h3>
+            <ul className="serve__list">
+              {about.audiences.map((a) => {
+                const Icon = audienceIcons[a.icon];
+                return (
+                  <li key={a.id} className="serve__item">
+                    <span className="serve__icon" aria-hidden="true">
+                      <Icon />
+                    </span>
+                    <span className="serve__text">
+                      <span className="serve__name">{a.name}</span>
+                      <span className="serve__detail">{a.detail}</span>
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
           </Reveal>
         </div>
 
