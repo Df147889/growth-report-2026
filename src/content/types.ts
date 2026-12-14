@@ -87,6 +87,8 @@ export interface Story {
 export interface Achievement {
   id: string;
   figure: string;
+  /** السطر الثاني من العنوان العريض (مثل «في رئاسة الشؤون الدينية»). */
+  kickerSuffix?: string;
   title: string;
   whatWasDone: string;
   result: string;

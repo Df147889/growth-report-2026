@@ -180,7 +180,7 @@ const frontTitle = (page) => page.locator('#growth-stories .scard[data-front="tr
   await page.screenshot({ path: `${SHOTS}/d-10-achievement-card.png` });
 
   // الركيزتان الثانية والثالثة: المؤشرات وقصص النجاح بطريقة الركيزة الأولى، بلا «مشهد عام» حتى تصل بياناته
-  for (const [id, kpis, cards, lastTitle] of [["enablement", 4, "05", "إطلاق خدمة التقييم الفني"], ["satisfaction", 4, "07", "تمديد مدة الترخيص وتيسير فتح المكاتب"]]) {
+  for (const [id, kpis, cards, lastTitle] of [["enablement", 4, "05", "إطلاق خدمة التقييم الفني"], ["satisfaction", 4, "07", "تيسير إجراءات الترخيص للكيانات"]]) {
     await page.locator(`.rail a[href="#${id}"]`).click();
     await page.waitForTimeout(1600);
     const top = await page.evaluate((i) => document.getElementById(i).getBoundingClientRect().top, id);
