@@ -4179,3 +4179,17 @@ html[dir="rtl"] .tchart__bar{border-radius:4px 0 0 4px}
   .gsnap__trio .cchart__plot{flex:1;display:flex;flex-direction:column}
   .gsnap__trio .cchart__rows{flex:1;align-content:space-evenly}
 }
+
+/* الفهرس الجانبي: يتسع عند المرور أو التركيز فيظهر اسم كل قسم بجانب أيقونته، فوق المحتوى دون إزاحته */
+.rail{transition:width .28s var(--ease-out),box-shadow .28s}
+.rail:hover,.rail:focus-within{width:232px;align-items:stretch;box-shadow:0 24px 60px -16px rgba(0,0,0,.55)}
+.rail:hover .rail__mark,.rail:focus-within .rail__mark{margin-inline:6px}
+.rail:hover .toc,.rail:focus-within .toc,.rail:hover .toc__item,.rail:focus-within .toc__item{justify-items:stretch}
+.rail:hover .toc__link,.rail:focus-within .toc__link{display:flex;align-items:center;justify-content:flex-start;gap:12px;width:100%;padding-inline:10px}
+.rail:hover .toc__sub,.rail:focus-within .toc__sub{width:100%;justify-items:stretch;padding:4px}
+.rail:hover .toc__sublink,.rail:focus-within .toc__sublink{display:flex;align-items:center;justify-content:flex-start;gap:10px;width:100%;padding-inline:8px}
+.rail:hover .toc__label,.rail:focus-within .toc__label{position:static;opacity:1;transform:none;padding:0;background:none;box-shadow:none;color:inherit;font-size:.86rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rail:hover .toc__sublink .toc__label,.rail:focus-within .toc__sublink .toc__label{font-size:.8rem;font-weight:600}
+.rail .toc__icon{flex:none}
+@media (prefers-reduced-motion:reduce){.rail{transition:none}}
+.rail:hover,.rail:focus-within{background:#202B45;backdrop-filter:none}
