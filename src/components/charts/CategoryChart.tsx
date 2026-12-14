@@ -1,9 +1,9 @@
 "use client";
 
-import { useMemo, useRef, type ComponentType, type SVGProps } from "react";
+import { useMemo, useState, type ComponentType, type SVGProps } from "react";
 import type { CategoryShares } from "@/content/types";
 import { IconBook, IconBusiness, IconCoins, IconHome } from "../Icons";
-import { ChartHead, ChartTip, useChartTip, YEAR_COLORS } from "./ChartTip";
+import { ChartHead, YEAR_COLORS } from "./ChartTip";
 
 type P = SVGProps<SVGSVGElement>;
 const base = { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.7, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true, focusable: false };
@@ -62,57 +62,51 @@ const CATEGORY_ICONS: Record<string, ComponentType<P>> = {
 
 const fmt = new Intl.NumberFormat("en-US");
 
-/** التوزيع حسب تصنيف الكيان: بطاقة لكل تصنيف بأيقونته وعدد كيانات أحدث سنة، والمرور يعرض عدد السنتين. */
+/** التوزيع حسب تصنيف الكيان: بطاقة لكل تصنيف بأيقونته وعدد كيانات أحدث سنة؛ المرور أو اللمس يُبرز البطاقة ويعرض عدد السنتين داخلها. */
 export function CategoryChart({ data, id }: { data: CategoryShares; id: string }) {
-  const boxRef = useRef<HTMLDivElement>(null);
-  const { tip, showAtElement, hide } = useChartTip(boxRef);
+  const [active, setActive] = useState<string | null>(null);
   const last = data.years[data.years.length - 1];
   const cards = useMemo(() => [...data.items].sort((a, b) => b.counts[last] - a.counts[last]), [data.items, last]);
-
-  const content = (d: CategoryShares["items"][number]) => ({
-    key: d.name,
-    title: d.name,
-    rows: data.years.map((y) => ({ label: y, value: fmt.format(d.counts[y]), color: YEAR_COLORS[y] })),
-  });
 
   return (
     <figure className="gcard catcards" aria-labelledby={id}>
       <ChartHead id={id} title={data.title} />
-      <div className="catcards__plot" ref={boxRef}>
-        <ul className="catcards__list">
-          {cards.map((d) => {
-            const Icon = CATEGORY_ICONS[d.name] ?? IconHeartHand;
-            const active = tip?.key === d.name;
-            return (
-              <li key={d.name} className={`catcard ${active ? "is-active" : ""} ${tip && !active ? "is-dim" : ""}`}>
-                <div
-                  className="catcard__hit"
-                  tabIndex={0}
-                  aria-label={`${d.name}: ${data.years.map((y) => `${y} ${fmt.format(d.counts[y])}`).join("، ")}`}
-                  onPointerEnter={(e) => e.pointerType === "mouse" && showAtElement(e.currentTarget, content(d))}
-                  onPointerLeave={(e) => e.pointerType === "mouse" && hide()}
-                  onPointerUp={(e) => {
-                    if (e.pointerType === "mouse") return;
-                    if (active) hide();
-                    else showAtElement(e.currentTarget, content(d));
-                  }}
-                  onFocus={(e) => {
-                    if (e.currentTarget.matches(":focus-visible")) showAtElement(e.currentTarget, content(d));
-                  }}
-                  onBlur={hide}
-                >
-                  <span className="catcard__icon" aria-hidden="true">
-                    <Icon width={22} height={22} />
-                  </span>
-                  <span className="catcard__count num">{fmt.format(d.counts[last])}</span>
-                  <span className="catcard__name">{d.name}</span>
-                </div>
-              </li>
-            );
-          })}
-        </ul>
-        <ChartTip tip={tip} />
-      </div>
+      <ul className="catcards__list">
+        {cards.map((d) => {
+          const Icon = CATEGORY_ICONS[d.name] ?? IconHeartHand;
+          const on = active === d.name;
+          return (
+            <li key={d.name} className={`catcard ${on ? "is-active" : ""}`}>
+              <div
+                className="catcard__hit"
+                tabIndex={0}
+                aria-label={`${d.name}: ${data.years.map((y) => `${y} ${fmt.format(d.counts[y])}`).join("، ")}`}
+                onPointerEnter={(e) => e.pointerType === "mouse" && setActive(d.name)}
+                onPointerLeave={(e) => e.pointerType === "mouse" && setActive((v) => (v === d.name ? null : v))}
+                onPointerUp={(e) => e.pointerType !== "mouse" && setActive((v) => (v === d.name ? null : d.name))}
+                onFocus={() => setActive(d.name)}
+                onBlur={() => setActive((v) => (v === d.name ? null : v))}
+              >
+                <span className="catcard__icon" aria-hidden="true">
+                  <Icon width={22} height={22} />
+                </span>
+                <span className="catcard__count num">{fmt.format(d.counts[last])}</span>
+                <span className="catcard__name">{d.name}</span>
+                {/* عدد السنتين: يظهر عند إبراز البطاقة */}
+                <span className="catcard__years" aria-hidden="true">
+                  {data.years.map((y) => (
+                    <span key={y} className="catcard__year">
+                      <span className="catcard__key" style={{ background: YEAR_COLORS[y] }} />
+                      <span className="num">{y}</span>
+                      <b className="num">{fmt.format(d.counts[y])}</b>
+                    </span>
+                  ))}
+                </span>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
     </figure>
   );
 }
