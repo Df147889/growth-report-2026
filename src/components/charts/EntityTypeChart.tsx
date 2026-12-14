@@ -10,10 +10,8 @@ const fmt = new Intl.NumberFormat("en-US");
 const pctFmt = new Intl.NumberFormat("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 /** ألوان أنواع الكيانات: من الكحلي إلى الأزرق الفاتح (ثابتة لكل نوع في الدائرتين). */
 const TYPE_COLORS = ["#202B45", "#6F93B8", "#B8D0E3", "#69B2B0"];
-/** لون العدد فوق كل شريحة بما يقرأ عليها. */
-const LABEL_INK = ["#FFFFFF", "#FFFFFF", "#202B45", "#202B45"];
-/** الشرائح الأصغر من هذه النسبة لا تتسع لعددها: يظهر عند المرور فقط. */
-const MIN_LABEL_PCT = 4;
+/** الأعداد خارج الحلقة بجانب شرائحها، حتى تُقرأ كلها بوضوح مهما صغرت الشريحة. */
+const LABEL_R = 66;
 
 type Item = EntityTypeGrowth["items"][number];
 
@@ -107,17 +105,16 @@ export function EntityTypeChart({ data, id }: { data: EntityTypeGrowth; id: stri
                         const pct = share(d, key);
                         const mid = acc + pct / 2;
                         acc += pct;
-                        if (pct < MIN_LABEL_PCT) return null;
                         const ang = ((mid * 3.6 - 90) * Math.PI) / 180;
+                        const cos = Math.cos(ang);
                         return (
                           <text
                             key={d.name}
-                            x={60 + 46 * Math.cos(ang)}
-                            y={60 + 46 * Math.sin(ang)}
+                            x={60 + LABEL_R * cos}
+                            y={60 + LABEL_R * Math.sin(ang)}
                             className="pie__seg-label num"
-                            textAnchor="middle"
+                            textAnchor={cos > 0.35 ? "start" : cos < -0.35 ? "end" : "middle"}
                             dominantBaseline="central"
-                            fill={LABEL_INK[i]}
                             opacity={active && active !== d.name ? 0.35 : 1}
                           >
                             {fmt.format(d[key])}
@@ -161,7 +158,6 @@ export function EntityTypeChart({ data, id }: { data: EntityTypeGrowth; id: stri
             >
               <span className="pie__swatch" style={{ background: TYPE_COLORS[i] }} aria-hidden="true" />
               {d.name}
-              <span className="pie__key-num num">{fmt.format(d.current)}</span>
             </li>
           ))}
         </ul>

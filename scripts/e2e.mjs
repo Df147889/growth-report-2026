@@ -129,13 +129,13 @@ const frontTitle = (page) => page.locator('.scard[data-front="true"] .scard__tit
   await scrollTo(page, ".gsnap__pair");
   await page.waitForTimeout(800);
   const totals = await page.locator(".pie__total").allInnerTexts();
-  check("المجموع في الدائرة وأربعة أنواع بلا شارة النمو", totals.join(",") === "8,415" && (await page.locator(".pie__growth").count()) === 0 && (await page.locator(".pie__key").count()) === 4 && (await page.locator(".pie__key").nth(3).innerText()).includes("26"), totals.join(","));
+  check("المجموع في الدائرة وأربعة أنواع بلا شارة النمو", totals.join(",") === "8,415" && (await page.locator(".pie__growth").count()) === 0 && (await page.locator(".pie__key").count()) === 4 && !(await page.locator(".pie__legend").innerText()).match(/\d/), totals.join(","));
   await page.locator(".pie__key").nth(1).hover();
   await page.waitForTimeout(300);
   check("المرور على نوع يبرزه في الدائرة", (await page.locator(".pie__key.is-dim").count()) === 3);
   await page.locator(".pie__seg").nth(0).hover({ position: { x: 3, y: 3 }, force: true }).catch(() => {});
   const segLabels = await page.locator(".pie__seg-label").allTextContents();
-  check("أعداد 2026 على الشرائح، ولا جدول", segLabels.join(",") === "6,416,1,277,696" && (await page.locator(".pie__table").count()) === 0, segLabels.join(","));
+  check("أعداد 2026 على الشرائح، ولا جدول", segLabels.join(",") === "6,416,1,277,696,26" && (await page.locator(".pie__table").count()) === 0, segLabels.join(","));
   await page.mouse.move(5, 5);
   check("حُذفت شارة 2026 من الدائرة", (await page.locator(".pie__year").count()) === 0);
   const firstCard = await page.locator(".catcard").first().innerText();

@@ -4222,3 +4222,25 @@ html[dir="rtl"] .tchart__bar{border-radius:4px 0 0 4px}
   .gsnap__trio .pie__ring{width:min(320px,100%)}
   .gsnap__trio .pie__seg-label{font-size:5.5px}
 }
+
+/* الدائرة: الأعداد خارج الحلقة، ومفتاح في صف واحد، وبطاقة أضيق */
+.pie__seg-label,.gsnap__trio .pie__seg-label{font-size:8px;font-weight:700;fill:var(--navy)}
+.gsnap__trio .pie__ring{width:min(230px,100%);margin:34px auto 30px}
+.pie__legend{flex-wrap:nowrap;gap:var(--s-3)}
+.pie__key{font-size:.78rem;white-space:nowrap}
+@media (max-width:420px){.pie__legend{flex-wrap:wrap}}
+
+/* الخريطة أعرض وأقل ارتفاعًا: العنوان والرقم بجانب الخريطة */
+@media (min-width:1000px){
+  .gsnap__pair.gsnap__trio{grid-template-columns:minmax(0,1.75fr) minmax(0,.75fr)}
+  .gmap{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:start;column-gap:var(--s-4)}
+  .gmap>.gcard__head{grid-column:1;grid-row:1}
+  .gmap>.gsnap__hero{grid-column:1;grid-row:2}
+  .gmap>.gmap__stage{grid-column:2;grid-row:1 / span 3;width:100%;max-width:520px;justify-self:center}
+}
+@media (min-width:1000px){
+  .gsnap__pair.gsnap__trio{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+  .gmap{grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr)}
+  .gsnap__trio .pie__one{width:100%}
+  .gsnap__trio .pie__ring{width:min(220px,100%)}
+}
