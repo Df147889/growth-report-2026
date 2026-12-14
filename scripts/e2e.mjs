@@ -60,7 +60,7 @@ const frontTitle = (page) => page.locator('.scard[data-front="true"] .scard__tit
   await page.getByRole("link", { name: "استكشف التقرير" }).click();
   await page.waitForTimeout(1500);
   const aboutTop = await page.evaluate(() => document.querySelector("#about").getBoundingClientRect().top);
-  check("زر «استكشف التقرير» ينقل إلى التعريف", aboutTop >= -5 && aboutTop < 80, `top=${aboutTop}`);
+  check("زر «استكشف التقرير» ينقل إلى التعريف", aboutTop >= -5 && aboutTop < 140, `top=${aboutTop}`);
   check("الفهرس الجانبي يظهر بعد الغلاف", (await page.locator(".rail").getAttribute("data-hidden")) === "false");
   const cur = await page.locator('.rail .toc__link[aria-current="true"]').textContent();
   check("الفهرس يبرز القسم الحالي", cur?.includes("قطاع النمو"), cur ?? "");
@@ -83,9 +83,12 @@ const frontTitle = (page) => page.locator('.scard[data-front="true"] .scard__tit
   await page.locator('.rail a[href="#growth"]').click();
   await page.waitForTimeout(1500);
   const growthTop = await page.evaluate(() => document.querySelector("#growth").getBoundingClientRect().top);
-  check("الفهرس ينقل إلى فصل «النمو والتوسع»", growthTop >= -5 && growthTop < 80, `top=${growthTop}`);
+  check("الفهرس ينقل إلى فصل «النمو والتوسع»", growthTop >= -5 && growthTop < 140, `top=${growthTop}`);
   const subs = await page.locator(".rail .toc__sublink").count();
   check("الفهرس يعرض أقسام الفصل الفرعية", subs === 3, `subs=${subs}`);
+  const bar = await page.evaluate(() => { const r = document.querySelector(".rail").getBoundingClientRect(); const m = document.querySelector("main") || document.body; return { top: r.top, h: r.height, mid: Math.abs((r.left + r.right) / 2 - innerWidth / 2), pad: parseFloat(getComputedStyle(document.querySelector(".folders") || m).paddingInlineStart) }; });
+  check("الفهرس شريط علوي في منتصف الصفحة", bar.top < 30 && bar.h < 70 && bar.mid < 4, JSON.stringify(bar));
+  check("المحتوى لا يُدفع جانبيًا", bar.pad <= 24, JSON.stringify(bar));
   await page.screenshot({ path: `${SHOTS}/d-04-opener.png` });
 
   // المشهد العام: المقدمة والرقم الرئيسي والرسوم
