@@ -1,0 +1,174 @@
+"use client";
+
+import { AnimatePresence, motion, useReducedMotion, type PanInfo } from "motion/react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import type { Story } from "@/content/types";
+import { IconArrowLeft, IconArrowRight } from "../Icons";
+import { Media } from "../Media";
+import { SectionHead } from "../SectionHead";
+
+const SWIPE = 70;
+
+/**
+ * قصص النجاح كبطاقات متراكبة: البطاقة الحالية في الأمام، وحواف التالية خلفها.
+ * التنقل بالأزرار أو لوحة المفاتيح أو السحب الأفقي. كل بطاقة تعرض القصة كاملة مع صورتها.
+ */
+export function StoryStack({ stories, sectionId, pillarName }: { stories: Story[]; sectionId: string; pillarName: string }) {
+  const [index, setIndex] = useState(0);
+  const [dir, setDir] = useState(1);
+  const deckRef = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+  const n = stories.length;
+
+  const go = useCallback(
+    (to: number) => {
+      const next = Math.max(0, Math.min(n - 1, to));
+      if (next === index) return;
+      setDir(next > index ? 1 : -1);
+      setIndex(next);
+    },
+    [index, n],
+  );
+
+  // ارتفاع المجموعة يتبع أطول بطاقة حتى لا يقفز المحتوى أسفلها
+  useEffect(() => {
+    const deck = deckRef.current;
+    if (!deck) return;
+    const measure = () => {
+      const h = Math.max(...Array.from(deck.querySelectorAll<HTMLElement>(".scard")).map((c) => c.offsetHeight));
+      deck.style.setProperty("--stack-h", `${h}px`);
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    deck.querySelectorAll(".scard").forEach((c) => ro.observe(c));
+    return () => ro.disconnect();
+  }, [index]);
+
+  const onDragEnd = (_: unknown, info: PanInfo) => {
+    // في الواجهة العربية: السحب لليسار = التالي، ولليمين = السابق
+    if (info.offset.x < -SWIPE || info.velocity.x < -500) go(index + 1);
+    else if (info.offset.x > SWIPE || info.velocity.x > 500) go(index - 1);
+  };
+
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      go(index + 1);
+    } else if (e.key === "ArrowRight") {
+      e.preventDefault();
+      go(index - 1);
+    }
+  };
+
+  const visible = stories.slice(index, index + 3);
+
+  return (
+    <section id={sectionId} className="scene scene--dark stories" aria-labelledby={`${sectionId}-title`}>
+      <div className="container">
+        <SectionHead
+          id={`${sectionId}-title`}
+          kicker={pillarName}
+          title="قصص النجاح"
+          aside={
+            <div className="stories__controls">
+              <button type="button" className="arrow-btn arrow-btn--glass" onClick={() => go(index - 1)} disabled={index === 0} aria-label="القصة السابقة">
+                <IconArrowRight width={20} height={20} />
+              </button>
+              <span className="stories__counter num" aria-live="polite">
+                {String(index + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}
+              </span>
+              <button type="button" className="arrow-btn arrow-btn--glass" onClick={() => go(index + 1)} disabled={index === n - 1} aria-label="القصة التالية">
+                <IconArrowLeft width={20} height={20} />
+              </button>
+            </div>
+          }
+        />
+
+        <div className="stories__layout">
+          <ol className="stories__index" aria-label="قائمة القصص">
+            {stories.map((s, i) => (
+              <li key={s.id}>
+                <button type="button" aria-current={i === index} onClick={() => go(i)}>
+                  <span className="stories__idx num">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="stories__idx-title">{s.title}</span>
+                  <span className="stories__idx-bar" aria-hidden="true" />
+                </button>
+              </li>
+            ))}
+          </ol>
+
+          <div className="stack" role="region" aria-roledescription="مجموعة بطاقات" aria-label="قصص النجاح" onKeyDown={onKeyDown}>
+            <div className="stack__deck" ref={deckRef}>
+              <AnimatePresence initial={false} custom={dir}>
+                {visible
+                  .map((s, depth) => {
+                    const front = depth === 0;
+                    return (
+                      <motion.article
+                        key={s.id}
+                        className="scard"
+                        data-front={front}
+                        aria-hidden={!front}
+                        inert={!front}
+                        aria-roledescription="بطاقة"
+                        aria-label={`${index + depth + 1} من ${n}: ${s.title}`}
+                        custom={dir}
+                        style={{ zIndex: 10 - depth }}
+                        initial={reduce ? false : { opacity: 0, x: -60, scale: 0.92 }}
+                        animate={{
+                          opacity: depth > 1 ? 0.5 : depth === 1 ? 0.8 : 1,
+                          x: -depth * 34,
+                          y: depth * 14,
+                          scale: 1 - depth * 0.06,
+                          rotate: 0,
+                        }}
+                        variants={{
+                          exit: (d: number) =>
+                            reduce || d < 0
+                              ? { opacity: 0, scale: 0.9, transition: { duration: 0.25 } }
+                              : { x: -420, opacity: 0, rotate: -5, transition: { duration: 0.4 } },
+                        }}
+                        exit="exit"
+                        transition={{ type: "spring", stiffness: 240, damping: 28 }}
+                        drag={front && n > 1 ? "x" : false}
+                        dragConstraints={{ left: 0, right: 0 }}
+                        dragElastic={0.6}
+                        onDragEnd={front ? onDragEnd : undefined}
+                      >
+                        <div className="scard__text">
+                          <span className="scard__n num">{String(index + depth + 1).padStart(2, "0")}</span>
+                          <p className="scard__kicker">
+                            {s.kicker}
+                            {s.kickerSuffix ? <small> {s.kickerSuffix}</small> : null}
+                          </p>
+                          <h3 className="scard__title">{s.title}</h3>
+                          {/* القصة كاملة على البطاقة: ما الذي تم، والنتيجة، والإدارة */}
+                          <div className="scard__block">
+                            <h4 className="scard__h">ما الذي تم</h4>
+                            <p className="scard__p">{s.whatWasDone}</p>
+                          </div>
+                          <div className="scard__block scard__block--result">
+                            <h4 className="scard__h">النتيجة</h4>
+                            <p className="scard__p">{s.result}</p>
+                          </div>
+                          <span className="scard__dept">
+                            الإدارة: <b>{s.department}</b>
+                          </span>
+                        </div>
+                        <div className="scard__media">
+                          <Media id={s.media} sizes="(min-width: 1000px) 420px, 90vw" />
+                        </div>
+                      </motion.article>
+                    );
+                  })
+                  .reverse()}
+              </AnimatePresence>
+            </div>
+            <p className="stack__hint">اسحب البطاقة أو استخدم الأسهم للتنقل بين القصص</p>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  );
+}

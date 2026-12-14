@@ -1,0 +1,224 @@
+/**
+ * أنواع بيانات التقرير. المكوّنات تقرأ من هذه البنية فقط،
+ * فإضافة الركيزتين الثانية والثالثة تكون بتعبئة كائن Pillar جديد من دون تعديل المكوّنات.
+ */
+
+/** مرجع الصورة أو الفيديو في سجل الوسائط src/content/media.ts */
+export type MediaId = string;
+
+export type MediaFit = "cover" | "contain";
+
+export interface MediaItem {
+  id: MediaId;
+  /** image (افتراضي) أو video. */
+  kind?: "image" | "video";
+  /** مسار الملف داخل public. اتركه null لإظهار عنصر نائب منسجم مع الهوية. */
+  src: string | null;
+  /** للفيديو: صورة تظهر قبل التشغيل وعند تفضيل تقليل الحركة. */
+  poster?: string | null;
+  alt: string;
+  /** cover = قصّ لملء الإطار، contain = عرض الصورة كاملة (للوثائق ولقطات الشاشة). */
+  fit: MediaFit;
+  /** نقطة التركيز عند القص، بصيغة CSS object-position مثل "50% 30%". */
+  focus?: string;
+  /** نسبة الإطار المقترحة، مثل "16 / 9". */
+  ratio: string;
+  /** صورة مؤقتة غير معتمدة: تُعلَّم في الواجهة ولا تُعد توثيقًا للمنجز. */
+  temporary?: boolean;
+  /** وصف موضع الصورة لمن يستبدلها. */
+  slot: string;
+}
+
+/** طبيعة الرقم: تراكمي حتى تاريخ، أو خاص بفترة. */
+export type Period =
+  | { kind: "cumulative"; label: string }
+  | { kind: "period"; label: string };
+
+export interface Source {
+  /** رقم الشريحة في ملف التقرير (pptx). */
+  slide: number;
+  note?: string;
+}
+
+export interface YearComparison {
+  id: string;
+  label: string;
+  current: { year: string; value: number; display: string };
+  previous: { year: string; value: number; display: string };
+  unit: "count" | "percent";
+  period: Period;
+  source: Source;
+}
+
+export interface Indicator {
+  id: string;
+  label: string;
+  value: number;
+  display: string;
+  unit: "count" | "percent";
+  /** null عندما لا يتوفر مستهدف معتمد في التقرير (لا يُعرض شريط المقارنة). */
+  target: { value: number; display: string } | null;
+  /** الانحراف عن المستهدف كما ورد في التقرير. */
+  reportedDeviation?: string;
+  /** نسبة اختلاف تُعرض كما كُتبت (مثل "00%") حين لا يتوفر الرقم بعد، مع اتجاه السهم. */
+  deviationDisplay?: { text: string; dir: "up" | "down" | "same" };
+  period: Period;
+  source: Source;
+}
+
+export interface Story {
+  id: string;
+  /** العنوان العريض كما في الشريحة (مثل «مقر إقليمي»). */
+  kicker: string;
+  /** إضافة صغيرة بجانب العنوان العريض (مثل «في الرياض»). */
+  kickerSuffix?: string;
+  title: string;
+  whatWasDone: string;
+  result: string;
+  department: string;
+  media: MediaId;
+  source: Source;
+}
+
+export interface Achievement {
+  id: string;
+  figure: string;
+  title: string;
+  whatWasDone: string;
+  result: string;
+  department: string;
+  media?: MediaId;
+  source: Source;
+}
+
+export interface RegionDatum {
+  iso: string;
+  name: string;
+  /** قيمة السنة الحالية. */
+  count: number;
+  /** قيمة السنة الماضية. null = غير متوفرة بعد (يظهر «بانتظار البيانات» ولا يُرسم سهم). */
+  previous: number | null;
+  /** صورة المنطقة في التلميح. */
+  media: MediaId;
+}
+
+export interface RegionDataset {
+  id: string;
+  title: string;
+  entityType: string;
+  period: Period;
+  currentYear: string;
+  previousYear: string;
+  total: number;
+  regions: RegionDatum[];
+  source: Source;
+  /** خطوات القراءة المصاحبة للخريطة المثبتة. highlight = رموز ISO المراد إبرازها. */
+  steps: { id: string; text: string; highlight: string[] }[];
+}
+
+/** نسبة جاهزة للعرض كما وردت في البيانات (مثل "+25.95%"). */
+export interface Percent {
+  value: number;
+  display: string;
+}
+
+/** الرسم الأول: أعداد الكيانات حسب النوع في كل سنة (دائرتان). */
+export interface EntityTypeGrowth {
+  title: string;
+  description?: string;
+  source: string;
+  previousYear: string;
+  currentYear: string;
+  /** تسمية المجموع في وسط كل دائرة. */
+  totalLabel: string;
+  /** تسمية الإضافات في تفاصيل الرسم. */
+  addedLabel: string;
+  /** عبارة النمو بجانب دائرة السنة الحالية. */
+  growthNote?: string;
+  /** previous = رصيد 2025، current = رصيد 2026 التراكمي، added = إضافات 2026. */
+  items: { name: string; previous: number; added: number; current: number }[];
+}
+
+/** الخريطة: نسبة نمو رصيد الكيانات في كل منطقة. */
+export interface RegionGrowth {
+  title: string;
+  /** عنوان مفتاح الألوان. */
+  legendTitle: string;
+  note: string;
+  source: string;
+  /** نص قائمة اختيار المنطقة على الجوال. */
+  pickLabel: string;
+  previousYear: string;
+  currentYear: string;
+  /** previous/current: عدد الكيانات في المنطقة لكل سنة. null = غير متوفر (لا يُعرض). */
+  items: { iso: string; name: string; growth: Percent; previous: number | null; current: number | null }[];
+}
+
+/** الرسم الأخير: نسب التصنيفات الرئيسية للسنتين معًا (والعدد في التلميح). */
+export interface CategoryShares {
+  title: string;
+  note?: string;
+  source: string;
+  years: string[];
+  items: { name: string; shares: Record<string, Percent>; counts: Record<string, number> }[];
+}
+
+/** «المشهد العام» الخاص بكل ركيزة: يُعرض في بداية فصلها. */
+export interface PillarSnapshot {
+  /** اسم القسم في الفهرس الجانبي فقط. */
+  kicker: string;
+  heading?: string;
+  intro: string;
+  headline?: { value: number; display: string; label: string; period: Period; source?: string };
+  entityTypes?: EntityTypeGrowth;
+  regionGrowth?: RegionGrowth;
+  categories?: CategoryShares;
+  map?: RegionDataset;
+  comparisons?: YearComparison[];
+  distribution?: {
+    title: string;
+    period: Period;
+    items: { name: string; count: number }[];
+    source: Source;
+  };
+}
+
+export interface PillarSummary {
+  id: string;
+  number: string;
+  name: string;
+  question: string;
+  /** التعريف الموجز من شريحة «ركائز قطاع النمو». */
+  definition: string;
+  /** هل فصل الركيزة منشور في هذه المرحلة؟ */
+  available: boolean;
+  /** صورة البطاقة في فاصل الركائز. */
+  media: MediaId;
+}
+
+export interface Pillar extends PillarSummary {
+  opener: {
+    media: MediaId;
+    headline: { indicatorId: string };
+  };
+  snapshot: PillarSnapshot;
+  indicators: {
+    heading: string;
+    intro: string;
+    bullets: { lead: string; rest: string }[];
+    stakeholders: string[];
+    departments: string[];
+    items: Indicator[];
+  };
+  stories: Story[];
+  achievements: Achievement[];
+}
+
+export interface Department {
+  id: string;
+  name: string;
+  role: string;
+  icon: "license" | "enable" | "experience" | "business" | "shield";
+  /** الركائز التي تظهر فيها الإدارة ضمن «الإدارات المساهمة» في التقرير. */
+  pillars: string[];
+}

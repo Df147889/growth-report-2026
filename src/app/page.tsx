@@ -1,0 +1,25 @@
+import { SiteChrome } from "@/components/chrome/SiteChrome";
+import { MotionRoot } from "@/components/motion";
+import { PillarChapter } from "@/components/pillar/PillarChapter";
+import { PillarFolders } from "@/components/pillar/PillarFolders";
+import { About } from "@/components/sections/About";
+import { Cover } from "@/components/sections/Cover";
+import { PillarsDivider } from "@/components/sections/PillarsDivider";
+import { SiteFooter } from "@/components/sections/SiteFooter";
+import { growthPillar } from "@/content/report";
+
+export default function Home() {
+  return (
+    <MotionRoot>
+      <SiteChrome />
+      <Cover />
+      <main id="main" className="main">
+        <About />
+        <PillarsDivider />
+        <PillarFolders chapters={{ [growthPillar.id]: <PillarChapter pillar={growthPillar} /> }} />
+        {/* المرحلة التالية: <PillarChapter pillar={enablementPillar} /> و <PillarChapter pillar={satisfactionPillar} /> */}
+      </main>
+      <SiteFooter />
+    </MotionRoot>
+  );
+}

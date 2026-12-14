@@ -1,0 +1,153 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { pillars } from "@/content/report";
+
+/** ألوان الملفات من دليل الهوية: الكحلي (533C)، والفيروزي (2232C)، والأزرق (7697C). */
+const FOLDER_COLORS = [
+  { bg: "#262B47", ink: "#FFFFFF", soft: "rgba(255,255,255,.78)", accent: "#99BDD3" },
+  { bg: "#69B2B0", ink: "#262B47", soft: "rgba(38,43,71,.82)", accent: "#FFFFFF" },
+  { bg: "#4080AB", ink: "#FFFFFF", soft: "rgba(255,255,255,.84)", accent: "#D9E6EE" },
+];
+
+/**
+ * الركائز الثلاث ملفات مغلقة متراكبة. يُفتح الملف بالنقر على لسانه أو بطاقته،
+ * أو تلقائيًا للركيزة الأولى عند متابعة التمرير بعد الملفات.
+ * لون اللسان يمتد على الملف كاملًا ويحيط بمحتوى الركيزة عند فتحها.
+ */
+export function PillarFolders({ chapters }: { chapters: Record<string, ReactNode> }) {
+  const [openId, setOpenId] = useState<string | null>(null);
+  const [settled, setSettled] = useState<string | null>(null); // اكتمل الفتح: يُرفع القص ليعمل التثبيت داخل الفصل
+  const autoDone = useRef(false);
+  const rootRef = useRef<HTMLElement>(null);
+  const firstOpenable = pillars.find((p) => p.available && chapters[p.id])?.id ?? null;
+
+  const open = useCallback((id: string) => {
+    autoDone.current = true;
+    setOpenId(id);
+  }, []);
+
+  // بعد الفتح يُرفع القص (عند انتهاء الحركة، أو فورًا مع «تقليل الحركة»)
+  useEffect(() => {
+    if (!openId) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const t = window.setTimeout(() => setSettled(openId), reduce ? 0 : 900);
+    return () => window.clearTimeout(t);
+  }, [openId]);
+
+  // فتح من الفهرس أو أي رابط داخلي: يرسل SiteChrome حدث «folder-open» قبل التمرير
+  useEffect(() => {
+    const onOpen = (e: Event) => {
+      const id = (e as CustomEvent<string>).detail;
+      if (id && chapters[id]) open(id);
+    };
+    window.addEventListener("folder-open", onOpen);
+    return () => window.removeEventListener("folder-open", onOpen);
+  }, [chapters, open]);
+
+  // متابعة التمرير بعد الملفات تفتح الركيزة الأولى
+  useEffect(() => {
+    if (!firstOpenable) return;
+    let lastY = window.scrollY;
+    const tryOpen = () => {
+      if (autoDone.current || openId) return;
+      const el = rootRef.current;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      // يُفتح بعد أن يرى القارئ الملفات كاملة ويتابع التمرير بعدها
+      if (r.bottom < window.innerHeight * 0.8) open(firstOpenable);
+    };
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (y > lastY) tryOpen();
+      lastY = y;
+    };
+    const onWheel = (e: WheelEvent) => {
+      if (e.deltaY <= 0 || autoDone.current || openId) return;
+      const el = rootRef.current;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      if (atBottom && r.top < window.innerHeight * 0.5) open(firstOpenable);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("wheel", onWheel, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("wheel", onWheel);
+    };
+  }, [firstOpenable, openId, open]);
+
+  return (
+    <section ref={rootRef} id="folders" className={`folders ${openId ? "has-open" : ""}`} aria-label="ركائز قطاع النمو">
+      {pillars.map((p, i) => {
+        const c = FOLDER_COLORS[i % FOLDER_COLORS.length];
+        const content = chapters[p.id];
+        const isOpen = openId === p.id;
+        const style = {
+          "--fc": c.bg,
+          "--fc-ink": c.ink,
+          "--fc-soft": c.soft,
+          "--fc-accent": c.accent,
+          "--tab-i": i,
+          zIndex: i + 1,
+        } as CSSProperties;
+        const tabInner = (
+          <>
+            <span className="folder__tab-num num">{p.number}</span>
+            <span className="folder__tab-name">{p.name}</span>
+          </>
+        );
+        return (
+          <div
+            key={p.id}
+            data-pillar={p.id}
+            className={`folder ${isOpen ? "is-open" : ""} ${settled === p.id && isOpen ? "is-settled" : ""} ${content ? "is-openable" : ""}`}
+            style={style}
+          >
+            {content ? (
+              <button
+                type="button"
+                className="folder__tab"
+                aria-expanded={isOpen}
+                aria-controls={`${p.id}-folder`}
+                onClick={() => {
+                  if (isOpen) {
+                    setOpenId(null);
+                    setSettled(null);
+                  } else open(p.id);
+                }}
+              >
+                {tabInner}
+              </button>
+            ) : (
+              <div className="folder__tab">{tabInner}</div>
+            )}
+            <div className="folder__body">
+              <div
+                className="folder__head"
+                onClick={content && !isOpen ? () => open(p.id) : undefined}
+                aria-hidden={isOpen || undefined}
+              >
+                <h3 className="folder__name">{p.name}</h3>
+                <p className="folder__def">{p.definition}</p>
+              </div>
+              {content ? (
+                <div
+                  id={`${p.id}-folder`}
+                  className="folder__content"
+                  inert={!isOpen}
+                  onTransitionEnd={(e) => {
+                    if (e.target === e.currentTarget && isOpen) setSettled(p.id);
+                  }}
+                >
+                  <div className="folder__content-inner">{content}</div>
+                </div>
+              ) : null}
+            </div>
+          </div>
+        );
+      })}
+    </section>
+  );
+}
