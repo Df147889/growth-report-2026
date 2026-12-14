@@ -4369,3 +4369,6 @@ html[dir="rtl"] .tchart__bar{border-radius:4px 0 0 4px}
   .rail .toc__item:not(.is-current)>.toc__link .toc__label{position:absolute!important;width:1px;height:1px;overflow:hidden!important;clip:rect(0 0 0 0);white-space:nowrap}
   .rail .toc__item:not(.is-current)>.toc__link{padding-inline:11px;gap:0}
 }
+
+/* قسم قصص النجاح متطابق في كل الركائز: ألوان الركيزة الأولى مهما كان لون الملف */
+.folder .stories{--fc:#262B47;--fc-ink:#FFFFFF;--fc-soft:rgba(255,255,255,.78);--fc-accent:#99BDD3;color:#fff}
