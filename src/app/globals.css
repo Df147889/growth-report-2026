@@ -4098,3 +4098,11 @@ html[dir="rtl"] .tchart__bar{border-radius:4px 0 0 4px}
 @media (max-width:899px){
   .prail__item.is-active .ptile,.prail__item .ptile{min-height:clamp(260px,40svh,320px)}
 }
+
+/* مركز مخطط الإدارات: الشعار كاملًا والنص في المنتصف */
+.dmap .dmap__core{place-content:center;justify-items:center;text-align:center}
+.dmap__core>*{margin-inline:auto}
+.dmap__core-text{justify-items:center;text-align:center;width:100%}
+.dmap__mark{object-fit:contain}
+/* عنوان «إدارات القطاع» بنفس شكل «من يخدمهم القطاع» */
+.sector__viz-title{font-size:var(--step-0);font-weight:700;color:#fff}
