@@ -4375,3 +4375,13 @@ html[dir="rtl"] .tchart__bar{border-radius:4px 0 0 4px}
 /* خلفية قصص النجاح درجة أغمق من لون كل ركيزة (مثل الكحلي داخل ملف الركيزة الأولى) */
 .folder[data-pillar="enablement"] .stories{background:#22355A}
 .folder[data-pillar="satisfaction"] .stories{background:#244872}
+
+/* بطاقات الركائز بلون ملف كل ركيزة: الصورة مصبوغة بلون الركيزة، أقوى في الأسفل حيث النص */
+.ptile--growth{--pc:38 43 71}
+.ptile--enablement{--pc:44 64 104}
+.ptile--satisfaction{--pc:46 86 131}
+.ptile .ptile__shade,.prail__item.is-active .ptile .ptile__shade{
+  background:linear-gradient(to top,rgb(var(--pc) / .96) 0%,rgb(var(--pc) / .78) 40%,rgb(var(--pc) / .5) 75%,rgb(var(--pc) / .38) 100%)}
+.ptile--satisfaction .ptile__num{color:#B8D0E3}
+.ptile .ptile__shade,.prail__item.is-active .ptile .ptile__shade{
+  background:linear-gradient(to top,rgb(var(--pc) / .97) 0%,rgb(var(--pc) / .86) 40%,rgb(var(--pc) / .66) 75%,rgb(var(--pc) / .56) 100%)}
