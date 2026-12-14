@@ -4089,3 +4089,12 @@ html[dir="rtl"] .tchart__bar{border-radius:4px 0 0 4px}
 .serve__text{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:var(--s-2);row-gap:2px;min-width:0}
 .serve__name{font-size:var(--step--1);font-weight:700;color:#fff;line-height:1.35}
 .serve__detail{font-size:.75rem;line-height:1.45;color:var(--on-dark-soft)}
+
+/* بطاقات الركائز: كلها مفتوحة وبالحجم نفسه */
+@media (min-width:900px){
+  .prail__item,.prail__item.is-active{flex-grow:1}
+  .ptile__def,.prail__item:not(.is-active) .ptile__def{width:auto;max-width:none}
+}
+@media (max-width:899px){
+  .prail__item.is-active .ptile,.prail__item .ptile{min-height:clamp(260px,40svh,320px)}
+}

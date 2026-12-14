@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import { pillars, pillarsIntro } from "@/content/report";
 import { IconArrowLeft } from "../Icons";
 import { Media } from "../Media";
@@ -8,12 +7,10 @@ import { Reveal } from "../motion";
 import { SectionHead } from "../SectionHead";
 
 /**
- * فاصل الركائز: ثلاث بطاقات تتسع البطاقة النشطة منها لتعرض تعريفها وصورتها.
+ * فاصل الركائز: ثلاث بطاقات مفتوحة بالحجم نفسه، تعرض كل منها تعريفها وصورتها.
  * الركيزة المنشورة رابط لفصلها؛ البقية تعريف فقط في هذه المرحلة.
  */
 export function PillarsDivider() {
-  const [active, setActive] = useState(pillars.find((p) => p.available)?.id ?? pillars[0].id);
-
   return (
     <section id="pillars" className="scene scene--light pillars" data-nav-section="pillars" aria-labelledby="pillars-title">
       <div className="container">
@@ -21,10 +18,9 @@ export function PillarsDivider() {
 
         <ol className="prail">
           {pillars.map((p, i) => {
-            const isActive = active === p.id;
             const body = (
               <>
-                {/* الصورة ممتدة على البطاقة كاملة: مضبّبة وهي مغلقة، وواضحة عند فتحها */}
+                {/* الصورة ممتدة على البطاقة كاملة */}
                 <div className="ptile__bg" aria-hidden="true">
                   <Media id={p.media} sizes="(min-width: 900px) 60vw, 100vw" tone="dark" />
                 </div>
@@ -49,13 +45,8 @@ export function PillarsDivider() {
               </>
             );
             return (
-              <Reveal as="li" key={p.id} delay={i * 0.08} className={`prail__item ${isActive ? "is-active" : ""}`}>
-                <div
-                  className="prail__hit"
-                  onMouseEnter={() => setActive(p.id)}
-                  onFocusCapture={() => setActive(p.id)}
-                  onClick={() => setActive(p.id)}
-                >
+              <Reveal as="li" key={p.id} delay={i * 0.08} className="prail__item is-active">
+                <div className="prail__hit">
                   {p.available ? (
                     <a href={`#${p.id}`} className={`ptile ptile--${p.id}`}>
                       {body}
