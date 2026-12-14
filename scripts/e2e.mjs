@@ -96,9 +96,9 @@ const frontTitle = (page) => page.locator('.scard[data-front="true"] .scard__tit
   const lay = await page.evaluate(() => {
     const r = (s) => document.querySelector(s)?.getBoundingClientRect();
     const [lead, map, pie, cats] = [r(".gsnap__lead"), r(".gmap"), r(".pie"), r(".cchart")];
-    return { mapLeft: map.right <= lead.left + 2, pairSide: pie.left > cats.left && Math.abs(pie.top - cats.top) < 4, belowMap: pie.top > map.bottom, alignR: Math.round(cats.right - r(".gsnap__map").right) };
+    return { row: map.left > pie.left && pie.left > cats.left && Math.abs(map.top - pie.top) < 4 && Math.abs(pie.top - cats.top) < 4, below: map.top > lead.bottom, heroInMap: !!document.querySelector(".gmap .gsnap__hero") };
   });
-  check("الخريطة يسار العنوان، والرسمان متجاوران تحتها", lay.mapLeft && lay.pairSide && lay.belowMap && Math.abs(lay.alignR) <= 2, JSON.stringify(lay));
+  check("النص بعرض الصفحة، وتحته الخريطة والنوع والتصنيف في صف واحد", lay.row && lay.below && lay.heroInMap, JSON.stringify(lay));
 
   // الخريطة
   await scrollTo(page, ".gmap");
@@ -130,9 +130,12 @@ const frontTitle = (page) => page.locator('.scard[data-front="true"] .scard__tit
   await page.waitForTimeout(800);
   const totals = await page.locator(".pie__total").allInnerTexts();
   check("المجموع في الدائرتين", totals.join(",") === "8,389" && (await page.locator(".pie__growth:not(.pie__growth--empty)").innerText()).includes("+18.37%"), totals.join(","));
-  await page.locator(".pie__table tbody tr").nth(1).hover();
+  await page.locator(".pie__key").nth(1).hover();
   await page.waitForTimeout(300);
-  check("المرور على نوع يبرزه في الدائرتين", (await page.locator(".pie__table tbody tr.is-dim").count()) === 2);
+  check("المرور على نوع يبرزه في الدائرتين", (await page.locator(".pie__key.is-dim").count()) === 2);
+  await page.locator(".pie__seg").nth(0).hover({ position: { x: 3, y: 3 }, force: true }).catch(() => {});
+  const segLabels = await page.locator(".pie__seg-label").allTextContents();
+  check("أعداد 2026 على الشرائح، ولا جدول", segLabels.join(",") === "6,416,1,277,696" && (await page.locator(".pie__table").count()) === 0, segLabels.join(","));
   await page.mouse.move(5, 5);
   const firstCat = await page.locator(".cchart__row .cchart__name").first().textContent();
   const vals = await page.locator(".cchart__row").first().locator(".cchart__value").allInnerTexts();
@@ -161,7 +164,7 @@ const frontTitle = (page) => page.locator('.scard[data-front="true"] .scard__tit
 
   // القصة كاملة على البطاقة بلا نافذة إضافية
   const card = await page.locator('.scard[data-front="true"]').innerText();
-  check("البطاقة تعرض «ما الذي تم» و«النتيجة» والإدارة", card.includes("ما الذي تم") && card.includes("النتيجة") && card.includes("الإدارة"));
+  check("البطاقة تعرض «ما الذي تم» و«النتيجة» بلا اسم الإدارة", card.includes("ما الذي تم") && card.includes("النتيجة") && !card.includes("الإدارة"));
   check("حُذف زر «اقرأ القصة» والقارئ", (await page.getByText("اقرأ القصة").count()) === 0 && (await page.locator(".reader").count()) === 0);
   await page.screenshot({ path: `${SHOTS}/d-09-story.png` });
 
@@ -207,7 +210,8 @@ const frontTitle = (page) => page.locator('.scard[data-front="true"] .scard__tit
   check("قائمة الجوال تنقل إلى الأقسام (تحت شريط الجوال)", mapTop >= 0 && mapTop < 110, `top=${mapTop}`);
   await page.waitForSelector("#growth-snapshot .gregion", { timeout: 8000 });
   await page.evaluate(() => document.querySelector(".gmap")?.scrollIntoView({ block: "start", behavior: "instant" }));
-  await page.waitForTimeout(1000);
+  await page.waitForTimeout(2200); // انتظار اكتمال حركة ظهور البطاقة
+  await page.mouse.move(2, 2); // مؤشر الفأرة المتبقي من النقرات السابقة لا يوجد في الجوال الحقيقي
   await page.locator('#growth-snapshot path.gregion[aria-label^="الرياض"]').tap();
   await page.waitForTimeout(500);
   const tip = await page.locator(".gmap .ctip").innerText();

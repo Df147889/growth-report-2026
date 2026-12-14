@@ -10,10 +10,12 @@ const fmt = new Intl.NumberFormat("en-US");
 const pctFmt = new Intl.NumberFormat("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 /** ألوان أنواع الكيانات: من الكحلي إلى الأزرق الفاتح (ثابتة لكل نوع في الدائرتين). */
 const TYPE_COLORS = ["#202B45", "#6F93B8", "#B8D0E3"];
+/** لون العدد فوق كل شريحة بما يقرأ عليها. */
+const LABEL_INK = ["#FFFFFF", "#FFFFFF", "#202B45"];
 
 type Item = EntityTypeGrowth["items"][number];
 
-/** الرسم الأول: دائرتان (2025 و2026) لتوزيع الكيانات حسب النوع، والمجموع في وسط كل دائرة. */
+/** الرسم الأول: دائرة 2026 لتوزيع الكيانات حسب النوع، وعدد كل نوع على شريحته، والمجموع في الوسط، ومفتاح الألوان تحتها. */
 export function EntityTypeChart({ data, id }: { data: EntityTypeGrowth; id: string }) {
   const boxRef = useRef<HTMLDivElement>(null);
   const { tip, showAtPointer, showAtElement, hide } = useChartTip(boxRef);
@@ -100,6 +102,29 @@ export function EntityTypeChart({ data, id }: { data: EntityTypeGrowth; id: stri
                         );
                       })}
                     </g>
+                    {(() => {
+                      let acc = 0;
+                      return data.items.map((d, i) => {
+                        const pct = share(d, key);
+                        const mid = acc + pct / 2;
+                        acc += pct;
+                        const ang = ((mid * 3.6 - 90) * Math.PI) / 180;
+                        return (
+                          <text
+                            key={d.name}
+                            x={60 + 46 * Math.cos(ang)}
+                            y={60 + 46 * Math.sin(ang)}
+                            className="pie__seg-label num"
+                            textAnchor="middle"
+                            dominantBaseline="central"
+                            fill={LABEL_INK[i]}
+                            opacity={active && active !== d.name ? 0.35 : 1}
+                          >
+                            {fmt.format(d[key])}
+                          </text>
+                        );
+                      });
+                    })()}
                   </svg>
                   <div className="pie__center">
                     <span className="pie__total num">{fmt.format(totals[key])}</span>
@@ -125,43 +150,20 @@ export function EntityTypeChart({ data, id }: { data: EntityTypeGrowth; id: stri
           </span>
         ) : null}
 
-        {/* مفتاح الأنواع: جدول صغير بقيم السنتين */}
-        <table className="pie__table">
-          <thead>
-            <tr>
-              <th scope="col">
-                <span className="sr-only">النوع</span>
-              </th>
-              {years.map(({ year }) => (
-                <th key={year} scope="col" className="num">
-                  {year}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {data.items.map((d, i) => (
-              <tr
-                key={d.name}
-                className={`${active === d.name ? "is-on" : ""} ${active && active !== d.name ? "is-dim" : ""}`}
-                tabIndex={0}
-                onMouseEnter={() => setHot(d.name)}
-                onMouseLeave={() => setHot(null)}
-                onFocus={() => setHot(d.name)}
-                onBlur={() => setHot(null)}
-              >
-                <th scope="row">
-                  <span className="pie__name">
-                    <span className="pie__swatch" style={{ background: TYPE_COLORS[i] }} aria-hidden="true" />
-                    {d.name}
-                  </span>
-                </th>
-                <td className="num">{fmt.format(d.previous)}</td>
-                <td className="num">{fmt.format(d.current)}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        {/* مفتاح الألوان: النوع ولونه */}
+        <ul className="pie__legend">
+          {data.items.map((d, i) => (
+            <li
+              key={d.name}
+              className={`pie__key ${active === d.name ? "is-on" : ""} ${active && active !== d.name ? "is-dim" : ""}`}
+              onMouseEnter={() => setHot(d.name)}
+              onMouseLeave={() => setHot(null)}
+            >
+              <span className="pie__swatch" style={{ background: TYPE_COLORS[i] }} aria-hidden="true" />
+              {d.name}
+            </li>
+          ))}
+        </ul>
         <ChartTip tip={tip} />
       </div>
     </figure>

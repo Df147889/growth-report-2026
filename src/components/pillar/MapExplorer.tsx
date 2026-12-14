@@ -73,7 +73,7 @@ function useWidth(ref: React.RefObject<HTMLElement | null>) {
 }
 
 /** خريطة نمو الكيانات حسب المنطقة: الاسم والعدد على كل منطقة، والتلوين بنسبة النمو. */
-export function MapExplorer({ data, id }: { data: RegionGrowth; id: string }) {
+export function MapExplorer({ data, id, lead }: { data: RegionGrowth; id: string; lead?: React.ReactNode }) {
   const [geo, setGeo] = useState<GeoData | null>(null);
   const [hover, setHover] = useState<string | null>(null);
   const [pinned, setPinned] = useState<string | null>(null);
@@ -155,6 +155,7 @@ export function MapExplorer({ data, id }: { data: RegionGrowth; id: string }) {
   return (
     <figure className="gcard gmap" ref={sceneRef} aria-labelledby={id}>
       <ChartHead id={id} title={data.title} />
+      {lead}
 
       {/* الجوال: اختيار المنطقة من قائمة مرتبطة بالخريطة */}
       <label className="gmap__pick">

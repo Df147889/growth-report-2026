@@ -28,7 +28,28 @@ function difference(ind: Indicator) {
   return { dir: v > 0 ? "up" : v < 0 ? "down" : "same", text: `${pct.format(Math.abs(v))}%` } as const;
 }
 
-/** بطاقة المؤشر: أيقونة، الاسم، المحقق، المستهدف، ونسبة الاختلاف مع سهم (أو شرطة رمادية إن لم يتغير). */
+/** معنى الرموز كما في مفتاح التقرير. */
+const DIR_LABEL = { up: "تجاوز المستهدف", down: "لم يحقق المستهدف", same: "حقق المستهدف" } as const;
+
+function DirMark({ dir }: { dir: "up" | "down" | "same" }) {
+  return dir === "same" ? <span className="kpi__dash" aria-hidden="true" /> : <TrendTriangle up={dir === "up"} />;
+}
+
+/** مفتاح الرموز فوق البطاقات. */
+function DiffLegend() {
+  return (
+    <ul className="kpi-legend" aria-label="مفتاح الرموز">
+      {(["up", "same", "down"] as const).map((d) => (
+        <li key={d} className={`kpi-legend__item kpi-legend__item--${d}`}>
+          <DirMark dir={d} />
+          {DIR_LABEL[d]}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** بطاقة المؤشر: أيقونة واسم، ثم المستهدف والمحقق في خانتين متطابقتين، ونسبة الاختلاف شارة صغيرة بجانب المحقق. */
 function IndicatorCard({ ind, delay, index }: { ind: Indicator; delay: number; index: number }) {
   const Icon = ICONS[ind.id] ?? FALLBACK_ICONS[index % FALLBACK_ICONS.length];
   const diff = difference(ind);
@@ -36,20 +57,10 @@ function IndicatorCard({ ind, delay, index }: { ind: Indicator; delay: number; i
     <Reveal as="li" className="kpi" delay={delay}>
       <div className="kpi__head">
         <span className="kpi__icon" aria-hidden="true">
-          <Icon width={28} height={28} />
+          <Icon width={24} height={24} />
         </span>
         <p className="kpi__label">{ind.label}</p>
       </div>
-      {diff ? (
-        <span className={`kpi__diff kpi__diff--${diff.dir}`}>
-          {diff.dir === "same" ? <span className="kpi__dash" aria-hidden="true" /> : <TrendTriangle up={diff.dir === "up"} />}
-          <span className="num" dir="ltr">
-            {diff.text}
-          </span>
-          <span className="sr-only">{diff.dir === "up" ? "أعلى من المستهدف" : diff.dir === "down" ? "أقل من المستهدف" : "مطابق للمستهدف"}</span>
-        </span>
-      ) : null}
-      {/* المستهدف والمحقق جنبًا إلى جنب وبالحجم نفسه */}
       <dl className="kpi__pair">
         {ind.target ? (
           <div className="kpi__cell">
@@ -57,8 +68,19 @@ function IndicatorCard({ ind, delay, index }: { ind: Indicator; delay: number; i
             <dd className="kpi__num num">{ind.target.display}</dd>
           </div>
         ) : null}
-        <div className="kpi__cell kpi__cell--done">
-          <dt className="kpi__tag">المحقق</dt>
+        <div className="kpi__cell">
+          <dt className="kpi__tag">
+            المحقق
+            {diff ? (
+              <span className={`kpi__diff kpi__diff--${diff.dir}`}>
+                <DirMark dir={diff.dir} />
+                <span className="num" dir="ltr">
+                  {diff.text}
+                </span>
+                <span className="sr-only">{DIR_LABEL[diff.dir]}</span>
+              </span>
+            ) : null}
+          </dt>
           <dd className="kpi__num num">{ind.display}</dd>
         </div>
       </dl>
@@ -98,24 +120,17 @@ export function IndicatorBoard({ pillar, sectionId }: { pillar: Pillar; sectionI
                   ))}
                 </div>
               </div>
-              <div>
-                <span className="ibrief__meta-title">الإدارات المساهمة</span>
-                <div className="chips">
-                  {indicators.departments.map((s) => (
-                    <span key={s} className="chip chip--outline">
-                      {s}
-                    </span>
-                  ))}
-                </div>
-              </div>
             </div>
           </Reveal>
 
-          <ul className="icards kpis">
-            {indicators.items.map((ind, i) => (
-              <IndicatorCard key={ind.id} ind={ind} index={i} delay={(i % 3) * 0.08} />
-            ))}
-          </ul>
+          <div className="kpis-wrap">
+            <DiffLegend />
+            <ul className="icards kpis">
+              {indicators.items.map((ind, i) => (
+                <IndicatorCard key={ind.id} ind={ind} index={i} delay={(i % 3) * 0.08} />
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </section>

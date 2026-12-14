@@ -142,7 +142,7 @@ export function StoryStack({ stories, sectionId, pillarName }: { stories: Story[
                             {s.kickerSuffix ? <small> {s.kickerSuffix}</small> : null}
                           </p>
                           <h3 className="scard__title">{s.title}</h3>
-                          {/* القصة كاملة على البطاقة: ما الذي تم، والنتيجة، والإدارة */}
+                          {/* القصة كاملة على البطاقة: ما الذي تم، والنتيجة */}
                           <div className="scard__block">
                             <h4 className="scard__h">ما الذي تم</h4>
                             <p className="scard__p">{s.whatWasDone}</p>
@@ -151,9 +151,6 @@ export function StoryStack({ stories, sectionId, pillarName }: { stories: Story[
                             <h4 className="scard__h">النتيجة</h4>
                             <p className="scard__p">{s.result}</p>
                           </div>
-                          <span className="scard__dept">
-                            الإدارة: <b>{s.department}</b>
-                          </span>
                         </div>
                         <div className="scard__media">
                           <Media id={s.media} sizes="(min-width: 1000px) 420px, 90vw" />

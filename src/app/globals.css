@@ -4106,3 +4106,54 @@ html[dir="rtl"] .tchart__bar{border-radius:4px 0 0 4px}
 .dmap__mark{object-fit:contain}
 /* عنوان «إدارات القطاع» بنفس شكل «من يخدمهم القطاع» */
 .sector__viz-title{font-size:var(--step-0);font-weight:700;color:#fff}
+
+/* المشهد العام: النص بعرض الصفحة، ثم ثلاث بطاقات (الخريطة، النوع، التصنيف) */
+@media (min-width:1100px){.gsnap__top{grid-template-columns:minmax(0,1fr)}}
+.gsnap__top .gsnap__intro{max-width:none}
+.gsnap__top .gsnap__question{max-width:none}
+.gsnap__trio{margin-block-start:var(--s-6)}
+@media (min-width:1000px){.gsnap__pair.gsnap__trio{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-5)}}
+.gsnap__trio>*{min-width:0}
+.gsnap__trio .gcard{height:100%;align-content:start}
+.gmap .gsnap__hero{display:grid;gap:2px;margin:0}
+.gmap .gsnap__hero-value{font-size:var(--step-4);color:var(--navy)}
+.gmap .gsnap__hero-label{font-size:var(--step-0);color:var(--navy)}
+
+/* دائرة النوع: الأعداد على الشرائح ومفتاح الألوان تحتها */
+.pie__seg-label{font-size:7px;font-weight:700;pointer-events:none;transition:opacity .2s}
+.pie__legend{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s-2) var(--s-4)}
+.pie__key{display:inline-flex;align-items:center;gap:8px;font-size:var(--step--1);font-weight:700;color:var(--navy);transition:opacity .2s;cursor:default}
+.pie__key.is-dim{opacity:.4}
+.pie__key .pie__swatch{width:12px;height:12px;border-radius:3px;flex:none}
+
+/* ضبط البطاقات الثلاث */
+@media (min-width:1000px){.gsnap__pair.gsnap__trio{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr)}}
+.gmap .gsnap__hero{grid-template-columns:minmax(0,1fr);justify-items:start}
+.gsnap__trio .cchart__row{grid-template-columns:minmax(0,1fr);gap:6px}
+.pie__seg-label{font-size:6px}
+
+/* المؤشرات (تصميم مرتب): خانتان متطابقتان، وشارة اختلاف صغيرة، ومفتاح للرموز */
+.kpis-wrap{display:grid;gap:var(--s-4);align-content:start;min-width:0}
+.kpi-legend{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-5);justify-content:flex-start}
+.kpi-legend__item{display:inline-flex;align-items:center;gap:8px;font-size:var(--step--1);font-weight:700;color:var(--navy)}
+.kpi-legend .tri{width:14px;height:9px}
+.kpi-legend .tri--up path{fill:var(--blue)}
+.kpi-legend .tri--down path{fill:var(--warn)}
+.kpi-legend .kpi__dash{width:14px;height:3px}
+.kpi{gap:var(--s-4);padding:var(--s-5)}
+.kpi__head{gap:var(--s-3)}
+.kpi__head .kpi__icon{width:46px;height:46px;border-radius:14px}
+.kpi__label{font-size:var(--step-0);line-height:1.55}
+.kpi__pair{gap:var(--s-2)}
+.kpi__cell,.kpi__cell--done{background:var(--surface,#F4F7FB);border:1px solid rgba(32,43,69,.06);border-radius:16px;padding:var(--s-3) var(--s-3) var(--s-4);gap:var(--s-3);align-content:start}
+.kpi__tag,.kpi__cell--done .kpi__tag{display:flex;align-items:center;justify-content:space-between;gap:6px;justify-self:stretch;padding:0;background:none;border-radius:0;color:var(--ink-soft,#5B6478);font-size:var(--step--1);font-weight:700}
+.kpi__num,.kpi__cell--done .kpi__num{justify-self:start;color:var(--navy)}
+.kpi__diff{display:inline-flex;align-items:center;gap:4px;margin:0;padding:2px 8px;border-radius:999px;font-size:.74rem;font-weight:700;line-height:1.6;align-self:center}
+.kpi__diff .tri{width:9px;height:6px}
+.kpi__diff--up{background:#E4EEF6;color:var(--blue)}
+.kpi__diff--up .tri path{fill:var(--blue)}
+.kpi__diff--down{background:#FEF1DC;color:#8A5A00}
+.kpi__diff--down .tri path{fill:var(--warn)}
+.kpi__diff--same{background:#EEF0F4;color:var(--ink-soft,#5B6478)}
+.kpi__diff .kpi__dash{width:9px;height:2px}
+.kpi-legend{padding:10px 16px;border-radius:14px;background:#fff;justify-self:start}

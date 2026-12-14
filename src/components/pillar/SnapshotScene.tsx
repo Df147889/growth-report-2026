@@ -6,8 +6,8 @@ import { MapExplorer } from "./MapExplorer";
 
 /**
  * بداية فصل الركيزة و«المشهد العام» (اسمه في الفهرس الجانبي فقط):
- * العنوان والسؤال والمقدمة والرقم الرئيسي يمينًا، والخريطة يسارًا،
- * ثم التوزيع حسب النوع والتصنيفات الرئيسية متجاورين.
+ * العنوان والسؤال والمقدمة بعرض الصفحة، ثم ثلاث بطاقات:
+ * الخريطة (ومعها الرقم الرئيسي)، والتوزيع حسب النوع، والتوزيع حسب التصنيف.
  */
 export function SnapshotScene({ pillar, sectionId }: { pillar: Pillar; sectionId: string }) {
   const snapshot = pillar.snapshot;
@@ -29,29 +29,33 @@ export function SnapshotScene({ pillar, sectionId }: { pillar: Pillar; sectionId
               <Reveal delay={0.12}>
                 <p className="gsnap__intro">{snapshot.intro}</p>
               </Reveal>
-              {h ? (
-                <Reveal className="gsnap__hero" delay={0.18}>
-                  <CountUp className="gsnap__hero-value" value={h.value} display={h.display} />
-                  <p className="gsnap__hero-label">{h.label}</p>
-                </Reveal>
-              ) : null}
             </div>
-
-            {snapshot.regionGrowth ? (
-              <Reveal className="gsnap__map" delay={0.1}>
-                <MapExplorer data={snapshot.regionGrowth} id={`${sectionId}-map`} />
-              </Reveal>
-            ) : null}
           </div>
 
-          <div className="gsnap__pair">
+          <div className="gsnap__pair gsnap__trio">
+            {snapshot.regionGrowth ? (
+              <Reveal className="gsnap__map">
+                <MapExplorer
+                  data={snapshot.regionGrowth}
+                  id={`${sectionId}-map`}
+                  lead={
+                    h ? (
+                      <div className="gsnap__hero">
+                        <CountUp className="gsnap__hero-value" value={h.value} display={h.display} />
+                        <p className="gsnap__hero-label">{h.label}</p>
+                      </div>
+                    ) : null
+                  }
+                />
+              </Reveal>
+            ) : null}
             {snapshot.entityTypes ? (
-              <Reveal>
+              <Reveal delay={0.08}>
                 <EntityTypeChart data={snapshot.entityTypes} id={`${sectionId}-types`} />
               </Reveal>
             ) : null}
             {snapshot.categories ? (
-              <Reveal delay={0.1}>
+              <Reveal delay={0.16}>
                 <CategoryChart data={snapshot.categories} id={`${sectionId}-cats`} />
               </Reveal>
             ) : null}

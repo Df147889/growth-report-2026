@@ -24,7 +24,6 @@ function Row({ a, delay }: { a: Achievement; delay: number }) {
           <span className="ach__figure">{a.figure}</span>
           <span className="ach__head">
             <span className="ach__title">{a.title}</span>
-            <span className="ach__dept">الإدارة: {a.department}</span>
           </span>
           <span className="ach__icon" aria-hidden="true">
             <IconPlus width={20} height={20} />
