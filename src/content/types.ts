@@ -78,7 +78,9 @@ export interface Story {
   department: string;
   /** المساهمون في هذا النجاح (أسماء مؤقتة حتى تصل الأسماء الفعلية). */
   contributors?: string[];
-  media: MediaId;
+  /** صورة القصة. بدونها يظهر الرقم أو العنوان العريض (figure) مكانها. */
+  media?: MediaId;
+  figure?: string;
   source: Source;
 }
 
@@ -205,7 +207,8 @@ export interface Pillar extends PillarSummary {
     media: MediaId;
     headline: { indicatorId: string };
   };
-  snapshot: PillarSnapshot;
+  /** «المشهد العام»: اختياري حتى تصل بياناته (الركيزتان الثانية والثالثة). */
+  snapshot?: PillarSnapshot;
   indicators: {
     heading: string;
     intro: string;

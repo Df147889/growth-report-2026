@@ -11,6 +11,7 @@ import { MapExplorer } from "./MapExplorer";
  */
 export function SnapshotScene({ pillar, sectionId }: { pillar: Pillar; sectionId: string }) {
   const snapshot = pillar.snapshot;
+  if (!snapshot) return null;
   const h = snapshot.headline;
   return (
     <section id={sectionId} className="snapshot gsnap" aria-label={snapshot.kicker}>

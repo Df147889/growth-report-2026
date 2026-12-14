@@ -22,10 +22,12 @@ export function PillarChapter({ pillar }: { pillar: Pillar }) {
       aria-labelledby={`${pillar.id}-title`}
     >
       {/* عند وجود خريطة يأتي العنوان والسؤال داخل المشهد العام بجانب الخريطة */}
-      {pillar.snapshot.regionGrowth ? null : <PillarOpener pillar={pillar} />}
-      <div data-nav-sub={ids.snapshot}>
-        <SnapshotScene pillar={pillar} sectionId={ids.snapshot} />
-      </div>
+      {pillar.snapshot?.regionGrowth ? null : <PillarOpener pillar={pillar} />}
+      {pillar.snapshot ? (
+        <div data-nav-sub={ids.snapshot}>
+          <SnapshotScene pillar={pillar} sectionId={ids.snapshot} />
+        </div>
+      ) : null}
       <div data-nav-sub={ids.indicators}>
         <IndicatorBoard pillar={pillar} sectionId={ids.indicators} />
       </div>

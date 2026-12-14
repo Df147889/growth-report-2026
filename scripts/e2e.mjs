@@ -35,7 +35,7 @@ async function scrollTo(page, sel) {
   await page.waitForTimeout(1000);
 }
 
-const frontTitle = (page) => page.locator('.scard[data-front="true"] .scard__title').textContent();
+const frontTitle = (page) => page.locator('#growth-stories .scard[data-front="true"] .scard__title').textContent();
 
 /* ─────────── سطح المكتب ─────────── */
 {
@@ -78,7 +78,7 @@ const frontTitle = (page) => page.locator('.scard[data-front="true"] .scard__tit
   await scrollTo(page, "#pillars");
   await page.screenshot({ path: `${SHOTS}/d-03-pillars.png` });
   const pillarLinks = await page.locator(".prail a.ptile").count();
-  check("في فاصل الركائز رابط واحد فعّال (النمو والتوسع)", pillarLinks === 1, `links=${pillarLinks}`);
+  check("روابط الركائز الثلاث فعّالة في الفاصل", pillarLinks === 3, `links=${pillarLinks}`);
 
   await page.locator('.rail a[href="#growth"]').click();
   await page.waitForTimeout(1500);
@@ -156,28 +156,50 @@ const frontTitle = (page) => page.locator('.scard[data-front="true"] .scard__tit
   await scrollTo(page, "#growth-stories");
   await page.screenshot({ path: `${SHOTS}/d-08-stories.png` });
   const t1 = await frontTitle(page);
-  await page.locator(".stories").getByRole("button", { name: "القصة التالية" }).click();
+  await page.locator("#growth-stories").getByRole("button", { name: "القصة التالية" }).click();
   await page.waitForTimeout(800);
   const t2 = await frontTitle(page);
-  const counter = await page.locator(".stories__counter").innerText();
+  const counter = await page.locator("#growth-stories .stories__counter").innerText();
   check("زر «التالي» يبدّل البطاقة الأمامية", t1 !== t2 && counter.includes("02"), `${t1} → ${t2} (${counter})`);
-  await page.locator(".stories").getByRole("button", { name: "القصة السابقة" }).click();
+  await page.locator("#growth-stories").getByRole("button", { name: "القصة السابقة" }).click();
   await page.waitForTimeout(800);
   check("زر «السابق» يعيد البطاقة السابقة", (await frontTitle(page)) === t1);
 
   // القصة كاملة على البطاقة بلا نافذة إضافية
-  const card = await page.locator('.scard[data-front="true"]').innerText();
+  const card = await page.locator('#growth-stories .scard[data-front="true"]').innerText();
   check("البطاقة تعرض «ما الذي تم» و«النتيجة» بلا اسم الإدارة", card.includes("ما الذي تم") && card.includes("النتيجة") && !card.includes("الإدارة"));
   check("حُذف زر «اقرأ القصة» والقارئ", (await page.getByText("اقرأ القصة").count()) === 0 && (await page.locator(".reader").count()) === 0);
   await page.screenshot({ path: `${SHOTS}/d-09-story.png` });
 
   // المنجزات بعد القصص في المجموعة نفسها، ولكل بطاقة مساهمون
-  check("المساهمون في هذا النجاح: اسمان على البطاقة", card.includes("المساهمون في هذا النجاح") && (await page.locator('.scard[data-front="true"] .scard__person').count()) === 2);
-  const total = (await page.locator(".stories__counter").innerText()).split("/")[1].trim();
-  for (let k = 0; k < 4; k++) { await page.locator(".stories").getByRole("button", { name: "القصة التالية" }).click(); await page.waitForTimeout(450); }
-  const last = await page.locator('.scard[data-front="true"]').innerText();
+  check("المساهمون في هذا النجاح: اسمان على البطاقة", card.includes("المساهمون في هذا النجاح") && (await page.locator('#growth-stories .scard[data-front="true"] .scard__person').count()) === 2);
+  const total = (await page.locator("#growth-stories .stories__counter").innerText()).split("/")[1].trim();
+  for (let k = 0; k < 4; k++) { await page.locator("#growth-stories").getByRole("button", { name: "القصة التالية" }).click(); await page.waitForTimeout(450); }
+  const last = await page.locator('#growth-stories .scard[data-front="true"]').innerText();
   check("المنجزات تأتي بعد القصص في البطاقات", total === "05" && last.includes("خط أعمال لاستقطاب كبار العملاء") && (await page.locator("#growth-achievements").count()) === 0, total);
   await page.screenshot({ path: `${SHOTS}/d-10-achievement-card.png` });
+
+  // الركيزتان الثانية والثالثة: المؤشرات وقصص النجاح بطريقة الركيزة الأولى، بلا «مشهد عام» حتى تصل بياناته
+  for (const [id, kpis, cards, lastTitle] of [["enablement", 4, "05", "إطلاق خدمة التقييم الفني"], ["satisfaction", 4, "07", "تمديد مدة الترخيص وتيسير فتح المكاتب"]]) {
+    await page.locator(`.rail a[href="#${id}"]`).click();
+    await page.waitForTimeout(1600);
+    const top = await page.evaluate((i) => document.getElementById(i).getBoundingClientRect().top, id);
+    check(`الفهرس يفتح فصل ${id}`, top >= -5 && top < 140, `top=${top}`);
+    check(`${id}: أقسام الفهرس الفرعية (المؤشرات وقصص النجاح)`, (await page.locator(".rail .toc__sublink").count()) === 2);
+    check(`${id}: لا «مشهد عام» بعد`, (await page.locator(`#${id}-snapshot`).count()) === 0);
+    const n = await page.locator(`#${id}-indicators .kpi`).count();
+    check(`${id}: ${kpis} مؤشرات بالمستهدف والمحقق`, n === kpis && (await page.locator(`#${id}-indicators .kpi-legend`).count()) === 1, `n=${n}`);
+    await scrollTo(page, `#${id}-indicators`);
+    await page.screenshot({ path: `${SHOTS}/d-11-${id}-indicators.png` });
+    await scrollTo(page, `#${id}-stories`);
+    const sec = page.locator(`#${id}-stories`);
+    const tot = (await sec.locator(".stories__counter").innerText()).split("/")[1].trim();
+    await page.screenshot({ path: `${SHOTS}/d-12-${id}-story.png` });
+    for (let k = 0; k < Number(tot) - 1; k++) { await sec.getByRole("button", { name: "القصة التالية" }).click(); await page.waitForTimeout(450); }
+    const lastCard = await sec.locator('.scard[data-front="true"]').innerText();
+    check(`${id}: ${cards} بطاقات والمنجزات بعد القصص`, tot === cards && lastCard.includes(lastTitle) && lastCard.includes("المساهمون في هذا النجاح") && !lastCard.includes("الإدارة:"), tot);
+    await page.screenshot({ path: `${SHOTS}/d-13-${id}-achievement.png` });
+  }
 
   await noHorizontalScroll(page, "سطح المكتب");
   check("لا أخطاء في وحدة التحكم (سطح المكتب)", errors.length === 0, errors.slice(0, 3).join(" || "));
@@ -244,7 +266,7 @@ const frontTitle = (page) => page.locator('.scard[data-front="true"] .scard__tit
   await page.evaluate(() => window.scrollBy(0, 200));
   await page.waitForTimeout(600);
   await page.screenshot({ path: `${SHOTS}/m-06-stories.png` });
-  const card = page.locator('.scard[data-front="true"]');
+  const card = page.locator('#growth-stories .scard[data-front="true"]');
   const box = await card.boundingBox();
   const t1 = await frontTitle(page);
   const cdp = await ctx.newCDPSession(page);
