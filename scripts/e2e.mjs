@@ -201,6 +201,7 @@ const frontTitle = (page) => page.locator('#growth-stories .scard[data-front="tr
     await page.screenshot({ path: `${SHOTS}/d-13-${id}-achievement.png` });
   }
 
+  check("كل البطاقات بمكان صورة وبلا رقم صغير", (await page.locator(".scard__n").count()) === 0 && (await page.locator(".scard__figure").count()) === 0 && (await page.locator(".scard .scard__media").count()) === (await page.locator(".scard").count()));
   await noHorizontalScroll(page, "سطح المكتب");
   check("لا أخطاء في وحدة التحكم (سطح المكتب)", errors.length === 0, errors.slice(0, 3).join(" || "));
   await ctx.close();

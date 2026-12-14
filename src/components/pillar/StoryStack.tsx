@@ -163,7 +163,6 @@ export function StoryStack({
                         onDragEnd={front ? onDragEnd : undefined}
                       >
                         <div className="scard__text">
-                          <span className="scard__n num">{String(index + depth + 1).padStart(2, "0")}</span>
                           <p className="scard__kicker">
                             {s.kicker}
                             {s.kickerSuffix ? <small> {s.kickerSuffix}</small> : null}
