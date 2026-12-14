@@ -85,7 +85,7 @@ const frontTitle = (page) => page.locator('.scard[data-front="true"] .scard__tit
   const growthTop = await page.evaluate(() => document.querySelector("#growth").getBoundingClientRect().top);
   check("الفهرس ينقل إلى فصل «النمو والتوسع»", growthTop >= -5 && growthTop < 80, `top=${growthTop}`);
   const subs = await page.locator(".rail .toc__sublink").count();
-  check("الفهرس يعرض أقسام الفصل الفرعية", subs === 4, `subs=${subs}`);
+  check("الفهرس يعرض أقسام الفصل الفرعية", subs === 3, `subs=${subs}`);
   await page.screenshot({ path: `${SHOTS}/d-04-opener.png` });
 
   // المشهد العام: المقدمة والرقم الرئيسي والرسوم
@@ -168,13 +168,13 @@ const frontTitle = (page) => page.locator('.scard[data-front="true"] .scard__tit
   check("حُذف زر «اقرأ القصة» والقارئ", (await page.getByText("اقرأ القصة").count()) === 0 && (await page.locator(".reader").count()) === 0);
   await page.screenshot({ path: `${SHOTS}/d-09-story.png` });
 
-  // المنجزات
-  await scrollTo(page, "#growth-achievements");
-  const toggle = page.locator(".ach__toggle").first();
-  await toggle.click();
-  await page.waitForTimeout(600);
-  check("صف المنجز يتوسع لعرض التفاصيل", (await toggle.getAttribute("aria-expanded")) === "true");
-  await page.screenshot({ path: `${SHOTS}/d-10-achievements.png` });
+  // المنجزات بعد القصص في المجموعة نفسها، ولكل بطاقة مساهمون
+  check("المساهمون في هذا النجاح: اسمان على البطاقة", card.includes("المساهمون في هذا النجاح") && (await page.locator('.scard[data-front="true"] .scard__person').count()) === 2);
+  const total = (await page.locator(".stories__counter").innerText()).split("/")[1].trim();
+  for (let k = 0; k < 4; k++) { await page.locator(".stories").getByRole("button", { name: "القصة التالية" }).click(); await page.waitForTimeout(450); }
+  const last = await page.locator('.scard[data-front="true"]').innerText();
+  check("المنجزات تأتي بعد القصص في البطاقات", total === "05" && last.includes("خط أعمال لاستقطاب كبار العملاء") && (await page.locator("#growth-achievements").count()) === 0, total);
+  await page.screenshot({ path: `${SHOTS}/d-10-achievement-card.png` });
 
   await noHorizontalScroll(page, "سطح المكتب");
   check("لا أخطاء في وحدة التحكم (سطح المكتب)", errors.length === 0, errors.slice(0, 3).join(" || "));
@@ -258,8 +258,6 @@ const frontTitle = (page) => page.locator('.scard[data-front="true"] .scard__tit
 
   await page.screenshot({ path: `${SHOTS}/m-07-story.png` });
 
-  await scrollTo(page, "#growth-achievements");
-  await page.screenshot({ path: `${SHOTS}/m-08-achievements.png` });
 
   await noHorizontalScroll(page, "الجوال (نهاية الصفحة)");
   check("لا أخطاء في وحدة التحكم (الجوال)", errors.length === 0, errors.slice(0, 3).join(" || "));

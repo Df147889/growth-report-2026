@@ -20,7 +20,6 @@ export const navItems: NavItem[] = [
       { id: "growth-snapshot", label: "المشهد العام", icon: "map" },
       { id: "growth-indicators", label: "المؤشرات", icon: "chart" },
       { id: "growth-stories", label: "قصص النجاح", icon: "book" },
-      { id: "growth-achievements", label: "أبرز المنجزات", icon: "star" },
     ],
   },
 ];

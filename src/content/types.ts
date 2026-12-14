@@ -76,6 +76,8 @@ export interface Story {
   whatWasDone: string;
   result: string;
   department: string;
+  /** المساهمون في هذا النجاح (أسماء مؤقتة حتى تصل الأسماء الفعلية). */
+  contributors?: string[];
   media: MediaId;
   source: Source;
 }
@@ -87,6 +89,8 @@ export interface Achievement {
   whatWasDone: string;
   result: string;
   department: string;
+  /** المساهمون في هذا النجاح (أسماء مؤقتة حتى تصل الأسماء الفعلية). */
+  contributors?: string[];
   media?: MediaId;
   source: Source;
 }

@@ -1,12 +1,11 @@
 import type { Pillar } from "@/content/types";
-import { AchievementRows } from "./AchievementRows";
 import { IndicatorBoard } from "./IndicatorBoard";
 import { PillarOpener } from "./PillarOpener";
 import { SnapshotScene } from "./SnapshotScene";
 import { StoryStack } from "./StoryStack";
 
 /**
- * فصل ركيزة كامل بترتيب ثابت: افتتاحية ← المشهد العام (خريطة ومقارنات) ← مؤشرات ← قصص ← منجزات.
+ * فصل ركيزة كامل بترتيب ثابت: افتتاحية ← المشهد العام (خريطة ومقارنات) ← مؤشرات ← قصص النجاح ثم المنجزات في مجموعة بطاقات واحدة.
  * يكفي تمرير كائن Pillar جديد من src/content/report.ts لإضافة الركيزتين التاليتين.
  */
 export function PillarChapter({ pillar }: { pillar: Pillar }) {
@@ -14,7 +13,6 @@ export function PillarChapter({ pillar }: { pillar: Pillar }) {
     snapshot: `${pillar.id}-snapshot`,
     indicators: `${pillar.id}-indicators`,
     stories: `${pillar.id}-stories`,
-    achievements: `${pillar.id}-achievements`,
   };
   return (
     <article
@@ -32,10 +30,7 @@ export function PillarChapter({ pillar }: { pillar: Pillar }) {
         <IndicatorBoard pillar={pillar} sectionId={ids.indicators} />
       </div>
       <div data-nav-sub={ids.stories}>
-        <StoryStack stories={pillar.stories} sectionId={ids.stories} pillarName={pillar.name} />
-      </div>
-      <div data-nav-sub={ids.achievements}>
-        <AchievementRows items={pillar.achievements} sectionId={ids.achievements} pillarName={pillar.name} />
+        <StoryStack stories={pillar.stories} achievements={pillar.achievements} sectionId={ids.stories} pillarName={pillar.name} />
       </div>
     </article>
   );

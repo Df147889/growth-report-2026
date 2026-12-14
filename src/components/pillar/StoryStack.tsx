@@ -2,18 +2,45 @@
 
 import { AnimatePresence, motion, useReducedMotion, type PanInfo } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { Story } from "@/content/types";
-import { IconArrowLeft, IconArrowRight } from "../Icons";
+import type { Achievement, Story } from "@/content/types";
+import { IconArrowLeft, IconArrowRight, IconTeam } from "../Icons";
 import { Media } from "../Media";
 import { SectionHead } from "../SectionHead";
 
 const SWIPE = 70;
 
 /**
- * قصص النجاح كبطاقات متراكبة: البطاقة الحالية في الأمام، وحواف التالية خلفها.
- * التنقل بالأزرار أو لوحة المفاتيح أو السحب الأفقي. كل بطاقة تعرض القصة كاملة مع صورتها.
+ * قصص النجاح ثم أبرز المنجزات كبطاقات متراكبة: البطاقة الحالية في الأمام، وحواف التالية خلفها.
+ * التنقل بالأزرار أو لوحة المفاتيح أو السحب الأفقي. كل بطاقة تعرض القصة كاملة مع صورتها والمساهمين فيها.
  */
-export function StoryStack({ stories, sectionId, pillarName }: { stories: Story[]; sectionId: string; pillarName: string }) {
+type Card = {
+  id: string;
+  kicker: string;
+  kickerSuffix?: string;
+  title: string;
+  whatWasDone: string;
+  result: string;
+  media?: string;
+  figure?: string;
+  contributors?: string[];
+};
+
+export function StoryStack({
+  stories: storyItems,
+  achievements = [],
+  sectionId,
+  pillarName,
+}: {
+  stories: Story[];
+  achievements?: Achievement[];
+  sectionId: string;
+  pillarName: string;
+}) {
+  // المنجزات دائمًا بعد قصص النجاح
+  const stories: Card[] = [
+    ...storyItems,
+    ...achievements.map((a) => ({ ...a, kicker: a.figure, figure: a.figure })),
+  ];
   const [index, setIndex] = useState(0);
   const [dir, setDir] = useState(1);
   const deckRef = useRef<HTMLDivElement>(null);
@@ -151,9 +178,28 @@ export function StoryStack({ stories, sectionId, pillarName }: { stories: Story[
                             <h4 className="scard__h">النتيجة</h4>
                             <p className="scard__p">{s.result}</p>
                           </div>
+                          {s.contributors?.length ? (
+                            <div className="scard__people">
+                              <h4 className="scard__h">المساهمون في هذا النجاح</h4>
+                              <ul className="scard__people-list">
+                                {s.contributors.map((c) => (
+                                  <li key={c} className="scard__person">
+                                    <span className="scard__avatar" aria-hidden="true">
+                                      <IconTeam width={16} height={16} />
+                                    </span>
+                                    {c}
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          ) : null}
                         </div>
                         <div className="scard__media">
-                          <Media id={s.media} sizes="(min-width: 1000px) 420px, 90vw" />
+                          {s.media ? (
+                            <Media id={s.media} sizes="(min-width: 1000px) 420px, 90vw" />
+                          ) : (
+                            <div className="scard__figure num">{s.figure}</div>
+                          )}
                         </div>
                       </motion.article>
                     );
