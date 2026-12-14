@@ -95,10 +95,10 @@ const frontTitle = (page) => page.locator('.scard[data-front="true"] .scard__tit
   check("الرقم الرئيسي ومصدره", hero.includes("8,356") && !hero.includes("المصدر"), hero.replace(/\n/g, " | "));
   const lay = await page.evaluate(() => {
     const r = (s) => document.querySelector(s)?.getBoundingClientRect();
-    const [lead, map, pie, cats] = [r(".gsnap__lead"), r(".gmap"), r(".pie"), r(".cchart")];
-    return { row: Math.abs(map.left - pie.left) < 4 && pie.top > map.bottom && cats.right < map.left + 4 && Math.abs(cats.top - map.top) < 4, below: map.top > lead.bottom, heroInMap: !!document.querySelector(".gmap .gsnap__hero") };
+    const [lead, map, pie, cats] = [r(".gsnap__lead"), r(".gmap"), r(".pie"), r(".catcards")];
+    return { row: pie.right < map.left + 4 && Math.abs(pie.top - map.top) < 4 && cats.top > map.bottom, below: map.top > lead.bottom, heroInMap: !!document.querySelector(".gmap .gsnap__hero") };
   });
-  check("النص بعرض الصفحة، وتحته الخريطة ثم النوع في عمود والتصنيف بجانبهما", lay.row && lay.below && lay.heroInMap, JSON.stringify(lay));
+  check("النص بعرض الصفحة، وتحته الخريطة والدائرة متجاورتان ثم بطاقات التصنيفات", lay.row && lay.below && lay.heroInMap, JSON.stringify(lay));
 
   // الخريطة
   await scrollTo(page, ".gmap");
@@ -137,14 +137,14 @@ const frontTitle = (page) => page.locator('.scard[data-front="true"] .scard__tit
   const segLabels = await page.locator(".pie__seg-label").allTextContents();
   check("أعداد 2026 على الشرائح، ولا جدول", segLabels.join(",") === "6,416,1,277,696" && (await page.locator(".pie__table").count()) === 0, segLabels.join(","));
   await page.mouse.move(5, 5);
-  const firstCat = await page.locator(".cchart__row .cchart__name").first().textContent();
-  const vals = await page.locator(".cchart__row").first().locator(".cchart__value").allInnerTexts();
-  check("التصنيفات: السنتان معًا لكل تصنيف", firstCat === "الخدمات الاجتماعية" && vals.join(",") === "26.58%,24.05%", `${firstCat} ${vals.join(",")}`);
-  check("لا «أخرى» ولا إجمالي في التصنيفات", (await page.locator(".cchart__row").count()) === 10 && (await page.locator(".cchart").getByText("أخرى").count()) === 0);
-  await page.locator(".cchart__row").nth(1).hover();
+  check("حُذفت شارة 2026 من الدائرة", (await page.locator(".pie__year").count()) === 0);
+  const firstCard = await page.locator(".catcard").first().innerText();
+  check("بطاقات التصنيفات: الاسم وعدد 2026 وأيقونة", (await page.locator(".catcard").count()) === 10 && firstCard.includes("الخدمات الاجتماعية") && firstCard.includes("233") && (await page.locator(".catcard__icon svg").count()) === 10, firstCard.replace(/\n/g, " | "));
+  check("لا «أخرى» ولا إجمالي في التصنيفات", (await page.locator(".catcards").getByText("أخرى").count()) === 0);
+  await page.locator(".catcard__hit").nth(1).hover();
   await page.waitForTimeout(300);
-  const ctip = await page.locator(".cchart .ctip").innerText();
-  check("تلميح التصنيف يعرض نسب السنتين فقط", ctip.includes("4.80%") && ctip.includes("13.11%") && !ctip.includes("294"), ctip.replace(/\n/g, " | "));
+  const ctip = await page.locator(".catcards .ctip").innerText();
+  check("المرور على بطاقة يعرض عدد السنتين", ctip.includes("2025") && ctip.includes("2026") && !ctip.includes("%"), ctip.replace(/\n/g, " | "));
   await page.screenshot({ path: `${SHOTS}/d-06-pair.png` });
   await scrollTo(page, "#growth-indicators");
   await page.screenshot({ path: `${SHOTS}/d-07-indicators.png` });
@@ -223,10 +223,11 @@ const frontTitle = (page) => page.locator('.scard[data-front="true"] .scard__tit
   await scrollTo(page, ".pie");
   await page.waitForTimeout(800);
   await page.screenshot({ path: `${SHOTS}/m-04a-pie.png` });
-  await scrollTo(page, ".cchart");
-  await page.locator(".cchart__row").nth(2).tap();
+  await scrollTo(page, ".catcards");
+  await page.waitForTimeout(800);
+  await page.locator(".catcard__hit").nth(2).tap();
   await page.waitForTimeout(400);
-  check("اللمس على تصنيف يعرض نسبته", (await page.locator(".cchart .ctip").innerText()).includes("%"));
+  check("اللمس على بطاقة تصنيف يعرض عدد السنتين", (await page.locator(".catcards .ctip").innerText()).includes("2025"));
   await page.screenshot({ path: `${SHOTS}/m-04b-categories.png` });
   await page.evaluate(() => document.querySelector(".gmap")?.scrollIntoView({ block: "start", behavior: "instant" }));
   await page.waitForTimeout(500);

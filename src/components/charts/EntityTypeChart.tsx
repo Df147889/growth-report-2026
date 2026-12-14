@@ -72,9 +72,6 @@ export function EntityTypeChart({ data, id }: { data: EntityTypeGrowth; id: stri
             let start = 0;
             return (
               <div key={year} className="pie__one">
-                <span className="pie__year num" style={{ background: YEAR_COLORS[year] }}>
-                  {year}
-                </span>
                 <div className="pie__ring">
                   <svg viewBox="0 0 120 120" className="pie__svg" role="img" aria-label={`${year}: ${data.items.map((d) => `${d.name} ${fmt.format(d[key])}`).join("، ")}`}>
                     <g transform="rotate(-90 60 60)">
