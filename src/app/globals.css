@@ -4349,3 +4349,23 @@ html[dir="rtl"] .tchart__bar{border-radius:4px 0 0 4px}
 .gsnap__trio .pie__key{font-size:.86rem}
 .gsnap__trio .pie__key .pie__swatch{width:12px;height:12px}
 @media (min-width:700px){.gsnap__trio .pie__legend{flex-wrap:nowrap;gap:12px}.gsnap__trio .pie__key{font-size:.8rem;gap:6px}}
+
+/* الفهرس شريط واحد بعرض الصفحة ثابت في الأعلى: أقسام الركيزة الحالية داخل الشريط نفسه بجانب اسمها، فلا يطفو شيء فوق المحتوى */
+@media (min-width:1100px){
+  html{scroll-padding-top:84px}
+  .rail,.rail:hover,.rail:focus-within{top:0;inset-inline:0;margin:0;width:auto;max-width:none;justify-content:center;gap:10px;padding:8px 16px;border-radius:0;
+    background:#202B45;box-shadow:0 1px 0 rgba(255,255,255,.06),0 10px 30px -18px rgba(32,43,69,.7)}
+  .rail[data-hidden="true"],html[dir="rtl"] .rail[data-hidden="true"]{transform:translateY(-100%)}
+  .rail .toc__item.is-current{display:flex;align-items:center;gap:4px;padding:3px;border-radius:999px;background:rgba(255,255,255,.1)}
+  .rail .toc__item.is-current>.toc__link{height:36px}
+  .rail .toc__sub,.rail:hover .toc__sub,.rail:focus-within .toc__sub{position:static;transform:none;left:auto;width:auto;margin:0;padding:0;gap:2px;background:none;box-shadow:none;border-radius:999px}
+  .rail .toc__sublink,.rail:hover .toc__sublink,.rail:focus-within .toc__sublink{height:36px;padding-inline:10px 12px;color:rgba(255,255,255,.75)}
+  .rail .toc__sublink:hover{background:rgba(255,255,255,.12);color:#fff}
+  .rail .toc__sublink[aria-current="true"]{background:#337BA8;color:#fff}
+  .rail .toc__sublink .toc__label{font-size:.8rem}
+}
+/* شاشات أضيق: الأقسام غير الحالية بالأيقونة فقط حتى يتسع الشريط */
+@media (min-width:1100px) and (max-width:1379px){
+  .rail .toc__item:not(.is-current)>.toc__link .toc__label{position:absolute!important;width:1px;height:1px;overflow:hidden!important;clip:rect(0 0 0 0);white-space:nowrap}
+  .rail .toc__item:not(.is-current)>.toc__link{padding-inline:11px;gap:0}
+}

@@ -73,7 +73,7 @@ function Toc({ state, onNavigate }: { state: ScrollState; onNavigate?: () => voi
         const Icon = navIcons[item.icon];
         return (
           <li key={item.id} className={`toc__item ${current ? "is-current" : ""} ${done ? "is-done" : ""}`}>
-            <a href={`#${item.id}`} className="toc__link" aria-current={current ? "true" : undefined} onClick={onNavigate}>
+            <a href={`#${item.id}`} className="toc__link" title={item.label} aria-current={current ? "true" : undefined} onClick={onNavigate}>
               <span className="toc__icon" aria-hidden="true">
                 <Icon width={20} height={20} />
               </span>
