@@ -4372,3 +4372,6 @@ html[dir="rtl"] .tchart__bar{border-radius:4px 0 0 4px}
 
 /* قسم قصص النجاح متطابق في كل الركائز: ألوان الركيزة الأولى مهما كان لون الملف */
 .folder .stories{--fc:#262B47;--fc-ink:#FFFFFF;--fc-soft:rgba(255,255,255,.78);--fc-accent:#99BDD3;color:#fff}
+/* خلفية قصص النجاح درجة أغمق من لون كل ركيزة (مثل الكحلي داخل ملف الركيزة الأولى) */
+.folder[data-pillar="enablement"] .stories{background:#22355A}
+.folder[data-pillar="satisfaction"] .stories{background:#244872}

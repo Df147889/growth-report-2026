@@ -206,9 +206,9 @@ const frontTitle = (page) => page.locator('#growth-stories .scard[data-front="tr
   const look = await page.evaluate(() => ["growth", "enablement", "satisfaction"].map((id) => {
     const sec = document.getElementById(id + "-stories");
     const st = (sel) => { const el = sec.querySelector(sel); if (!el) return "none"; const c = getComputedStyle(el); return [c.color, c.backgroundColor, c.fontSize, c.fontWeight, c.opacity].join(","); };
-    return [".shead__title", ".shead__main .kicker", ".stories__counter", ".stories__idx-title", ".stories__idx", ".scard", ".scard__media", ".scard__kicker", ".scard__title", ".stack__hint"].map(st).join(" | ") + " | " + getComputedStyle(sec).backgroundColor;
+    return [".shead__title", ".shead__main .kicker", ".stories__counter", ".stories__idx-title", ".stories__idx", ".scard", ".scard__media", ".scard__kicker", ".scard__title", ".stack__hint"].map(st).join(" | ");
   }));
-  check("قسم قصص النجاح متطابق الشكل في الركائز الثلاث", look[0] === look[1] && look[1] === look[2] && !look[0].includes("none"), look.join("\n   "));
+  check("قسم قصص النجاح متطابق الشكل في الركائز الثلاث (عدا لون الخلفية)", look[0] === look[1] && look[1] === look[2] && !look[0].includes("none"), look.join("\n   "));
   await noHorizontalScroll(page, "سطح المكتب");
   check("لا أخطاء في وحدة التحكم (سطح المكتب)", errors.length === 0, errors.slice(0, 3).join(" || "));
   await ctx.close();
