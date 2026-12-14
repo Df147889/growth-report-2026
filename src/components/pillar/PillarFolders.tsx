@@ -3,11 +3,11 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { pillars } from "@/content/report";
 
-/** ألوان الملفات من دليل الهوية: الكحلي (533C)، والفيروزي (2232C)، والأزرق (7697C). */
+/** ألوان الملفات: الكحلي، ثم درجتا الأزرق (الأزرق #337BA8 والأزرق الفاتح #99BDD3). */
 const FOLDER_COLORS = [
   { bg: "#262B47", ink: "#FFFFFF", soft: "rgba(255,255,255,.78)", accent: "#99BDD3" },
-  { bg: "#69B2B0", ink: "#262B47", soft: "rgba(38,43,71,.82)", accent: "#FFFFFF" },
-  { bg: "#4080AB", ink: "#FFFFFF", soft: "rgba(255,255,255,.84)", accent: "#D9E6EE" },
+  { bg: "#337BA8", ink: "#FFFFFF", soft: "rgba(255,255,255,.84)", accent: "#CCDEE9" },
+  { bg: "#99BDD3", ink: "#202B45", soft: "rgba(32,43,69,.82)", accent: "#202B45" },
 ];
 
 /**
