@@ -96,9 +96,9 @@ const frontTitle = (page) => page.locator('.scard[data-front="true"] .scard__tit
   const lay = await page.evaluate(() => {
     const r = (s) => document.querySelector(s)?.getBoundingClientRect();
     const [lead, map, pie, cats] = [r(".gsnap__lead"), r(".gmap"), r(".pie"), r(".cchart")];
-    return { row: map.left > pie.left && pie.left > cats.left && Math.abs(map.top - pie.top) < 4 && Math.abs(pie.top - cats.top) < 4, below: map.top > lead.bottom, heroInMap: !!document.querySelector(".gmap .gsnap__hero") };
+    return { row: Math.abs(map.left - pie.left) < 4 && pie.top > map.bottom && cats.right < map.left + 4 && Math.abs(cats.top - map.top) < 4, below: map.top > lead.bottom, heroInMap: !!document.querySelector(".gmap .gsnap__hero") };
   });
-  check("النص بعرض الصفحة، وتحته الخريطة والنوع والتصنيف في صف واحد", lay.row && lay.below && lay.heroInMap, JSON.stringify(lay));
+  check("النص بعرض الصفحة، وتحته الخريطة ثم النوع في عمود والتصنيف بجانبهما", lay.row && lay.below && lay.heroInMap, JSON.stringify(lay));
 
   // الخريطة
   await scrollTo(page, ".gmap");
@@ -129,10 +129,10 @@ const frontTitle = (page) => page.locator('.scard[data-front="true"] .scard__tit
   await scrollTo(page, ".gsnap__pair");
   await page.waitForTimeout(800);
   const totals = await page.locator(".pie__total").allInnerTexts();
-  check("المجموع في الدائرتين", totals.join(",") === "8,389" && (await page.locator(".pie__growth:not(.pie__growth--empty)").innerText()).includes("+18.37%"), totals.join(","));
+  check("المجموع في الدائرة وأربعة أنواع بلا شارة النمو", totals.join(",") === "8,415" && (await page.locator(".pie__growth").count()) === 0 && (await page.locator(".pie__key").count()) === 4, totals.join(","));
   await page.locator(".pie__key").nth(1).hover();
   await page.waitForTimeout(300);
-  check("المرور على نوع يبرزه في الدائرتين", (await page.locator(".pie__key.is-dim").count()) === 2);
+  check("المرور على نوع يبرزه في الدائرة", (await page.locator(".pie__key.is-dim").count()) === 3);
   await page.locator(".pie__seg").nth(0).hover({ position: { x: 3, y: 3 }, force: true }).catch(() => {});
   const segLabels = await page.locator(".pie__seg-label").allTextContents();
   check("أعداد 2026 على الشرائح، ولا جدول", segLabels.join(",") === "6,416,1,277,696" && (await page.locator(".pie__table").count()) === 0, segLabels.join(","));

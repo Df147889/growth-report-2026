@@ -4165,3 +4165,17 @@ html[dir="rtl"] .tchart__bar{border-radius:4px 0 0 4px}
 .scard__avatar{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#E4EEF6;color:var(--blue)}
 .scard__figure{height:100%;min-height:260px;display:grid;place-items:center;padding:var(--s-5);border-radius:var(--r-l);background:var(--navy);color:#fff;font-size:var(--step-5);font-weight:700;text-align:center;line-height:1.1}
 @media (max-width:759px){.scard__figure{min-height:160px;font-size:var(--step-4)}}
+
+/* الخريطة ثم النوع في عمود، والتصنيف بعرض العمود الآخر وطوله */
+@media (min-width:1000px){
+  .gsnap__pair.gsnap__trio{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"map cats" "pie cats";align-items:stretch}
+  .gsnap__trio>:nth-child(1){grid-area:map}
+  .gsnap__trio>:nth-child(2){grid-area:pie}
+  .gsnap__trio>:nth-child(3){grid-area:cats}
+  .gsnap__trio .cchart__row{grid-template-columns:minmax(120px,220px) minmax(0,1fr);gap:var(--s-3)}
+}
+@media (min-width:1000px){
+  .gsnap__trio .cchart{display:flex;flex-direction:column}
+  .gsnap__trio .cchart__plot{flex:1;display:flex;flex-direction:column}
+  .gsnap__trio .cchart__rows{flex:1;align-content:space-evenly}
+}

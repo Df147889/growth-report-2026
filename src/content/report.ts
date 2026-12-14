@@ -237,12 +237,12 @@ export const growthPillar: Pillar = {
       currentYear: "2026",
       totalLabel: "المجموع", // نص واجهة
       addedLabel: "إضافات 2026",
-      growthNote: "+18.37% نمو في الرصيد",
       // رصيد 2025 (7,087) مقابل رصيد 2026 التراكمي (8,389) = رصيد 2025 + إضافات 2026 (1,302)
       items: [
         { name: "جمعية أهلية", previous: 5564, added: 852, current: 6416 },
         { name: "صندوق عائلي", previous: 945, added: 332, current: 1277 },
         { name: "مؤسسة أهلية", previous: 578, added: 118, current: 696 },
+        { name: "صندوق أهلي", previous: 21, added: 5, current: 26 },
       ],
     },
     // طريقة الحساب: إضافات 2026 في المنطقة ÷ رصيد المنطقة في 2025 × 100

@@ -9,9 +9,11 @@ import { ChartHead, ChartTip, useChartTip, YEAR_COLORS } from "./ChartTip";
 const fmt = new Intl.NumberFormat("en-US");
 const pctFmt = new Intl.NumberFormat("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 /** ألوان أنواع الكيانات: من الكحلي إلى الأزرق الفاتح (ثابتة لكل نوع في الدائرتين). */
-const TYPE_COLORS = ["#202B45", "#6F93B8", "#B8D0E3"];
+const TYPE_COLORS = ["#202B45", "#6F93B8", "#B8D0E3", "#69B2B0"];
 /** لون العدد فوق كل شريحة بما يقرأ عليها. */
-const LABEL_INK = ["#FFFFFF", "#FFFFFF", "#202B45"];
+const LABEL_INK = ["#FFFFFF", "#FFFFFF", "#202B45", "#202B45"];
+/** الشرائح الأصغر من هذه النسبة لا تتسع لعددها: يظهر عند المرور فقط. */
+const MIN_LABEL_PCT = 4;
 
 type Item = EntityTypeGrowth["items"][number];
 
@@ -108,6 +110,7 @@ export function EntityTypeChart({ data, id }: { data: EntityTypeGrowth; id: stri
                         const pct = share(d, key);
                         const mid = acc + pct / 2;
                         acc += pct;
+                        if (pct < MIN_LABEL_PCT) return null;
                         const ang = ((mid * 3.6 - 90) * Math.PI) / 180;
                         return (
                           <text
