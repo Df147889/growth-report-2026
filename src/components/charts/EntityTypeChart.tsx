@@ -164,6 +164,7 @@ export function EntityTypeChart({ data, id }: { data: EntityTypeGrowth; id: stri
             >
               <span className="pie__swatch" style={{ background: TYPE_COLORS[i] }} aria-hidden="true" />
               {d.name}
+              <span className="pie__key-num num">{fmt.format(d.current)}</span>
             </li>
           ))}
         </ul>

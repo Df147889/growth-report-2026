@@ -129,7 +129,7 @@ const frontTitle = (page) => page.locator('.scard[data-front="true"] .scard__tit
   await scrollTo(page, ".gsnap__pair");
   await page.waitForTimeout(800);
   const totals = await page.locator(".pie__total").allInnerTexts();
-  check("المجموع في الدائرة وأربعة أنواع بلا شارة النمو", totals.join(",") === "8,415" && (await page.locator(".pie__growth").count()) === 0 && (await page.locator(".pie__key").count()) === 4, totals.join(","));
+  check("المجموع في الدائرة وأربعة أنواع بلا شارة النمو", totals.join(",") === "8,415" && (await page.locator(".pie__growth").count()) === 0 && (await page.locator(".pie__key").count()) === 4 && (await page.locator(".pie__key").nth(3).innerText()).includes("26"), totals.join(","));
   await page.locator(".pie__key").nth(1).hover();
   await page.waitForTimeout(300);
   check("المرور على نوع يبرزه في الدائرة", (await page.locator(".pie__key.is-dim").count()) === 3);
