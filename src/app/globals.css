@@ -4337,3 +4337,15 @@ html[dir="rtl"] .tchart__bar{border-radius:4px 0 0 4px}
   .rail:hover .toc__link,.rail:focus-within .toc__link{width:auto;padding-inline:14px 16px}
   .rail .toc__sublink{flex:none}
 }
+
+/* دائرة التوزيع حسب نوع الكيان أكبر تملأ البطاقة، والأعداد حولها أوضح */
+.gsnap__trio .pie__pair .pie__one,.gsnap__trio .pie__one{width:100%}
+.gsnap__trio .pie__ring{width:min(340px,calc(100% - 130px));margin:48px auto 40px}
+.pie__seg-label,.gsnap__trio .pie__seg-label{font-size:6.4px;font-weight:800}
+.gsnap__trio .pie__total{font-size:clamp(2.2rem,3.4vw,3.2rem)}
+.gsnap__trio .pie__total-label{font-size:.9rem}
+@media (max-width:699px){.gsnap__trio .pie__ring{width:min(260px,calc(100% - 110px))}}
+.gsnap__trio .pie__ring{width:min(360px,calc(100% - 96px));margin:40px auto 36px}
+.gsnap__trio .pie__key{font-size:.86rem}
+.gsnap__trio .pie__key .pie__swatch{width:12px;height:12px}
+@media (min-width:700px){.gsnap__trio .pie__legend{flex-wrap:nowrap;gap:12px}.gsnap__trio .pie__key{font-size:.8rem;gap:6px}}
