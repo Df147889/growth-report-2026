@@ -170,7 +170,8 @@ export interface CategoryShares {
   years: string[];
   /** تصنيفات تُميَّز بلون في البطاقات */
   highlight?: string[];
-  items: { name: string; shares: Record<string, Percent>; counts: Record<string, number> }[];
+  /** total = عدد كل السنوات، ويظهر على البطاقة؛ counts = أعداد كل سنة عند المرور */
+  items: { name: string; counts: Record<string, number>; total: number }[];
 }
 
 /** «المشهد العام» الخاص بكل ركيزة: يُعرض في بداية فصلها. */

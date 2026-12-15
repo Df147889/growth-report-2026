@@ -39,6 +39,14 @@ const IconCulture = (p: P) => (
     <circle cx="16.5" cy="16.5" r="2.5" />
   </svg>
 );
+const IconFund = (p: P) => (
+  <svg {...base} {...p}>
+    <rect x="3.5" y="5" width="17" height="14" rx="2.5" />
+    <circle cx="12" cy="12" r="3" />
+    <path d="M12 9v-.5M12 15.5V15M7 19v1.5M17 19v1.5" />
+  </svg>
+);
+
 const IconMegaphone = (p: P) => (
   <svg {...base} {...p}>
     <path d="M4 10v4h3l8 4.5v-13L7 10z" />
@@ -56,6 +64,7 @@ const CATEGORY_ICONS: Record<string, ComponentType<P>> = {
   "التنمية والإسكان": IconHome,
   "الثقافة والترفيه": IconCulture,
   "دعم العمل الخيري": IconCoins,
+  "الصناديق الأهلية": IconFund,
   "الروابط المهنية": IconBusiness,
   "التأييد والمؤازرة": IconMegaphone,
 };
@@ -65,12 +74,11 @@ const fmt = new Intl.NumberFormat("en-US");
 /** التوزيع حسب تصنيف الكيان: بطاقة لكل تصنيف بأيقونته وعدد كيانات أحدث سنة؛ المرور أو اللمس يُبرز البطاقة ويعرض عدد السنتين داخلها. */
 export function CategoryChart({ data, id }: { data: CategoryShares; id: string }) {
   const [active, setActive] = useState<string | null>(null);
-  const last = data.years[data.years.length - 1];
   // التصنيفات المميّزة أولًا، ثم البقية؛ وداخل كل مجموعة من الأكبر إلى الأصغر
   const cards = useMemo(() => {
     const key = (n: string) => (data.highlight?.includes(n) ? 0 : 1);
-    return [...data.items].sort((a, b) => key(a.name) - key(b.name) || b.counts[last] - a.counts[last]);
-  }, [data.items, data.highlight, last]);
+    return [...data.items].sort((a, b) => key(a.name) - key(b.name) || b.total - a.total);
+  }, [data.items, data.highlight]);
 
   return (
     <figure className="gcard catcards" aria-labelledby={id}>
@@ -94,7 +102,7 @@ export function CategoryChart({ data, id }: { data: CategoryShares; id: string }
                 <span className="catcard__icon" aria-hidden="true">
                   <Icon width={22} height={22} />
                 </span>
-                <span className="catcard__count num">{fmt.format(d.counts[last])}</span>
+                <span className="catcard__count num">{fmt.format(d.total)}</span>
                 <span className="catcard__name">{d.name}</span>
                 {/* عدد السنتين: يظهر عند إبراز البطاقة */}
                 <span className="catcard__years" aria-hidden="true">
