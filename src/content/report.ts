@@ -240,7 +240,7 @@ export const growthPillar: Pillar = {
         { name: "جمعية أهلية", previous: 5564, added: 852, current: 6416 },
         { name: "صندوق عائلي", previous: 945, added: 332, current: 1277 },
         { name: "مؤسسة أهلية", previous: 578, added: 118, current: 696 },
-        { name: "صندوق أهلي", previous: 21, added: 5, current: 26 },
+        { name: "صندوق أهلي", previous: 5, added: 21, current: 26 },
       ],
     },
     // طريقة الحساب: إضافات 2026 في المنطقة ÷ رصيد المنطقة في 2025 × 100
