@@ -97,10 +97,10 @@ const items: MediaItem[] = [
   },
   {
     id: "story-riyadh-arts",
-    src: null,
-    alt: "صورة لقصة تسجيل جامعة الرياض للفنون",
+    src: "/images/final/story-riyadh-arts.webp",
+    alt: "مدخل مبنى بواجهة زجاجية بين جدارين حجريين، لقصة تسجيل جامعة الرياض للفنون",
     fit: "cover",
-    focus: "50% 50%",
+    focus: "50% 55%",
     ratio: "4 / 3",
     slot: "قصة نجاح — 1600×1600 بكسل، تُقص حول نقطة التركيز في البطاقة وقارئ القصة",
   },
