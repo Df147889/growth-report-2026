@@ -126,11 +126,11 @@ export function MapExplorer({ data, id, lead }: { data: RegionGrowth; id: string
   const focusGeo = focusIso && geo ? geo.regions.find((g) => g.iso === focusIso) : null;
   const focusItem = focusIso ? byIso.get(focusIso) : null;
 
-  // التلميح: الاسم، والعدد في السنتين، ونسبة النمو
+  // التلميح: الاسم، والإجمالي، وعدد آخر سنة، ونسبة النمو (عدد آخر سنة مقارنةً بالرصيد قبله)
   const tipRows = (r: RegionGrowth["items"][number]): TipRow[] => [
+    ...(r.total != null ? [{ label: "الإجمالي", value: fmt.format(r.total) }] : []),
     // العدد غير المتوفر يُكتب «00» كما في التقرير حتى يُستكمل
-    { label: data.previousYear, value: r.previous != null ? fmt.format(r.previous) : "00", color: YEAR_COLORS[data.previousYear] },
-    ...(r.current != null ? [{ label: data.currentYear, value: fmt.format(r.current), color: YEAR_COLORS[data.currentYear] }] : []),
+    { label: data.currentYear, value: r.current != null ? fmt.format(r.current) : "00", color: YEAR_COLORS[data.currentYear] },
     { label: data.legendTitle, value: r.growth.display, strong: true },
   ];
   const tip: TipState | null =
@@ -154,7 +154,7 @@ export function MapExplorer({ data, id, lead }: { data: RegionGrowth; id: string
 
   return (
     <figure className="gcard gmap" ref={sceneRef} aria-labelledby={id}>
-      <ChartHead id={id} title={data.title} hint="مرّر على المنطقة لعرض بيانات السنتين ونسبة النمو." />
+      <ChartHead id={id} title={data.title} />
       {lead}
 
       {/* الجوال: اختيار المنطقة من قائمة مرتبطة بالخريطة */}
@@ -262,7 +262,8 @@ export function MapExplorer({ data, id, lead }: { data: RegionGrowth; id: string
           </div>
         ) : null}
       </div>
-
+      {/* تنبيه التمرير أسفل الخريطة */}
+      <p className="hint-note hint-note--below">مرّر على المنطقة لعرض الإجمالي وعدد 2026 ونسبة النمو.</p>
     </figure>
   );
 }

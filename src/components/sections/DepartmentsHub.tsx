@@ -85,7 +85,6 @@ export function DepartmentsHub() {
           <h3 id="departments-title" className="sector__viz-title">
             {about.departmentsHeading}
           </h3>
-          <p className="hint-note hint-note--dark">مرّر على العناصر لعرض التفاصيل.</p>
           <div className={`dmap ${dep ? "has-active" : ""} ${aud ? "has-aud" : ""}`}
             onMouseLeave={() => {
               setActive(null);
@@ -218,6 +217,8 @@ export function DepartmentsHub() {
               </ul>
             </div>
           </div>
+          {/* تنبيه التمرير أسفل المخطط */}
+          <p className="hint-note hint-note--dark">مرّر على العناصر لعرض التفاصيل.</p>
         </Reveal>
       </div>
     </div>

@@ -4752,3 +4752,26 @@ a.sarrows__btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .catcards__extra .catcard__count{font-size:var(--step-1);font-weight:800;margin-inline-end:auto}
 .catcards__extra .catcard__meta{flex-direction:row;align-items:center;gap:10px;margin:0}
 .catcards__extra .catcard__meta .catcard__year>span.num{background:#fff}
+/* الصناديق الأهلية بشكل ملاحظة صغيرة، وفواصل واضحة بين الإجمالي والسنة والنسبة */
+.catcards__extra{background:none;padding:0 2px;gap:4px 0;font-size:.78rem;color:#5B6478}
+.catcards__extra-name{font-size:.78rem;font-weight:700;color:#5B6478}
+.catcards__extra-name::before{content:"* "}
+.catcards__extra-name::after{content:":";margin-inline-end:6px}
+.catcards__extra .catcard__count{font-size:.86rem;font-weight:800;color:var(--navy);margin:0}
+.catcards__extra .catcard__meta::before,.catcards__extra .catcard__year::after{content:"·";margin-inline:10px;color:#9AA3B5;font-weight:700}
+.catcards__extra .catcard__meta{gap:0}
+.catcards__extra .catcard__meta .catcard__year>span.num{background:#E6EFF6}
+.catcards__extra .catcard__meta .catcard__year b{font-size:.84rem}
+.catcards__extra .catcard__pct{box-shadow:none;background:#E6EFF6}
+.hint-note--below{text-align:center;margin:6px 0 0}
+.hint-note--dark{margin:10px 0 0}
+@media (min-width:1100px) and (min-height:620px){
+  .gsnap__trio .pie__ring{width:clamp(150px,min(calc(100cqw - 84px),calc(100cqh - 56px)),340px)}
+}
+/* محاذاة عناصر سطر الصناديق على خط واحد */
+.catcards__extra,.catcards__extra .catcard__meta,.catcards__extra .catcard__year,.catcards__extra .catcard__pct{align-items:center;line-height:1}
+.catcards__extra>*,.catcards__extra .catcard__meta>*,.catcards__extra .catcard__year>*{line-height:1;display:inline-flex;align-items:center}
+.catcards__extra .catcard__year>span.num,.catcards__extra .catcard__pct{height:20px;box-sizing:border-box;padding-block:0}
+.catcards__extra-name::after{margin-inline-end:8px}
+/* الغلاف: السنة على سطر العنوان نفسه وبحجمه */
+.cover__year{display:inline;font-size:inherit;line-height:inherit;text-align:inherit}

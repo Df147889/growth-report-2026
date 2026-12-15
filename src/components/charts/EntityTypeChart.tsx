@@ -33,10 +33,16 @@ export function EntityTypeChart({ data, id }: { data: EntityTypeGrowth; id: stri
   const content = (d: Item) => ({
     key: d.name,
     title: d.name,
-    rows: [
-      { label: data.previousYear, value: fmt.format(d.yearly?.[data.previousYear] ?? d.previous), color: YEAR_COLORS[data.previousYear] },
-      { label: data.currentYear, value: fmt.format(d.yearly?.[data.currentYear] ?? d.added), color: YEAR_COLORS[data.currentYear] },
-    ],
+    // الإجمالي، وعدد آخر سنة، ونسبة النمو: عدد آخر سنة مقارنةً بالرصيد قبله (الإجمالي ناقص عددها)
+    rows: (() => {
+      const added = d.yearly?.[data.currentYear] ?? d.added;
+      const base = d.current - added;
+      return [
+        { label: "الإجمالي", value: fmt.format(d.current) },
+        { label: data.currentYear, value: fmt.format(added), color: YEAR_COLORS[data.currentYear] },
+        ...(base > 0 ? [{ label: "نسبة النمو", value: `+${((added / base) * 100).toFixed(2)}%`, strong: true }] : []),
+      ];
+    })(),
   });
 
   const pointer = (d: Item) => ({
@@ -61,7 +67,7 @@ export function EntityTypeChart({ data, id }: { data: EntityTypeGrowth; id: stri
 
   return (
     <figure className="gcard pie" aria-labelledby={id}>
-      <ChartHead id={id} title={data.title} description={data.description} hint="مرّر على الدائرة لعرض بيانات السنتين." />
+      <ChartHead id={id} title={data.title} description={data.description} />
       <div className="pie__plot" ref={boxRef}>
         <div className="pie__pair">
           {years.filter((y) => y.key === "current").map(({ year, key }, yi) => {
@@ -161,6 +167,8 @@ export function EntityTypeChart({ data, id }: { data: EntityTypeGrowth; id: stri
         </ul>
         <ChartTip tip={tip} />
       </div>
+      {/* تنبيه التمرير أسفل الدائرة */}
+      <p className="hint-note hint-note--below">مرّر على الدائرة لعرض الإجمالي وعدد 2026 ونسبة النمو.</p>
     </figure>
   );
 }

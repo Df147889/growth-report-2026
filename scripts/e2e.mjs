@@ -115,7 +115,7 @@ const frontTitle = (page) => page.locator('#growth-stories .scard[data-front="tr
   await page.locator('#growth-snapshot path.gregion[aria-label^="القصيم"]').hover();
   await page.waitForTimeout(400);
   const tip = await page.locator(".gmap .ctip").innerText();
-  check("التمرير على منطقة يعرض الاسم والعدد والنسبة", tip.includes("القصيم") && tip.includes("0.00%") && tip.includes("139"), tip.replace(/\n/g, " | "));
+  check("التمرير على منطقة يعرض الاسم والعدد والنسبة", tip.includes("القصيم") && tip.includes("+19.91%") && tip.includes("837") && tip.includes("139"), tip.replace(/\n/g, " | "));
   const align = await page.locator(".gmap .ctip__box").evaluate((el) => getComputedStyle(el).textAlign);
   check("نص التلميح محاذى لليمين", align === "right", align);
   check("التلميح يعرض صورة المنطقة", (await page.locator(".gmap .ctip [data-media-id='region-SA-05'] img").count()) === 1);
@@ -125,7 +125,7 @@ const frontTitle = (page) => page.locator('#growth-stories .scard[data-front="tr
   await page.keyboard.press("Enter");
   await page.waitForTimeout(300);
   const tip2 = await page.locator(".gmap .ctip").innerText();
-  check("اختيار منطقة بلوحة المفاتيح", tip2.includes("حائل") && tip2.includes("-58.97%"), tip2.replace(/\n/g, " | "));
+  check("اختيار منطقة بلوحة المفاتيح", tip2.includes("حائل") && tip2.includes("+8.00%"), tip2.replace(/\n/g, " | "));
   check("حُذفت الخطوط والدوائر الزخرفية", (await page.locator(".brand-lines, .hub__links, .audience__shape, .cover__stats, .cover__eyebrow").count()) === 0);
   check("لا نصوص مؤقتة أو تجريبية", !(await page.locator("body").innerText()).match(/مؤقت|بانتظار|توضيحي|مكان صورة|مكان فيديو/));
 
@@ -247,11 +247,11 @@ const frontTitle = (page) => page.locator('#growth-stories .scard[data-front="tr
   await page.locator('#growth-snapshot path.gregion[aria-label^="الرياض"]').tap();
   await page.waitForTimeout(500);
   const tip = await page.locator(".gmap .ctip").innerText();
-  check("اللمس على منطقة في الجوال يعرض نسبتها", tip.includes("الرياض") && tip.includes("-2.78%"), tip.replace(/\n/g, " | "));
+  check("اللمس على منطقة في الجوال يعرض نسبتها", tip.includes("الرياض") && tip.includes("+18.50%"), tip.replace(/\n/g, " | "));
   await page.locator(".gmap__pick select").selectOption("SA-12");
   await page.waitForTimeout(500);
   const tip3 = await page.locator(".gmap .ctip").innerText();
-  check("اختيار المنطقة من القائمة في الجوال", tip3.includes("الجوف") && tip3.includes("+92.00%"), tip3.replace(/\n/g, " | "));
+  check("اختيار المنطقة من القائمة في الجوال", tip3.includes("الجوف") && tip3.includes("+25.95%"), tip3.replace(/\n/g, " | "));
   await scrollTo(page, ".pie");
   await page.waitForTimeout(800);
   await page.screenshot({ path: `${SHOTS}/m-04a-pie.png` });
