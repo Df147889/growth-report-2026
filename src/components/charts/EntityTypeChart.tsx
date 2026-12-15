@@ -4,6 +4,7 @@ import { motion, useInView, useReducedMotion } from "motion/react";
 import { useRef, useState } from "react";
 import type { EntityTypeGrowth } from "@/content/types";
 import { TrendTriangle } from "../Trend";
+import { pctText } from "./CategoryChart";
 import { ChartHead, ChartTip, useChartTip, YEAR_COLORS } from "./ChartTip";
 
 const fmt = new Intl.NumberFormat("en-US");
@@ -40,7 +41,7 @@ export function EntityTypeChart({ data, id }: { data: EntityTypeGrowth; id: stri
       return [
         { label: "الإجمالي", value: fmt.format(d.current) },
         { label: data.currentYear, value: fmt.format(added), color: YEAR_COLORS[data.currentYear] },
-        ...(base > 0 ? [{ label: "نسبة النمو", value: `+${((added / base) * 100).toFixed(2)}%`, strong: true }] : []),
+        ...(base > 0 ? [{ label: "نسبة النمو", value: `+${pctText((added / base) * 100)}%`, strong: true }] : []),
       ];
     })(),
   });

@@ -4773,8 +4773,6 @@ a.sarrows__btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .catcards__extra>*,.catcards__extra .catcard__meta>*,.catcards__extra .catcard__year>*{line-height:1;display:inline-flex;align-items:center}
 .catcards__extra .catcard__year>span.num,.catcards__extra .catcard__pct{height:20px;box-sizing:border-box;padding-block:0}
 .catcards__extra-name::after{margin-inline-end:8px}
-/* الغلاف: السنة على سطر العنوان نفسه وبحجمه */
-.cover__year{display:inline;font-size:inherit;line-height:inherit;text-align:inherit}
 /* بطاقة التصنيف: السنة وعددها في الزاوية اليسرى العليا، ونسبة النمو في الزاوية اليسرى السفلى */
 @media (min-width:1100px) and (min-height:620px){
   .gsnap__trio .catcard__hit{align-items:stretch}
@@ -4799,3 +4797,5 @@ a.sarrows__btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
   .gsnap__trio .pie__plot{justify-content:center;gap:14px}
   .gsnap__trio .pie__pair{flex:0 0 auto;min-height:0;height:clamp(230px,calc(100svh - 500px),380px)}
 }
+/* الغلاف: مسافة بين العنوان والسنة حتى لا تزاحم السنةُ حروفَ «التقرير السنوي» النازلة */
+.cover__year{margin-top:.18em}

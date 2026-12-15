@@ -36,7 +36,8 @@ export function Cover() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, delay: 0.3, ease }}
           >
-            {cover.title} <span className="cover__year num">{cover.year}</span>
+            {cover.title}
+            <span className="cover__year num">{cover.year}</span>
           </motion.h1>
           <motion.p
             className="cover__org"

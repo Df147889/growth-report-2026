@@ -73,11 +73,14 @@ const fmt = new Intl.NumberFormat("en-US");
 
 type Item = CategoryShares["items"][number];
 
+/** نسبة بمنزلتين عشريتين دون أصفار زائدة بعد الفاصلة (24.00 ← 24، 18.50 ← 18.5). */
+export const pctText = (v: number) => String(Number(v.toFixed(2)));
+
 /** عدد آخر سنة ونسبة الزيادة فيها: عددها مقارنةً بالرصيد قبلها (الكلي ناقص عددها). */
 function Meta({ d, year }: { d: Item; year: string }) {
   const added = d.counts[year] ?? 0;
   const base = d.total - added;
-  const pct = base > 0 ? `${((added / base) * 100).toFixed(2)}%` : "";
+  const pct = base > 0 ? `${pctText((added / base) * 100)}%` : "";
   return (
     <span className="catcard__meta" aria-hidden="true">
       <span className="catcard__year">
@@ -97,7 +100,7 @@ function Meta({ d, year }: { d: Item; year: string }) {
 const label = (d: Item, year: string) => {
   const added = d.counts[year] ?? 0;
   const base = d.total - added;
-  return `${d.name}: ${fmt.format(d.total)}، ${year}: ${fmt.format(added)}${base > 0 ? `، زيادة ${((added / base) * 100).toFixed(2)}%` : ""}`;
+  return `${d.name}: ${fmt.format(d.total)}، ${year}: ${fmt.format(added)}${base > 0 ? `، زيادة ${pctText((added / base) * 100)}%` : ""}`;
 };
 
 /** التوزيع حسب تصنيف الكيان: بطاقة لكل تصنيف بأيقونته وعدد كل السنوات، وتحته عدد آخر سنة ونسبة الزيادة فيها ظاهرة دون تمرير. */
