@@ -61,7 +61,7 @@ export function EntityTypeChart({ data, id }: { data: EntityTypeGrowth; id: stri
 
   return (
     <figure className="gcard pie" aria-labelledby={id}>
-      <ChartHead id={id} title={data.title} description={data.description} />
+      <ChartHead id={id} title={data.title} description={data.description} hint="مرّر على الدائرة لعرض بيانات السنتين." />
       <div className="pie__plot" ref={boxRef}>
         <div className="pie__pair">
           {years.filter((y) => y.key === "current").map(({ year, key }, yi) => {

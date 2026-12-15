@@ -154,7 +154,7 @@ export function MapExplorer({ data, id, lead }: { data: RegionGrowth; id: string
 
   return (
     <figure className="gcard gmap" ref={sceneRef} aria-labelledby={id}>
-      <ChartHead id={id} title={data.title} />
+      <ChartHead id={id} title={data.title} hint="مرّر على المنطقة لعرض بيانات السنتين ونسبة النمو." />
       {lead}
 
       {/* الجوال: اختيار المنطقة من قائمة مرتبطة بالخريطة */}

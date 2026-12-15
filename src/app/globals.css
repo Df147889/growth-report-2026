@@ -4206,6 +4206,29 @@ html[dir="rtl"] .tchart__bar{border-radius:4px 0 0 4px}
 .catcards__list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-3)}
 @media (min-width:700px){.catcards__list{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (min-width:1000px){.catcards__list{grid-template-columns:repeat(5,minmax(0,1fr))}}
+/* تنبيه التمرير لعرض البيانات */
+.hint-note{margin:2px 0 0;font-size:.76rem;line-height:1.5;color:#5B6478}
+.hint-note--dark{color:rgba(255,255,255,.7);text-align:center;margin:-4px 0 0}
+/* بطاقة التصنيف: عدد آخر سنة ونسبة الزيادة ظاهران دون تمرير */
+.catcard__meta{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;font-size:.74rem;line-height:1.3}
+.catcard__meta .catcard__year{display:inline-flex;align-items:center;gap:5px;font-size:inherit;color:#5B6478}
+.catcard__meta .catcard__year b{margin:0;color:var(--navy);font-size:.82rem}
+.catcard__pct{display:inline-flex;align-items:center;gap:3px;padding:1px 7px;border-radius:999px;background:#fff;color:var(--blue);font-weight:700;box-shadow:inset 0 0 0 1px rgba(51,123,168,.2)}
+.catcard__tri{font-size:.62em}
+.catcard.is-key .catcard__meta .catcard__year{color:rgba(255,255,255,.8)}
+.catcard.is-key .catcard__meta .catcard__year b{color:#fff}
+.catcard.is-key .catcard__pct{box-shadow:none}
+.catcards__note{margin:0;font-size:.8rem;line-height:1.6;color:#5B6478}
+/* العناوين الصغيرة فوق عناوين الأقسام أكبر قليلًا */
+.kicker{font-size:var(--step-1)}
+/* سهما التنقل بين الأقسام في الزاوية اليمنى السفلية */
+.sarrows{position:fixed;right:20px;bottom:20px;z-index:60;display:flex;flex-direction:column;gap:8px}
+.sarrows__btn{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:#337BA8;color:#fff;box-shadow:0 10px 24px -10px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.18);transition:background-color .2s,transform .25s var(--ease-out)}
+a.sarrows__btn:hover{background:#202B45;transform:translateY(-2px)}
+a.sarrows__btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.sarrows__btn.is-off{opacity:.35;cursor:default}
+@media (max-width:640px){.sarrows{right:12px;bottom:12px}.sarrows__btn{width:40px;height:40px;border-radius:12px}}
+@media print{.sarrows{display:none}}
 .catcards{position:relative}
 .catcards .ctip{z-index:20}
 /* بطاقة شرح الركيزة في المؤشرات ثابتة في مكانها (لا تلتصق أثناء التمرير) */
@@ -4221,7 +4244,6 @@ html[dir="rtl"] .tchart__bar{border-radius:4px 0 0 4px}
 .catcard{min-width:0;transition:opacity .2s}
 .catcard.is-dim{opacity:.5}
 .catcard__hit{height:100%;display:grid;align-content:start;justify-items:start;gap:8px;padding:var(--s-4);border-radius:18px;background:var(--surface,#F4F7FB);border:1px solid rgba(32,43,69,.06);outline:none;cursor:default;transition:background-color .2s,box-shadow .2s,transform .2s var(--ease-out)}
-.catcard__hit:hover,.catcard.is-active .catcard__hit{background:#fff;box-shadow:0 0 0 1px rgba(51,123,168,.35),0 14px 30px -16px rgba(32,43,69,.35);transform:translateY(-2px)}
 .catcard__hit:focus-visible{box-shadow:0 0 0 2px var(--blue)}
 .catcard__icon{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#E4EEF6;color:var(--blue);margin-block-end:4px}
 .catcard__count{font-size:var(--step-3);font-weight:700;line-height:1;color:var(--navy)}
@@ -4262,23 +4284,16 @@ html[dir="rtl"] .tchart__bar{border-radius:4px 0 0 4px}
 .catcard__hit{position:relative;background:#F4F7FB;border:1px solid rgba(32,43,69,.06);transition:background-color .35s var(--ease-out),color .35s,box-shadow .35s var(--ease-out),transform .35s var(--ease-out),border-color .35s}
 .catcard__icon{transition:background-color .35s,color .35s,transform .35s var(--ease-out)}
 .catcard__count,.catcard__name{transition:color .35s}
-.catcard__hit:hover,.catcard.is-active .catcard__hit,.catcard__hit:focus-visible{background:var(--navy);border-color:var(--navy);transform:translateY(-8px) scale(1.035);box-shadow:0 26px 44px -18px rgba(32,43,69,.55);z-index:2}
-.catcard__hit:hover .catcard__icon,.catcard.is-active .catcard__icon,.catcard__hit:focus-visible .catcard__icon{background:var(--blue);color:#fff;transform:scale(1.08)}
-.catcard__hit:hover .catcard__count,.catcard.is-active .catcard__count,.catcard__hit:focus-visible .catcard__count{color:#fff}
-.catcard__hit:hover .catcard__name,.catcard.is-active .catcard__name,.catcard__hit:focus-visible .catcard__name{color:rgba(255,255,255,.82)}
 .catcard.is-dim{opacity:.6}
-@media (prefers-reduced-motion:reduce){.catcard__hit,.catcard__icon{transition:background-color .2s,color .2s}.catcard__hit:hover,.catcard.is-active .catcard__hit{transform:none}}
 
 /* عدد السنتين داخل البطاقة المُبرزة */
 .catcard__years{display:grid;gap:4px;width:100%;max-height:0;opacity:0;overflow:hidden;margin-block-start:0;transition:max-height .35s var(--ease-out),opacity .3s,margin .35s}
 .catcard__year{display:flex;align-items:center;gap:8px;font-size:.8rem;color:rgba(255,255,255,.75)}
 .catcard__year b{margin-inline-start:auto;color:#fff;font-size:.9rem}
 .catcard__key{width:10px;height:4px;border-radius:2px;flex:none}
-.catcard__hit:hover .catcard__years,.catcard.is-active .catcard__years,.catcard__hit:focus-visible .catcard__years{max-height:60px;opacity:1;margin-block-start:6px;padding-block-start:8px;border-block-start:1px solid rgba(255,255,255,.14)}
 .catcard.is-dim{opacity:1}
 /* عدد السنتين بجانب الأيقونة داخل البطاقة نفسها، دون تغيير ارتفاعها */
 .catcard__years{position:absolute;top:var(--s-4);inset-inline-end:var(--s-4);width:auto;max-height:none;margin:0;padding:0;border:0;gap:6px;transform:translateY(-4px)}
-.catcard__hit:hover .catcard__years,.catcard.is-active .catcard__years,.catcard__hit:focus-visible .catcard__years{max-height:none;margin:0;padding:0;border:0;transform:none}
 .catcard__year b{margin-inline-start:6px}
 
 /* الفهرس الجانبي مفتوح دائمًا: الاسم بجانب الأيقونة وفي منتصفها، بلا قص، ويحجز مساحته فلا يغطي المحتوى */
@@ -4490,9 +4505,6 @@ html[dir="rtl"] .tchart__bar{border-radius:4px 0 0 4px}
 .catcard.is-key .catcard__icon{background:var(--blue);color:#fff}
 .catcard.is-key .catcard__count{color:var(--blue)}
 .catcard.is-key .catcard__name{color:var(--navy)}
-.catcard.is-key .catcard__hit:hover,.catcard.is-key.is-active .catcard__hit,.catcard.is-key .catcard__hit:focus-visible{background:var(--navy);border-color:var(--navy)}
-.catcard.is-key .catcard__hit:hover .catcard__count,.catcard.is-key.is-active .catcard__count,.catcard.is-key .catcard__hit:focus-visible .catcard__count{color:#fff}
-.catcard.is-key .catcard__hit:hover .catcard__name,.catcard.is-key.is-active .catcard__name,.catcard.is-key .catcard__hit:focus-visible .catcard__name{color:rgba(255,255,255,.82)}
 
 /* رجوع لمخطط الإدارات مع فرع «من يخدمهم القطاع» في الأسفل، بارتفاع أقل */
 .dmap{aspect-ratio:600/560}
@@ -4573,7 +4585,6 @@ html[dir="rtl"] .tchart__bar{border-radius:4px 0 0 4px}
   .gsnap__trio .catcard__icon svg{width:18px;height:18px}
   .gsnap__trio .catcard__count{font-size:var(--step-1)}
   .gsnap__trio .catcard__name{font-size:.74rem;line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-  .gsnap__trio .catcard__hit:hover,.gsnap__trio .catcard.is-active .catcard__hit,.gsnap__trio .catcard__hit:focus-visible{transform:translateY(-2px)}
 
   /* المؤشرات */
   .indicators{height:calc(100svh - 64px);padding-block:18px 22px!important;box-sizing:border-box}
@@ -4683,7 +4694,6 @@ html[dir="rtl"] .tchart__bar{border-radius:4px 0 0 4px}
 /* التمرير على بطاقة التصنيف: السنتان داخل البطاقة نفسها كما كانت */
 @media (min-width:1100px) and (min-height:620px){
   .gsnap__trio .catcard__years{top:50%;inset-inline-end:12px;transform:translateY(-50%);gap:2px}
-  .gsnap__trio .catcard__hit:hover .catcard__years,.gsnap__trio .catcard.is-active .catcard__years,.gsnap__trio .catcard__hit:focus-visible .catcard__years{transform:translateY(-50%)}
   .gsnap__trio .catcard__year{font-size:.74rem}
 }
 /* بطاقات التصنيف تملأ ارتفاع مربعها */
@@ -4704,10 +4714,30 @@ html[dir="rtl"] .tchart__bar{border-radius:4px 0 0 4px}
 /* التمرير على بطاقة التصنيف: السنتان تحلّان محل الرقم والاسم داخل البطاقة بجانب الأيقونة */
 @media (min-width:1100px) and (min-height:620px){
   .gsnap__trio .catcard__years{top:0;bottom:0;inset-inline-start:60px;inset-inline-end:12px;transform:none;display:grid;align-content:center;gap:4px;background:var(--navy);border-radius:0 14px 14px 0}
-  .gsnap__trio .catcard__hit:hover .catcard__years,.gsnap__trio .catcard.is-active .catcard__years,.gsnap__trio .catcard__hit:focus-visible .catcard__years{transform:none}
   .gsnap__trio .catcard__year{font-size:.8rem;justify-content:flex-start}
   .gsnap__trio .catcard__year b{margin-inline-start:auto;font-size:.95rem}
 }
 @media (min-width:1100px) and (min-height:620px){
   .gsnap__trio .catcards{overflow:visible}
+}
+@media (min-width:1100px) and (min-height:620px){
+  .gsnap__trio .catcard__hit{grid-template-rows:auto auto auto}
+  .gsnap__trio .catcard__icon{grid-row:1 / span 3}
+  .gsnap__trio .catcard__meta{grid-column:2;margin-top:3px}
+}
+@media (min-width:1100px) and (min-height:620px){
+  .gsnap__pair.gsnap__trio{grid-template-columns:minmax(0,1.05fr) minmax(0,.78fr) minmax(0,1.32fr)}
+  .gsnap__trio .catcard__meta{flex-wrap:nowrap;white-space:nowrap}
+  .gsnap__trio .catcards__list{gap:7px}
+  .gsnap__trio .catcard__hit{padding:7px 12px}
+  .gsnap__trio .catcards__note{font-size:.72rem;line-height:1.5}
+}
+/* بطاقة التصنيف في عرض الشريحة: عدد آخر سنة والنسبة في عمود صغير بجانب الإجمالي */
+@media (min-width:1100px) and (min-height:620px){
+  .gsnap__trio .catcard__hit{grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:10px;align-items:center}
+  .gsnap__trio .catcard__icon{grid-column:1;grid-row:1 / span 2}
+  .gsnap__trio .catcard__count{grid-column:2;grid-row:1;align-self:end}
+  .gsnap__trio .catcard__name{grid-column:2;grid-row:2;align-self:start}
+  .gsnap__trio .catcard__meta{grid-column:3;grid-row:1 / span 2;margin:0;flex-direction:column;align-items:flex-end;gap:4px}
+  .indicators__lead{margin-bottom:4px}
 }

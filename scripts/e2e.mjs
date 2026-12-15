@@ -143,12 +143,10 @@ const frontTitle = (page) => page.locator('#growth-stories .scard[data-front="tr
   await page.mouse.move(5, 5);
   check("حُذفت شارة 2026 من الدائرة", (await page.locator(".pie__year").count()) === 0);
   const firstCard = await page.locator(".catcard").first().innerText();
-  check("بطاقات التصنيفات: الاسم وعدد كل السنوات وأيقونة", (await page.locator(".catcard").count()) === 11 && firstCard.includes("الخدمات الاجتماعية") && firstCard.includes("1,860") && (await page.locator(".catcard.is-key").count()) === 4 && (await page.locator(".catcard__icon svg").count()) === 11, firstCard.replace(/\n/g, " | "));
+  check("بطاقات التصنيفات: الاسم وعدد كل السنوات وأيقونة", (await page.locator(".catcard").count()) === 10 && firstCard.includes("الخدمات الاجتماعية") && firstCard.includes("1,860") && (await page.locator(".catcard.is-key").count()) === 4 && (await page.locator(".catcard__icon svg").count()) === 10 && (await page.locator(".catcards__note").innerText()).includes("1,321"), firstCard.replace(/\n/g, " | "));
   check("لا «أخرى» ولا إجمالي في التصنيفات", (await page.locator(".catcards").getByText("أخرى").count()) === 0);
-  await page.locator(".catcard__hit").nth(1).hover();
-  await page.waitForTimeout(300);
-  const ctip = await page.locator(".catcards .ctip").innerText();
-  check("المرور على بطاقة يعرض عدد السنتين", ctip.includes("2025") && ctip.includes("2026") && !ctip.includes("%"), ctip.replace(/\n/g, " | "));
+  const meta = await page.locator(".catcard").first().locator(".catcard__meta").innerText();
+  check("بطاقة التصنيف تعرض عدد 2026 ونسبة الزيادة دون تمرير", meta.includes("2026") && meta.includes("233") && meta.includes("14.32%"), meta.replace(/\n/g, " | "));
   await page.screenshot({ path: `${SHOTS}/d-06-pair.png` });
   await scrollTo(page, "#growth-indicators");
   await page.screenshot({ path: `${SHOTS}/d-07-indicators.png` });
@@ -259,9 +257,7 @@ const frontTitle = (page) => page.locator('#growth-stories .scard[data-front="tr
   await page.screenshot({ path: `${SHOTS}/m-04a-pie.png` });
   await scrollTo(page, ".catcards");
   await page.waitForTimeout(800);
-  await page.locator(".catcard__hit").nth(2).tap();
-  await page.waitForTimeout(400);
-  check("اللمس على بطاقة تصنيف يُبرزها ويعرض عدد السنتين", (await page.locator(".catcard.is-active").count()) === 1 && (await page.locator(".catcards .ctip").innerText()).includes("2025"));
+  check("بطاقات التصنيف في الجوال تعرض عدد 2026 والنسبة", (await page.locator(".catcard__meta").first().innerText()).includes("%"));
   await page.screenshot({ path: `${SHOTS}/m-04b-categories.png` });
   await page.evaluate(() => document.querySelector(".gmap")?.scrollIntoView({ block: "start", behavior: "instant" }));
   await page.waitForTimeout(500);

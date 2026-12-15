@@ -1,6 +1,5 @@
 import type { Pillar } from "@/content/types";
 import { IndicatorBoard } from "./IndicatorBoard";
-import { PillarOpener } from "./PillarOpener";
 import { SnapshotScene } from "./SnapshotScene";
 import { StoryStack } from "./StoryStack";
 
@@ -21,15 +20,14 @@ export function PillarChapter({ pillar }: { pillar: Pillar }) {
       data-nav-section={pillar.id}
       aria-labelledby={`${pillar.id}-title`}
     >
-      {/* عند وجود خريطة يأتي العنوان والسؤال داخل المشهد العام بجانب الخريطة */}
-      {pillar.snapshot?.regionGrowth ? null : <PillarOpener pillar={pillar} />}
       {pillar.snapshot ? (
         <div data-nav-sub={ids.snapshot}>
           <SnapshotScene pillar={pillar} sectionId={ids.snapshot} />
         </div>
       ) : null}
       <div data-nav-sub={ids.indicators}>
-        <IndicatorBoard pillar={pillar} sectionId={ids.indicators} />
+        {/* بلا مشهد عام: تبدأ الركيزة بمؤشراتها، وعنوانها اسم الركيزة وسؤالها كما في الركيزة الأولى */}
+        <IndicatorBoard pillar={pillar} sectionId={ids.indicators} opensChapter={!pillar.snapshot} />
       </div>
       <div data-nav-sub={ids.stories}>
         <StoryStack stories={pillar.stories} achievements={pillar.achievements} sectionId={ids.stories} pillarName={pillar.name} />

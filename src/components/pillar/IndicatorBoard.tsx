@@ -5,6 +5,9 @@ import { Reveal } from "../motion";
 import { SectionHead } from "../SectionHead";
 import { TrendTriangle } from "../Trend";
 
+/** قيمة فيها كلمة (مثل «8 أيام»): تُقرأ من اليمين فيأتي الرقم قبل الكلمة. */
+const numDir = (v: string) => (/[\u0600-\u06FF]/.test(v) ? "rtl" : undefined);
+
 /** أيقونة مختلفة لكل مؤشر. */
 const ICONS: Record<string, ComponentType<SVGProps<SVGSVGElement>>> = {
   "npo-growth": IconGrowth,
@@ -65,7 +68,7 @@ function IndicatorCard({ ind, delay, index }: { ind: Indicator; delay: number; i
         {ind.target ? (
           <div className="kpi__cell kpi__cell--target">
             <dt className="kpi__tag">المستهدف</dt>
-            <dd className="kpi__num num">{ind.target.display}</dd>
+            <dd className="kpi__num num" style={numDir(ind.target.display) ? { direction: "rtl" } : undefined}>{ind.target.display}</dd>
           </div>
         ) : null}
         <div className={`kpi__cell kpi__cell--actual ${diff ? `kpi__cell--${diff.dir}` : ""}`}>
@@ -81,19 +84,33 @@ function IndicatorCard({ ind, delay, index }: { ind: Indicator; delay: number; i
               </span>
             ) : null}
           </dt>
-          <dd className="kpi__num num">{ind.display}</dd>
+          <dd className="kpi__num num" style={numDir(ind.display) ? { direction: "rtl" } : undefined}>{ind.display}</dd>
         </div>
       </dl>
     </Reveal>
   );
 }
 
-export function IndicatorBoard({ pillar, sectionId }: { pillar: Pillar; sectionId: string }) {
+export function IndicatorBoard({ pillar, sectionId, opensChapter = false }: { pillar: Pillar; sectionId: string; opensChapter?: boolean }) {
   const { indicators } = pillar;
+  const titleId = opensChapter ? `${pillar.id}-title` : `${sectionId}-title`;
   return (
-    <section id={sectionId} className="scene scene--light indicators" aria-labelledby={`${sectionId}-title`}>
+    <section id={sectionId} className={`scene scene--light indicators ${opensChapter ? "indicators--opens" : ""}`} aria-labelledby={titleId}>
       <div className="container">
-        <SectionHead id={`${sectionId}-title`} kicker={pillar.name} title="المؤشرات" lead={indicators.heading} />
+        {opensChapter ? (
+          <div className="gsnap__lead indicators__lead">
+            <Reveal>
+              <h2 id={titleId} className="opener__name gsnap__name">
+                {pillar.name}
+              </h2>
+            </Reveal>
+            <Reveal delay={0.06}>
+              <p className="opener__question gsnap__question">{pillar.question}</p>
+            </Reveal>
+          </div>
+        ) : (
+          <SectionHead id={titleId} kicker={pillar.name} title="المؤشرات" lead={indicators.heading} />
+        )}
 
         <div className="indicators__grid">
           <Reveal className="ibrief">

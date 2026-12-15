@@ -19,6 +19,7 @@ import {
   IconSector,
   IconStar,
 } from "../Icons";
+import { SectionArrows } from "./SectionArrows";
 
 const navIcons: Record<NavIcon, typeof IconHome> = {
   home: IconHome,
@@ -262,6 +263,8 @@ export function SiteChrome() {
           <Toc state={state} onNavigate={() => sheetRef.current?.close()} />
         </div>
       </dialog>
+
+      <SectionArrows />
     </>
   );
 }

@@ -126,7 +126,7 @@ export function ChartTip({ tip }: { tip: TipState | null }) {
 }
 
 /** عنوان بطاقة الرسم: عنوان + وصف اختياري + عناصر جانبية (مفتاح أو مبدّل). */
-export function ChartHead({ id, title, description, aside }: { id: string; title: string; description?: string; aside?: ReactNode }) {
+export function ChartHead({ id, title, description, hint, aside }: { id: string; title: string; description?: string; hint?: string; aside?: ReactNode }) {
   return (
     <div className="gcard__head">
       <div className="gcard__titles">
@@ -134,6 +134,8 @@ export function ChartHead({ id, title, description, aside }: { id: string; title
           {title}
         </h3>
         {description ? <p className="gcard__desc">{description}</p> : null}
+        {/* تنبيه أن البيانات تظهر بالتمرير */}
+        {hint ? <p className="hint-note">{hint}</p> : null}
       </div>
       {aside ? <div className="gcard__aside">{aside}</div> : null}
     </div>

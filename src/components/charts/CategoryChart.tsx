@@ -1,9 +1,9 @@
 "use client";
 
-import { useMemo, useRef, useState, type ComponentType, type SVGProps } from "react";
+import { useMemo, type ComponentType, type SVGProps } from "react";
 import type { CategoryShares } from "@/content/types";
 import { IconBook, IconBusiness, IconCoins, IconHome } from "../Icons";
-import { ChartHead, ChartTip, useChartTip, YEAR_COLORS } from "./ChartTip";
+import { ChartHead } from "./ChartTip";
 
 type P = SVGProps<SVGSVGElement>;
 const base = { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.7, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true, focusable: false };
@@ -71,64 +71,48 @@ const CATEGORY_ICONS: Record<string, ComponentType<P>> = {
 
 const fmt = new Intl.NumberFormat("en-US");
 
-/** التوزيع حسب تصنيف الكيان: بطاقة لكل تصنيف بأيقونته وعدد كيانات أحدث سنة؛ المرور أو اللمس يُبرز البطاقة ويعرض عدد السنتين داخلها. */
+/** التوزيع حسب تصنيف الكيان: بطاقة لكل تصنيف بأيقونته وعدد كل السنوات، وتحته عدد آخر سنة ونسبة الزيادة فيها ظاهرة دون تمرير. */
 export function CategoryChart({ data, id }: { data: CategoryShares; id: string }) {
-  const [active, setActive] = useState<string | null>(null);
-  const boxRef = useRef<HTMLElement | null>(null);
-  const { tip, showAtElement, hide } = useChartTip(boxRef);
-  // تلميح بنمط تلميح الخريطة: اسم التصنيف وعدد السنتين
-  const tipFor = (d: CategoryShares["items"][number]) => ({
-    key: d.name,
-    title: d.name,
-    rows: data.years.map((y) => ({ label: y, value: fmt.format(d.counts[y]), color: YEAR_COLORS[y] })),
-  });
-  const open = (el: Element, d: CategoryShares["items"][number]) => {
-    setActive(d.name);
-    // فوق البطاقة، وتحتها في الصف الأول حتى لا يغطي عنوان الرسم أو البطاقة نفسها
-    const box = boxRef.current?.getBoundingClientRect();
-    const r = el.getBoundingClientRect();
-    if (!box) return;
-    const x = r.left + r.width / 2 - box.left;
-    const firstRow = r.top - box.top < 130;
-    showAtElement(el, tipFor(d), firstRow ? { x, y: r.bottom - box.top + 4, place: "below" } : { x, y: r.top - box.top - 4, place: "above" });
-  };
-  const close = (name: string) => {
-    setActive((v) => (v === name ? null : v));
-    hide();
-  };
+  const year = data.years[data.years.length - 1];
   // من الأكبر عددًا إلى الأصغر؛ التصنيفات المميّزة تحتفظ بلونها
   const cards = useMemo(() => [...data.items].sort((a, b) => b.total - a.total), [data.items]);
 
   return (
-    <figure ref={boxRef} className="gcard catcards" aria-labelledby={id}>
+    <figure className="gcard catcards" aria-labelledby={id}>
       <ChartHead id={id} title={data.title} />
       <ul className="catcards__list">
         {cards.map((d) => {
           const Icon = CATEGORY_ICONS[d.name] ?? IconHeartHand;
-          const on = active === d.name;
+          const added = d.counts[year] ?? 0;
+          // نسبة الزيادة في آخر سنة: عددها مقارنةً بالرصيد قبلها (الكلي ناقص عددها)
+          const base = d.total - added;
+          const pct = base > 0 ? `${((added / base) * 100).toFixed(2)}%` : "";
           return (
-            <li key={d.name} className={`catcard ${on ? "is-active" : ""} ${data.highlight?.includes(d.name) ? "is-key" : ""}`}>
-              <div
-                className="catcard__hit"
-                tabIndex={0}
-                aria-label={`${d.name}: ${data.years.map((y) => `${y} ${fmt.format(d.counts[y])}`).join("، ")}`}
-                onPointerEnter={(e) => e.pointerType === "mouse" && open(e.currentTarget, d)}
-                onPointerLeave={(e) => e.pointerType === "mouse" && close(d.name)}
-                onPointerUp={(e) => e.pointerType !== "mouse" && (on ? close(d.name) : open(e.currentTarget, d))}
-                onFocus={(e) => open(e.currentTarget, d)}
-                onBlur={() => close(d.name)}
-              >
+            <li key={d.name} className={`catcard ${data.highlight?.includes(d.name) ? "is-key" : ""}`}>
+              <div className="catcard__hit" aria-label={`${d.name}: ${fmt.format(d.total)}، ${year}: ${fmt.format(added)}${pct ? `، زيادة ${pct}` : ""}`}>
                 <span className="catcard__icon" aria-hidden="true">
                   <Icon width={22} height={22} />
                 </span>
                 <span className="catcard__count num">{fmt.format(d.total)}</span>
                 <span className="catcard__name">{d.name}</span>
+                <span className="catcard__meta" aria-hidden="true">
+                  <span className="catcard__year">
+                    <span className="num">{year}</span>
+                    <b className="num">{fmt.format(added)}</b>
+                  </span>
+                  {pct ? (
+                    <span className="catcard__pct num">
+                      <span className="catcard__tri">▲</span>
+                      {pct}
+                    </span>
+                  ) : null}
+                </span>
               </div>
             </li>
           );
         })}
       </ul>
-      <ChartTip tip={tip} />
+      {data.note ? <p className="catcards__note">{data.note}</p> : null}
     </figure>
   );
 }
