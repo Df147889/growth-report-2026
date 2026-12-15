@@ -64,7 +64,7 @@ const CATEGORY_ICONS: Record<string, ComponentType<P>> = {
   "التنمية والإسكان": IconHome,
   "الثقافة والترفيه": IconCulture,
   "دعم العمل الخيري": IconCoins,
-  "الصناديق الأهلية": IconFund,
+  الصناديق: IconFund,
   "الروابط المهنية": IconBusiness,
   "التأييد والمؤازرة": IconMegaphone,
 };
