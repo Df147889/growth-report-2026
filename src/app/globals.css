@@ -4799,8 +4799,10 @@ a.sarrows__btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
 }
 /* الغلاف: مسافة بين العنوان والسنة حتى لا تزاحم السنةُ حروفَ «التقرير السنوي» النازلة */
 .cover__year{margin-top:.18em}
-/* بطاقات الركائز: النصوص تبدأ من الأعلى في كل البطاقات بالمحاذاة نفسها */
+/* بطاقات الركائز: وصف كل بطاقة بارتفاع أطول وصف، فيأتي الرقم والاسم على المستوى نفسه في البطاقات الثلاث */
 @media (min-width:900px){
-  .ptile__text{top:0;bottom:auto;align-content:start}
-  .ptile__shade,.prail__item.is-active .ptile__shade{background:linear-gradient(to bottom,rgba(32,43,69,.9) 0%,rgba(32,43,69,.6) 55%,rgba(32,43,69,.4) 100%)}
+  .ptile__def,.prail__item:not(.is-active) .ptile__def{min-height:5lh}
+}
+@media (min-width:1100px){
+  .ptile__def,.prail__item:not(.is-active) .ptile__def{min-height:4lh}
 }
