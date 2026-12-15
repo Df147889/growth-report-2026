@@ -27,6 +27,27 @@ export function PillarFolders({ chapters }: { chapters: Record<string, ReactNode
     setOpenId(id);
   }, []);
 
+  /**
+   * فتح بالنقر: يبقى القارئ في بداية الركيزة. إغلاق ركيزة مفتوحة فوقها يقصّر الصفحة
+   * أثناء الحركة، فنثبّت رأس الملف أسفل الشريط العلوي حتى تكتمل الحركة.
+   */
+  const openPinned = useCallback(
+    (id: string) => {
+      open(id);
+      const el = rootRef.current?.querySelector<HTMLElement>(`[data-pillar="${id}"]`);
+      if (!el) return;
+      const pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      const until = performance.now() + 1000;
+      const pin = () => {
+        const top = el.getBoundingClientRect().top + window.scrollY - pad;
+        if (Math.abs(window.scrollY - top) > 1) window.scrollTo({ top, behavior: "instant" });
+        if (performance.now() < until) requestAnimationFrame(pin);
+      };
+      requestAnimationFrame(pin);
+    },
+    [open],
+  );
+
   // بعد الفتح يُرفع القص (عند انتهاء الحركة، أو فورًا مع «تقليل الحركة»)
   useEffect(() => {
     if (!openId) return;
@@ -115,7 +136,7 @@ export function PillarFolders({ chapters }: { chapters: Record<string, ReactNode
                   if (isOpen) {
                     setOpenId(null);
                     setSettled(null);
-                  } else open(p.id);
+                  } else openPinned(p.id);
                 }}
               >
                 {tabInner}
@@ -126,7 +147,7 @@ export function PillarFolders({ chapters }: { chapters: Record<string, ReactNode
             <div className="folder__body">
               <div
                 className="folder__head"
-                onClick={content && !isOpen ? () => open(p.id) : undefined}
+                onClick={content && !isOpen ? () => openPinned(p.id) : undefined}
                 aria-hidden={isOpen || undefined}
               >
                 <h3 className="folder__name">{p.name}</h3>

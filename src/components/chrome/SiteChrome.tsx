@@ -159,8 +159,14 @@ export function SiteChrome() {
       const pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
       const target = () =>
         Math.max(0, Math.min(el.getBoundingClientRect().top + window.scrollY - pad, document.documentElement.scrollHeight - window.innerHeight));
+      // فتح ملف أو إغلاق آخر يغيّر طول الصفحة لنحو ثانية: يبقى الهدف متتبَّعًا حتى تنتهي الحركة
+      const settleUntil = performance.now() + (folder ? 1000 : 0);
       const finish = () => {
         window.scrollTo({ top: target(), behavior: "instant" });
+        if (performance.now() < settleUntil) {
+          raf = requestAnimationFrame(finish);
+          return;
+        }
         if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1");
         el.focus({ preventScroll: true });
       };
