@@ -143,10 +143,10 @@ const frontTitle = (page) => page.locator('#growth-stories .scard[data-front="tr
   await page.mouse.move(5, 5);
   check("حُذفت شارة 2026 من الدائرة", (await page.locator(".pie__year").count()) === 0);
   const firstCard = await page.locator(".catcard").first().innerText();
-  check("بطاقات التصنيفات: الاسم وعدد كل السنوات وأيقونة", (await page.locator(".catcard").count()) === 10 && firstCard.includes("الخدمات الاجتماعية") && firstCard.includes("1,860") && (await page.locator(".catcard.is-key").count()) === 4 && (await page.locator(".catcard__icon svg").count()) === 10 && (await page.locator(".catcards__extra").innerText()).includes("1,321") && (await page.locator(".catcards__extra").innerText()).includes("36.33%"), firstCard.replace(/\n/g, " | "));
+  check("بطاقات التصنيفات: الاسم وعدد كل السنوات وأيقونة", (await page.locator(".catcard").count()) === 10 && firstCard.includes("الخدمات الاجتماعية") && firstCard.includes("1,860") && (await page.locator(".catcard.is-key").count()) === 4 && (await page.locator(".catcard__icon svg").count()) === 10 && (await page.locator(".catcards__extra").innerText()).includes("1,321") && (await page.locator(".catcards__extra").innerText()).includes("36.3%"), firstCard.replace(/\n/g, " | "));
   check("لا «أخرى» ولا إجمالي في التصنيفات", (await page.locator(".catcards").getByText("أخرى").count()) === 0);
   const meta = await page.locator(".catcard").first().locator(".catcard__meta").innerText();
-  check("بطاقة التصنيف تعرض عدد 2026 ونسبة الزيادة دون تمرير", meta.includes("2026") && meta.includes("233") && meta.includes("14.32%"), meta.replace(/\n/g, " | "));
+  check("بطاقة التصنيف تعرض عدد 2026 ونسبة الزيادة دون تمرير", meta.includes("2026") && meta.includes("233") && meta.includes("14.3%"), meta.replace(/\n/g, " | "));
   await page.screenshot({ path: `${SHOTS}/d-06-pair.png` });
   await scrollTo(page, "#growth-indicators");
   await page.screenshot({ path: `${SHOTS}/d-07-indicators.png` });

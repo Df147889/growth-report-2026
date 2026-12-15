@@ -80,7 +80,7 @@ export const pctText = (v: number) => String(Number(v.toFixed(2)));
 function Meta({ d, year }: { d: Item; year: string }) {
   const added = d.counts[year] ?? 0;
   const base = d.total - added;
-  const pct = base > 0 ? `${pctText((added / base) * 100)}%` : "";
+  const pct = d.growth ? `${d.growth}%` : base > 0 ? `${pctText((added / base) * 100)}%` : "";
   return (
     <span className="catcard__meta" aria-hidden="true">
       <span className="catcard__year">
@@ -100,7 +100,7 @@ function Meta({ d, year }: { d: Item; year: string }) {
 const label = (d: Item, year: string) => {
   const added = d.counts[year] ?? 0;
   const base = d.total - added;
-  return `${d.name}: ${fmt.format(d.total)}، ${year}: ${fmt.format(added)}${base > 0 ? `، زيادة ${pctText((added / base) * 100)}%` : ""}`;
+  return `${d.name}: ${fmt.format(d.total)}، ${year}: ${fmt.format(added)}${d.growth ? `، زيادة ${d.growth}%` : base > 0 ? `، زيادة ${pctText((added / base) * 100)}%` : ""}`;
 };
 
 /** التوزيع حسب تصنيف الكيان: بطاقة لكل تصنيف بأيقونته وعدد كل السنوات، وتحته عدد آخر سنة ونسبة الزيادة فيها ظاهرة دون تمرير. */

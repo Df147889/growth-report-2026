@@ -174,9 +174,10 @@ export interface CategoryShares {
   /** تصنيفات تُميَّز بلون في البطاقات */
   highlight?: string[];
   /** total = عدد كل السنوات، ويظهر على البطاقة؛ counts = أعداد كل سنة عند المرور */
-  items: { name: string; counts: Record<string, number>; total: number }[];
+  /** growth = نسبة الزيادة كما في جدول المصدر (تُعرض كما هي بدل حسابها) */
+  items: { name: string; counts: Record<string, number>; total: number; growth?: string }[];
   /** بند خارج التصنيفات (الصناديق الأهلية) يُعرض في شريط أسفل البطاقات */
-  extra?: { name: string; counts: Record<string, number>; total: number };
+  extra?: { name: string; counts: Record<string, number>; total: number; growth?: string };
 }
 
 /** «المشهد العام» الخاص بكل ركيزة: يُعرض في بداية فصلها. */
