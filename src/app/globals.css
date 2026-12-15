@@ -4775,3 +4775,20 @@ a.sarrows__btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .catcards__extra-name::after{margin-inline-end:8px}
 /* الغلاف: السنة على سطر العنوان نفسه وبحجمه */
 .cover__year{display:inline;font-size:inherit;line-height:inherit;text-align:inherit}
+/* بطاقة التصنيف: السنة وعددها في الزاوية اليسرى العليا، ونسبة النمو في الزاوية اليسرى السفلى */
+@media (min-width:1100px) and (min-height:620px){
+  .gsnap__trio .catcard__hit{align-items:stretch}
+  .gsnap__trio .catcard__icon{align-self:center}
+  .gsnap__trio .catcard .catcard__meta{align-self:stretch;justify-content:space-between;align-items:flex-end}
+}
+@media (min-width:1100px) and (min-height:620px){
+  .gsnap__trio .catcard__hit{position:relative;grid-template-columns:auto minmax(0,1fr);padding-inline-end:108px;align-content:center}
+  .gsnap__trio .catcard .catcard__meta{position:absolute;top:9px;bottom:9px;inset-inline-end:12px;grid-column:auto;grid-row:auto}
+}
+/* سطر الصناديق: كل النصوص والأرقام على خط أساس واحد */
+.gsnap__trio .catcards__extra .catcard__meta{position:static;flex-direction:row}
+.catcards__extra,.catcards__extra .catcard__meta,.catcards__extra .catcard__year{align-items:baseline}
+.catcards__extra>*,.catcards__extra .catcard__meta>*,.catcards__extra .catcard__year>*{display:inline-block;line-height:20px}
+.catcards__extra .catcard__year>span.num,.catcards__extra .catcard__pct{height:auto;line-height:20px;padding:0 7px}
+.catcards__extra .catcard__pct{display:inline-flex;align-items:baseline}
+.catcards__extra .catcard__meta>.catcard__year{display:inline-flex;align-items:baseline;gap:6px}
