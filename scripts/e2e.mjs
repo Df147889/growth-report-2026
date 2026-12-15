@@ -142,7 +142,7 @@ const frontTitle = (page) => page.locator('#growth-stories .scard[data-front="tr
   await page.mouse.move(5, 5);
   check("حُذفت شارة 2026 من الدائرة", (await page.locator(".pie__year").count()) === 0);
   const firstCard = await page.locator(".catcard").first().innerText();
-  check("بطاقات التصنيفات: الاسم وعدد كل السنوات وأيقونة", (await page.locator(".catcard").count()) === 11 && firstCard.includes("الصحة") && firstCard.includes("558") && (await page.locator(".catcard.is-key").count()) === 4 && (await page.locator(".catcard__icon svg").count()) === 11, firstCard.replace(/\n/g, " | "));
+  check("بطاقات التصنيفات: الاسم وعدد كل السنوات وأيقونة", (await page.locator(".catcard").count()) === 11 && firstCard.includes("الخدمات الاجتماعية") && firstCard.includes("1,860") && (await page.locator(".catcard.is-key").count()) === 4 && (await page.locator(".catcard__icon svg").count()) === 11, firstCard.replace(/\n/g, " | "));
   check("لا «أخرى» ولا إجمالي في التصنيفات", (await page.locator(".catcards").getByText("أخرى").count()) === 0);
   await page.locator(".catcard__hit").nth(1).hover();
   await page.waitForTimeout(300);

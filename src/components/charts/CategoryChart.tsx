@@ -74,11 +74,8 @@ const fmt = new Intl.NumberFormat("en-US");
 /** التوزيع حسب تصنيف الكيان: بطاقة لكل تصنيف بأيقونته وعدد كيانات أحدث سنة؛ المرور أو اللمس يُبرز البطاقة ويعرض عدد السنتين داخلها. */
 export function CategoryChart({ data, id }: { data: CategoryShares; id: string }) {
   const [active, setActive] = useState<string | null>(null);
-  // التصنيفات المميّزة أولًا، ثم البقية؛ وداخل كل مجموعة من الأكبر إلى الأصغر
-  const cards = useMemo(() => {
-    const key = (n: string) => (data.highlight?.includes(n) ? 0 : 1);
-    return [...data.items].sort((a, b) => key(a.name) - key(b.name) || b.total - a.total);
-  }, [data.items, data.highlight]);
+  // من الأكبر عددًا إلى الأصغر؛ التصنيفات المميّزة تحتفظ بلونها
+  const cards = useMemo(() => [...data.items].sort((a, b) => b.total - a.total), [data.items]);
 
   return (
     <figure className="gcard catcards" aria-labelledby={id}>
