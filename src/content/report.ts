@@ -227,8 +227,8 @@ export const growthPillar: Pillar = {
       "وجّه قطاع النمو تأسيس المنظمات غير الربحية نحو المناطق والتخصصات ذات الأولوية، ووسّع خيارات التأسيس وطوّر مسارات تسجيل الكيانات ذات الطبيعة الخاصة.",
     // الرقم الرئيسي من تقرير الترخيص، مستقل عن مجاميع الرسوم أدناه
     headline: {
-      value: 8356,
-      display: "8,356",
+      value: 8410,
+      display: "8,410",
       label: "كيانًا غير ربحي مرخّصًا حتى العام 2026",
       period: { kind: "cumulative", label: "رقم تراكمي" },
       source: "المصدر: تقرير الترخيص", // نص واجهة
@@ -249,7 +249,6 @@ export const growthPillar: Pillar = {
         { name: "صندوق أهلي", previous: 2, added: 19, current: 21 },
       ],
     },
-    // طريقة الحساب: إضافات 2026 في المنطقة ÷ رصيد المنطقة في 2025 × 100
     regionGrowth: {
       title: "نمو رصيد الكيانات حسب المنطقة",
       legendTitle: "نسبة النمو", // نص واجهة
@@ -258,21 +257,21 @@ export const growthPillar: Pillar = {
       pickLabel: "اختر المنطقة", // نص واجهة
       previousYear: "2025",
       currentYear: "2026",
-      // من ملف بيانات الكيانات: previous = رصيد 2025، current = رصيد 2026 التراكمي (2025 + إضافات 2026)
+      // من جدول النطاق الجغرافي (المنطقة): previous = أعداد 2025، current = أعداد 2026؛ النسبة = (2026 − 2025) ÷ 2025 × 100
       items: [
-        { iso: "SA-12", name: "الجوف", growth: { value: 25.95, display: "+25.95%" }, previous: 185, current: 233 },
-        { iso: "SA-08", name: "الحدود الشمالية", growth: { value: 25.58, display: "+25.58%" }, previous: 129, current: 162 },
-        { iso: "SA-14", name: "عسير", growth: { value: 21.14, display: "+21.14%" }, previous: 563, current: 682 },
-        { iso: "SA-02", name: "مكة المكرمة", growth: { value: 20.23, display: "+20.23%" }, previous: 1374, current: 1652 },
-        { iso: "SA-05", name: "القصيم", growth: { value: 19.77, display: "+19.77%" }, previous: 698, current: 836 },
-        { iso: "SA-09", name: "جازان", growth: { value: 19.2, display: "+19.20%" }, previous: 323, current: 385 },
-        { iso: "SA-01", name: "الرياض", growth: { value: 18.19, display: "+18.19%" }, previous: 1891, current: 2235 },
-        { iso: "SA-04", name: "الشرقية", growth: { value: 17.84, display: "+17.84%" }, previous: 611, current: 720 },
-        { iso: "SA-03", name: "المدينة المنورة", growth: { value: 16.59, display: "+16.59%" }, previous: 428, current: 499 },
-        { iso: "SA-11", name: "الباحة", growth: { value: 15.92, display: "+15.92%" }, previous: 201, current: 233 },
-        { iso: "SA-10", name: "نجران", growth: { value: 14.89, display: "+14.89%" }, previous: 141, current: 162 },
-        { iso: "SA-07", name: "تبوك", growth: { value: 10.49, display: "+10.49%" }, previous: 143, current: 158 },
-        { iso: "SA-06", name: "حائل", growth: { value: 8.0, display: "+8.00%" }, previous: 400, current: 432 },
+        { iso: "SA-12", name: "الجوف", growth: { value: 92.0, display: "+92.00%" }, previous: 25, current: 48 },
+        { iso: "SA-14", name: "عسير", growth: { value: 0.81, display: "+0.81%" }, previous: 123, current: 124 },
+        { iso: "SA-05", name: "القصيم", growth: { value: 0.0, display: "0.00%" }, previous: 139, current: 139 },
+        { iso: "SA-01", name: "الرياض", growth: { value: -2.78, display: "-2.78%" }, previous: 360, current: 350 },
+        { iso: "SA-08", name: "الحدود الشمالية", growth: { value: -2.94, display: "-2.94%" }, previous: 34, current: 33 },
+        { iso: "SA-09", name: "جازان", growth: { value: -3.12, display: "-3.12%" }, previous: 64, current: 62 },
+        { iso: "SA-11", name: "الباحة", growth: { value: -8.33, display: "-8.33%" }, previous: 36, current: 33 },
+        { iso: "SA-04", name: "الشرقية", growth: { value: -9.92, display: "-9.92%" }, previous: 121, current: 109 },
+        { iso: "SA-02", name: "مكة المكرمة", growth: { value: -23.37, display: "-23.37%" }, previous: 368, current: 282 },
+        { iso: "SA-10", name: "نجران", growth: { value: -25.0, display: "-25.00%" }, previous: 28, current: 21 },
+        { iso: "SA-03", name: "المدينة المنورة", growth: { value: -29.13, display: "-29.13%" }, previous: 103, current: 73 },
+        { iso: "SA-07", name: "تبوك", growth: { value: -34.78, display: "-34.78%" }, previous: 23, current: 15 },
+        { iso: "SA-06", name: "حائل", growth: { value: -58.97, display: "-58.97%" }, previous: 78, current: 32 },
       ],
     },
     categories: {
