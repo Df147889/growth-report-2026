@@ -63,12 +63,12 @@ function IndicatorCard({ ind, delay, index }: { ind: Indicator; delay: number; i
       </div>
       <dl className="kpi__pair">
         {ind.target ? (
-          <div className="kpi__cell">
+          <div className="kpi__cell kpi__cell--target">
             <dt className="kpi__tag">المستهدف</dt>
             <dd className="kpi__num num">{ind.target.display}</dd>
           </div>
         ) : null}
-        <div className="kpi__cell">
+        <div className={`kpi__cell kpi__cell--actual ${diff ? `kpi__cell--${diff.dir}` : ""}`}>
           <dt className="kpi__tag">
             المحقق
             {diff ? (

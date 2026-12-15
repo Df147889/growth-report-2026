@@ -4420,3 +4420,18 @@ html[dir="rtl"] .tchart__bar{border-radius:4px 0 0 4px}
 .ibrief .ibrief__meta-title{font-size:var(--step-0);color:#fff}
 .ibrief .ibrief__meta .chips{display:flex;flex-wrap:wrap;gap:var(--s-2)}
 .ibrief .ibrief__meta .chip{min-height:34px;padding:4px 14px;background:#fff;color:var(--navy);font-weight:700}
+
+/* بطاقة المؤشر: الاسم عنوان بارز، وتحته المستهدف والمحقق؛ خلفية المحقق بلون نسبة الإنجاز */
+.kpi__head{align-items:flex-start;gap:var(--s-3)}
+.kpi__head .kpi__icon{width:40px;height:40px;border-radius:12px;background:var(--blue);color:#fff}
+.kpi__head .kpi__icon svg{width:20px;height:20px}
+.kpi__label{font-size:var(--step-1);font-weight:700;line-height:1.45;color:var(--navy);padding-block-start:2px}
+.kpi__pair{gap:var(--s-3)}
+.kpi__cell.kpi__cell--target{background:#F3F5F9;border-color:transparent}
+.kpi__cell.kpi__cell--actual{border-color:transparent}
+.kpi__cell.kpi__cell--up{background:#E4EEF6}
+.kpi__cell.kpi__cell--down{background:#FEF1DC}
+.kpi__cell.kpi__cell--same{background:#EEF0F4}
+.kpi__cell--actual .kpi__diff{background:#fff}
+.kpi__cell--up .kpi__tag{color:var(--blue)}
+.kpi__cell--down .kpi__tag{color:#8A5A00}
