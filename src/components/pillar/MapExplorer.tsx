@@ -263,7 +263,7 @@ export function MapExplorer({ data, id, lead }: { data: RegionGrowth; id: string
         ) : null}
       </div>
       {/* تنبيه التمرير أسفل الخريطة */}
-      <p className="hint-note hint-note--below">مرّر على المنطقة لعرض الإجمالي وعدد 2026 ونسبة النمو.</p>
+      <p className="hint-note hint-note--below">مرّر على المنطقة لعرض البيانات.</p>
     </figure>
   );
 }

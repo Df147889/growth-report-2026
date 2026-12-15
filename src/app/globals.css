@@ -4792,3 +4792,10 @@ a.sarrows__btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .catcards__extra .catcard__year>span.num,.catcards__extra .catcard__pct{height:auto;line-height:20px;padding:0 7px}
 .catcards__extra .catcard__pct{display:inline-flex;align-items:baseline}
 .catcards__extra .catcard__meta>.catcard__year{display:inline-flex;align-items:baseline;gap:6px}
+/* مفتاح الدائرة: عنصران في كل سطر، وقريب من الرسم */
+.pie__legend{display:grid;grid-template-columns:repeat(2,max-content);justify-content:center;gap:8px 24px}
+@media (min-width:1100px) and (min-height:620px){
+  .gsnap__trio .pie__legend{display:grid;grid-template-columns:repeat(2,max-content);justify-content:center;gap:8px 24px}
+  .gsnap__trio .pie__plot{justify-content:center;gap:14px}
+  .gsnap__trio .pie__pair{flex:0 0 auto;min-height:0;height:clamp(230px,calc(100svh - 500px),380px)}
+}

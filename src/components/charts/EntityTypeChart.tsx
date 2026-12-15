@@ -168,7 +168,7 @@ export function EntityTypeChart({ data, id }: { data: EntityTypeGrowth; id: stri
         <ChartTip tip={tip} />
       </div>
       {/* تنبيه التمرير أسفل الدائرة */}
-      <p className="hint-note hint-note--below">مرّر على الدائرة لعرض الإجمالي وعدد 2026 ونسبة النمو.</p>
+      <p className="hint-note hint-note--below">مرّر على الرسم البياني لعرض البيانات.</p>
     </figure>
   );
 }
