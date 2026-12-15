@@ -124,12 +124,12 @@ export function IndicatorBoard({ pillar, sectionId }: { pillar: Pillar; sectionI
           </Reveal>
 
           <div className="kpis-wrap">
-            <DiffLegend />
             <ul className="icards kpis">
               {indicators.items.map((ind, i) => (
                 <IndicatorCard key={ind.id} ind={ind} index={i} delay={(i % 3) * 0.08} />
               ))}
             </ul>
+            <DiffLegend />
           </div>
         </div>
       </div>

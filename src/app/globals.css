@@ -4385,3 +4385,38 @@ html[dir="rtl"] .tchart__bar{border-radius:4px 0 0 4px}
 .ptile--satisfaction .ptile__num{color:#B8D0E3}
 .ptile .ptile__shade,.prail__item.is-active .ptile .ptile__shade{
   background:linear-gradient(to top,rgb(var(--pc) / .97) 0%,rgb(var(--pc) / .86) 40%,rgb(var(--pc) / .66) 75%,rgb(var(--pc) / .56) 100%)}
+
+/* ───────────── مخطط الإدارات + من يخدمهم القطاع (فروع أسفل المركز) ───────────── */
+.dmap{aspect-ratio:600/650}
+.dmap .dmap__core{top:38.46%}
+.dmap__link--aud .dmap__path{stroke:rgba(153,189,211,.3);stroke-dasharray:4 5}
+.dmap__link--aud .dmap__flow{stroke:#fff;opacity:.75}
+.dmap.has-aud .dmap__link:not(.is-active){opacity:.3}
+.dmap.has-active .dmap__link--aud{opacity:.3}
+.dmap__serve-title{position:absolute;left:50%;transform:translate(-50%,-50%);z-index:2;margin:0;padding:6px 14px;border-radius:999px;background:var(--navy);box-shadow:inset 0 0 0 1px rgba(153,189,211,.4);font-size:.8rem;font-weight:700;color:var(--blue-50);white-space:nowrap}
+.dmap__auds{list-style:none;margin:0;padding:0}
+.dmap__aud{position:absolute;transform:translate(-50%,-50%);z-index:2;display:flex;align-items:center;gap:10px;width:max-content;padding:8px 16px 8px 8px;padding-inline:8px 16px;border-radius:999px;background:#fff;color:var(--navy);box-shadow:0 10px 24px rgba(0,0,0,.28);cursor:default;outline:none;transition:transform .25s,box-shadow .25s}
+.dmap__aud:hover,.dmap__aud.is-active,.dmap__aud:focus-visible{transform:translate(-50%,calc(-50% - 2px));box-shadow:0 0 0 3px rgba(153,189,211,.5),0 14px 30px rgba(0,0,0,.3)}
+.dmap__aud-icon{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff}
+.dmap__aud-icon svg{width:17px;height:17px}
+.dmap__aud-name{font-size:.88rem;font-weight:700;line-height:1.3}
+@media (max-width:759px){
+  .dmap{aspect-ratio:auto}
+  .dmap .dmap__core{top:auto}
+  .dmap__serve{display:grid;gap:var(--s-2);margin-block-start:var(--s-4)}
+  .dmap__serve-title{position:static;transform:none;justify-self:center;top:auto!important}
+  .dmap__auds{display:grid;gap:var(--s-2)}
+  .dmap__aud{position:static;transform:none;width:100%;border-radius:14px;padding:10px 12px}
+  .dmap__aud:hover,.dmap__aud.is-active,.dmap__aud:focus-visible{transform:none}
+}
+
+/* مفتاح الأسهم تحت بطاقات المؤشرات، بخلفية زرقاء فاتحة تميّزه عن البطاقات البيضاء */
+.kpi-legend{background:var(--blue-25)}
+
+/* بطاقة شرح الركيزة: خلفية زرقاء فاتحة تميّزها عن بطاقات المؤشرات البيضاء */
+.ibrief,.folder__content-inner .ibrief{background:#e6eff6}
+/* أصحاب المصلحة الرئيسيون: شريط كحلي بارز أسفل البطاقة */
+.ibrief .ibrief__meta{border-block-start:0;padding:var(--s-4) var(--s-5);border-radius:16px;background:var(--navy);box-shadow:0 12px 28px rgba(32,43,69,.22)}
+.ibrief .ibrief__meta-title{font-size:var(--step-0);color:#fff}
+.ibrief .ibrief__meta .chips{display:flex;flex-wrap:wrap;gap:var(--s-2)}
+.ibrief .ibrief__meta .chip{min-height:34px;padding:4px 14px;background:#fff;color:var(--navy);font-weight:700}

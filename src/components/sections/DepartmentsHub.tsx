@@ -20,9 +20,9 @@ function highlight(text: string, term: string) {
   );
 }
 
-/* مخطط الإدارات: مساحة رسم 600×500، والمركز في المنتصف. */
+/* مخطط الإدارات: مساحة رسم 600×650؛ الإدارات حول المركز، ومن يخدمهم القطاع في الأسفل. */
 const VB_W = 600;
-const VB_H = 500;
+const VB_H = 650;
 const CX = 300;
 const CY = 250;
 /** مواضع الإدارات على مخمّس منتظم حول المركز: الأعلى ثم يمينًا مع عقارب الساعة. */
@@ -32,6 +32,16 @@ const NODES: [number, number][] = [0, 1, 2, 3, 4].map((i) => {
 });
 /** نصف قطر هالة المركز: تنتهي الخطوط عند حافتها. */
 const CORE_R = 84;
+
+/** من يخدمهم القطاع: صف في أسفل المخطط (الأول يمينًا)، يتفرع إليه جذع من المركز. */
+const AUD_Y = 600;
+const AUD_X = [496, 300, 104];
+const TRUNK_Y = 500;
+function audiencePath(x: number) {
+  const top = CY + CORE_R;
+  if (x === CX) return `M ${CX} ${top} L ${CX} ${AUD_Y}`;
+  return `M ${CX} ${top} L ${CX} ${TRUNK_Y} C ${CX} ${TRUNK_Y + 50}, ${x} ${TRUNK_Y + 30}, ${x} ${AUD_Y}`;
+}
 
 /** منحنى خفيف من الإدارة إلى حافة المركز، بانحناء واحد مع عقارب الساعة. */
 function linkPath([x, y]: [number, number]) {
@@ -52,6 +62,7 @@ function linkPath([x, y]: [number, number]) {
  */
 export function DepartmentsHub() {
   const [active, setActive] = useState<string | null>(null);
+  const [aud, setAud] = useState<string | null>(null);
   const dep = departments.find((d) => d.id === active) ?? null;
 
   return (
@@ -66,42 +77,29 @@ export function DepartmentsHub() {
           <Reveal delay={0.1}>
             <p className="sector__def">{highlight(about.definition, "قطاع النمو")}</p>
           </Reveal>
-          <Reveal delay={0.15}>
-            <p className="sector__role">{about.role}</p>
-          </Reveal>
-
-          {/* من يخدمهم القطاع: قائمة مختصرة ضمن التمهيد */}
-          <Reveal delay={0.2} className="serve">
-            <h3 className="serve__title">{about.audienceHeading}</h3>
-            <ul className="serve__list">
-              {about.audiences.map((a) => {
-                const Icon = audienceIcons[a.icon];
-                return (
-                  <li key={a.id} className="serve__item">
-                    <span className="serve__icon" aria-hidden="true">
-                      <Icon />
-                    </span>
-                    <span className="serve__text">
-                      <span className="serve__name">{a.name}</span>
-                      <span className="serve__detail">{a.detail}</span>
-                    </span>
-                  </li>
-                );
-              })}
-            </ul>
-          </Reveal>
         </div>
 
         <Reveal className="sector__viz" y={32} delay={0.1}>
           <h3 id="departments-title" className="sector__viz-title">
             {about.departmentsHeading}
           </h3>
-          <div className={`dmap ${dep ? "has-active" : ""}`} onMouseLeave={() => setActive(null)}>
+          <div className={`dmap ${dep ? "has-active" : ""} ${aud ? "has-aud" : ""}`}
+            onMouseLeave={() => {
+              setActive(null);
+              setAud(null);
+            }}
+          >
             <svg className="dmap__links" viewBox={`0 0 ${VB_W} ${VB_H}`} aria-hidden="true" preserveAspectRatio="none">
               {departments.map((d, i) => (
                 <g key={d.id} className={`dmap__link ${active === d.id ? "is-active" : ""}`}>
                   <path className="dmap__path" d={linkPath(NODES[i])} />
                   <path className="dmap__flow" d={linkPath(NODES[i])} pathLength={100} style={{ animationDelay: `${i * 0.55}s` }} />
+                </g>
+              ))}
+              {about.audiences.map((a, i) => (
+                <g key={a.id} className={`dmap__link dmap__link--aud ${aud === a.id ? "is-active" : ""}`}>
+                  <path className="dmap__path" d={audiencePath(AUD_X[i])} />
+                  <path className="dmap__flow" d={audiencePath(AUD_X[i])} pathLength={100} style={{ animationDelay: `${0.4 + i * 0.5}s` }} />
                 </g>
               ))}
             </svg>
@@ -166,6 +164,34 @@ export function DepartmentsHub() {
                 );
               })}
             </ol>
+
+            {/* من يخدمهم القطاع: فروع من المركز إلى أسفل المخطط */}
+            <div className="dmap__serve">
+              <h3 className="dmap__serve-title" style={{ top: `${(TRUNK_Y / VB_H) * 100}%` }}>
+                {about.audienceHeading}
+              </h3>
+              <ul className="dmap__auds">
+                {about.audiences.map((a, i) => {
+                  const Icon = audienceIcons[a.icon];
+                  return (
+                    <li
+                      key={a.id}
+                      className={`dmap__aud ${aud === a.id ? "is-active" : ""}`}
+                      style={{ left: `${(AUD_X[i] / VB_W) * 100}%`, top: `${(AUD_Y / VB_H) * 100}%` }}
+                      tabIndex={0}
+                      onMouseEnter={() => setAud(a.id)}
+                      onFocus={() => setAud(a.id)}
+                      onBlur={() => setAud(null)}
+                    >
+                      <span className="dmap__aud-icon" aria-hidden="true">
+                        <Icon />
+                      </span>
+                      <span className="dmap__aud-name">{a.name}</span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
           </div>
         </Reveal>
       </div>
