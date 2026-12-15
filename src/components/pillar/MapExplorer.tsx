@@ -45,19 +45,24 @@ function inkOn(t: number) {
 }
 
 /**
- * إزاحة اسم المنطقة وعددها عن مركزها (بوحدات الخريطة) للمناطق الصغيرة أو المتقاربة.
- * out = خارج حدود المنطقة، فيُكتب بالكحلي.
+ * موضع اسم المنطقة وعددها (بوحدات الخريطة): أوسع نقطة فارغة داخل شكل المنطقة تتسع لاسم عريض
+ * (محسوبة من حدود المناطق). المناطق الصغيرة جدًا يُكتب اسمها خارج الخريطة ويصلها خط من شكلها:
+ * out = الطرف الأيمن للاسم (يمتد الاسم إلى يساره)، و lineTo = نهاية الخط قبله.
  */
-const LABEL_OFFSET: Record<string, { dx: number; dy: number; out?: boolean }> = {
-  "SA-11": { dx: -50, dy: -4, out: true },
-  "SA-09": { dx: -34, dy: 14, out: true },
-  "SA-02": { dx: -6, dy: -12 },
-  "SA-14": { dx: 12, dy: 6 },
-  "SA-08": { dx: 22, dy: 30 },
-  "SA-12": { dx: -18, dy: 6 },
-  "SA-06": { dx: -6, dy: -8 },
-  "SA-05": { dx: 14, dy: 10 },
-  "SA-07": { dx: -4, dy: 14 },
+const LABEL_POS: Record<string, { x: number; y: number; wrap?: boolean; out?: { x: number; y: number; lineTo: [number, number] } }> = {
+  "SA-01": { x: 316, y: 257 },
+  "SA-02": { x: 197, y: 344 },
+  "SA-03": { x: 161, y: 267, wrap: true },
+  "SA-04": { x: 431, y: 288 },
+  "SA-05": { x: 243, y: 222 },
+  "SA-06": { x: 200, y: 162 },
+  "SA-07": { x: 82, y: 141 },
+  "SA-10": { x: 333, y: 444 },
+  "SA-12": { x: 157, y: 93 },
+  "SA-14": { x: 244, y: 415 },
+  "SA-08": { x: 259, y: 116, out: { x: 425, y: 62, lineTo: [392, 90] } },
+  "SA-11": { x: 196.5, y: 392.5, out: { x: 150, y: 410, lineTo: [155, 410] } },
+  "SA-09": { x: 236.5, y: 471.5, out: { x: 196, y: 496, lineTo: [201, 496] } },
 };
 
 function useWidth(ref: React.RefObject<HTMLElement | null>) {
@@ -223,6 +228,18 @@ export function MapExplorer({ data, id, lead }: { data: RegionGrowth; id: string
                 />
               );
             })}
+            {/* خط من شكل المنطقة الصغيرة إلى اسمها خارج الخريطة */}
+            {geo.regions.map((g) => {
+              const o = LABEL_POS[g.iso]?.out;
+              if (!o || !byIso.get(g.iso)) return null;
+              const pos = LABEL_POS[g.iso];
+              return (
+                <g key={`lead-${g.iso}`} className="glead" aria-hidden="true">
+                  <polyline points={`${pos.x},${pos.y} ${o.lineTo[0]},${o.lineTo[1]}`} />
+                  <circle cx={pos.x} cy={pos.y} r={2.6} />
+                </g>
+              );
+            })}
             {/* المنطقة المختارة ترتفع فوق البقية */}
             {focusGeo && focusItem ? (
               <path d={focusGeo.d} fill={rampAt(tOf(valueOf(focusItem)))} className="gregion-lift" filter={`url(#${id}-lift)`} />
@@ -238,16 +255,18 @@ export function MapExplorer({ data, id, lead }: { data: RegionGrowth; id: string
             {geo.regions.map((g) => {
               const r = byIso.get(g.iso);
               if (!r) return null;
-              const off = LABEL_OFFSET[g.iso] ?? { dx: 0, dy: 0 };
+              const pos = LABEL_POS[g.iso] ?? { x: g.cx, y: g.cy };
+              const at = pos.out ?? pos;
+              const out = !!pos.out;
               const t = tOf(valueOf(r));
               return (
                 <span
                   key={g.iso}
-                  className={`glabel ${off.out ? "glabel--out" : ""} ${focusIso === g.iso ? "is-focus" : ""} ${focusIso && focusIso !== g.iso ? "is-dim" : ""}`}
+                  className={`glabel ${out ? "glabel--out" : ""} ${pos.wrap ? "glabel--wrap" : ""} ${focusIso === g.iso ? "is-focus" : ""} ${focusIso && focusIso !== g.iso ? "is-dim" : ""}`}
                   style={{
-                    left: `${((g.cx + off.dx) / vbW) * 100}%`,
-                    top: `${((g.cy + off.dy) / vbH) * 100}%`,
-                    color: off.out ? "#202B45" : inkOn(t),
+                    left: `${(at.x / vbW) * 100}%`,
+                    top: `${(at.y / vbH) * 100}%`,
+                    color: out ? "#202B45" : inkOn(t),
                   }}
                 >
                   <span className="glabel__name">{r.name}</span>

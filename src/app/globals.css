@@ -4946,3 +4946,14 @@ a.sarrows__btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
 @media (min-width:1100px) and (max-width:1439px) and (min-height:620px){
   .gsnap__pair.gsnap__trio{grid-template-columns:minmax(0,.98fr) minmax(0,.7fr) minmax(0,1.47fr)}
 }
+/* خط المناطق الصغيرة (جازان والباحة) إلى اسمها خارج الخريطة */
+.glead polyline{fill:none;stroke:#202B45;stroke-width:1;opacity:.55}
+.glead circle{fill:#202B45;stroke:#fff;stroke-width:1}
+.glabel.glabel--out{transform:translate(-100%,-50%);justify-items:end;text-align:end}
+.glabel.glabel--out.is-focus{transform:translate(-100%,-50%) scale(1.12)}
+/* أسماء المناطق أصغر قليلًا حتى تبقى داخل أشكالها؛ والاسم الطويل على سطرين */
+/* حجم الاسم يتناسب مع عرض الخريطة نفسها، فيبقى داخل شكل المنطقة في كل المقاسات */
+.gmap__stage{container-type:inline-size}
+.glabel__name{font-size:clamp(.5rem,2.95cqw,.8rem)}
+.glabel__count{font-size:clamp(.62rem,3.77cqw,1rem)}
+.glabel--wrap .glabel__name{white-space:normal;width:5.2em;text-align:center}
