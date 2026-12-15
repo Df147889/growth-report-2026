@@ -14,7 +14,7 @@ const SWIPE = 70;
  * قصص النجاح ثم أبرز المنجزات كبطاقات متراكبة: البطاقة الحالية في الأمام، وحواف التالية خلفها.
  * التنقل بالأزرار أو لوحة المفاتيح أو السحب الأفقي. كل بطاقة تعرض القصة كاملة مع صورتها والمساهمين فيها.
  */
-type Card = {
+export type Card = {
   id: string;
   kicker: string;
   kickerSuffix?: string;
@@ -163,55 +163,7 @@ export function StoryStack({
                         dragElastic={0.6}
                         onDragEnd={front ? onDragEnd : undefined}
                       >
-                        <div className="scard__text">
-                          <p className="scard__kicker">
-                            {s.kicker}
-                            {s.kickerSuffix ? <small> {s.kickerSuffix}</small> : null}
-                          </p>
-                          <h3 className="scard__title">{s.title}</h3>
-                          {/* القصة كاملة على البطاقة: ما الذي تم، والنتيجة */}
-                          <div className="scard__block">
-                            <h4 className="scard__h">ما الذي تم</h4>
-                            <p className="scard__p">{s.whatWasDone}</p>
-                          </div>
-                          <div className="scard__block scard__block--result">
-                            <h4 className="scard__h">النتيجة</h4>
-                            <p className="scard__p">{s.result}</p>
-                          </div>
-                          {s.contributors?.length ? (
-                            <div className="scard__people">
-                              <h4 className="scard__h">المساهمون في هذا النجاح</h4>
-                              <ul className="scard__people-list">
-                                {s.contributors.map((c) => {
-                                  const photo = personPhoto(c);
-                                  return (
-                                    <li key={c} className="scard__person">
-                                      <span className={`scard__avatar ${photo ? "has-photo" : ""}`} aria-hidden="true">
-                                        {photo ? (
-                                          // eslint-disable-next-line @next/next/no-img-element
-                                          <img src={photo} alt="" width={48} height={48} loading="lazy" />
-                                        ) : (
-                                          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
-                                            <circle cx="12" cy="8.5" r="4" />
-                                            <path d="M4 20.5c.8-4 4-6 8-6s7.2 2 8 6z" />
-                                          </svg>
-                                        )}
-                                      </span>
-                                      <span className="scard__person-name">{c}</span>
-                                    </li>
-                                  );
-                                })}
-                              </ul>
-                            </div>
-                          ) : null}
-                        </div>
-                        <div className="scard__media">
-                          {s.media ? (
-                            <Media id={s.media} sizes="(min-width: 1000px) 420px, 90vw" />
-                          ) : (
-                            <div className="scard__figure num">{s.figure}</div>
-                          )}
-                        </div>
+                        <StoryCardBody s={s} />
                       </motion.article>
                     );
                   })
@@ -224,5 +176,62 @@ export function StoryStack({
       </div>
 
     </section>
+  );
+}
+
+/** محتوى بطاقة القصة أو المنجز: النص والمساهمون ثم الصورة. يُستخدم في الموقع وفي نسخة PDF. */
+export function StoryCardBody({ s, priority = false }: { s: Card; priority?: boolean }) {
+  return (
+    <>
+    <div className="scard__text">
+      <p className="scard__kicker">
+        {s.kicker}
+        {s.kickerSuffix ? <small> {s.kickerSuffix}</small> : null}
+      </p>
+      <h3 className="scard__title">{s.title}</h3>
+      {/* القصة كاملة على البطاقة: ما الذي تم، والنتيجة */}
+      <div className="scard__block">
+        <h4 className="scard__h">ما الذي تم</h4>
+        <p className="scard__p">{s.whatWasDone}</p>
+      </div>
+      <div className="scard__block scard__block--result">
+        <h4 className="scard__h">النتيجة</h4>
+        <p className="scard__p">{s.result}</p>
+      </div>
+      {s.contributors?.length ? (
+        <div className="scard__people">
+          <h4 className="scard__h">المساهمون في هذا النجاح</h4>
+          <ul className="scard__people-list">
+            {s.contributors.map((c) => {
+              const photo = personPhoto(c);
+              return (
+                <li key={c} className="scard__person">
+                  <span className={`scard__avatar ${photo ? "has-photo" : ""}`} aria-hidden="true">
+                    {photo ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={photo} alt="" width={48} height={48} loading={priority ? "eager" : "lazy"} />
+                    ) : (
+                      <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                        <circle cx="12" cy="8.5" r="4" />
+                        <path d="M4 20.5c.8-4 4-6 8-6s7.2 2 8 6z" />
+                      </svg>
+                    )}
+                  </span>
+                  <span className="scard__person-name">{c}</span>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ) : null}
+    </div>
+    <div className="scard__media">
+      {s.media ? (
+        <Media id={s.media} sizes="(min-width: 1000px) 420px, 90vw" priority={priority} />
+      ) : (
+        <div className="scard__figure num">{s.figure}</div>
+      )}
+    </div>
+    </>
   );
 }

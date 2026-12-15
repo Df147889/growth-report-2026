@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties, type Reac
 import { pillars } from "@/content/report";
 
 /** ألوان الملفات: تدرج من كحلي الركيزة الأولى نحو أزرق المنصة، والنص أبيض في الثلاثة. */
-const FOLDER_COLORS = [
+export const FOLDER_COLORS = [
   { bg: "#262B47", ink: "#FFFFFF", soft: "rgba(255,255,255,.78)", accent: "#99BDD3" },
   { bg: "#2C4068", ink: "#FFFFFF", soft: "rgba(255,255,255,.8)", accent: "#99BDD3" },
   { bg: "#2E5683", ink: "#FFFFFF", soft: "rgba(255,255,255,.82)", accent: "#B8D0E3" },

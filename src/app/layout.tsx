@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Rubik } from "next/font/google";
+import localFont from "next/font/local";
 import { meta } from "@/content/report";
 import "./globals.css";
 
@@ -8,6 +9,18 @@ const rubik = Rubik({
   subsets: ["arabic", "latin"],
   weight: ["400", "500", "700"],
   variable: "--font-rubik",
+  display: "swap",
+});
+
+// Neo Sans Arabic: الخط الأساسي في دليل الهوية، مضمّن مع الموقع حتى يظهر في كل الأجهزة وفي ملف PDF.
+const neo = localFont({
+  src: [
+    { path: "./fonts/NeoSansArabic-Regular.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/NeoSansArabic-Medium.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/NeoSansArabic-Bold.woff2", weight: "700", style: "normal" },
+    { path: "./fonts/NeoSansArabic-Black.woff2", weight: "900", style: "normal" },
+  ],
+  variable: "--font-neo",
   display: "swap",
 });
 
@@ -25,7 +38,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ar" dir="rtl" className={rubik.variable}>
+    <html lang="ar" dir="rtl" className={`${rubik.variable} ${neo.variable}`}>
       <body>{children}</body>
     </html>
   );
