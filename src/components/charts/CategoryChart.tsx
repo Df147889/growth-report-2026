@@ -76,7 +76,7 @@ export function CategoryChart({ data, id }: { data: CategoryShares; id: string }
           const Icon = CATEGORY_ICONS[d.name] ?? IconHeartHand;
           const on = active === d.name;
           return (
-            <li key={d.name} className={`catcard ${on ? "is-active" : ""}`}>
+            <li key={d.name} className={`catcard ${on ? "is-active" : ""} ${data.highlight?.includes(d.name) ? "is-key" : ""}`}>
               <div
                 className="catcard__hit"
                 tabIndex={0}

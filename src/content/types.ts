@@ -168,6 +168,8 @@ export interface CategoryShares {
   note?: string;
   source: string;
   years: string[];
+  /** تصنيفات تُميَّز بلون في البطاقات */
+  highlight?: string[];
   items: { name: string; shares: Record<string, Percent>; counts: Record<string, number> }[];
 }
 

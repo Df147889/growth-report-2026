@@ -20,37 +20,27 @@ function highlight(text: string, term: string) {
   );
 }
 
-/*
- * مخطط دائري واحد: ثمانية مواضع متساوية على حلقة حول المركز (كل 45°)،
- * خمس للإدارات وثلاث لمن يخدمهم القطاع، فيبقى الشكل دائريًا.
- */
+/* مخطط الإدارات: مساحة رسم 600×560؛ الإدارات حول المركز، ومن يخدمهم القطاع في الأسفل. */
 const VB_W = 600;
 const VB_H = 560;
 const CX = 300;
-const CY = 280;
-const RX = 214;
-const RY = 214;
-const at = (deg: number): [number, number] => {
-  const a = (deg * Math.PI) / 180;
-  return [Math.round(CX + RX * Math.cos(a)), Math.round(CY + RY * Math.sin(a))];
-};
-/** الإدارات: الأعلى، ثم اليمين، أسفل اليمين، أسفل اليسار، اليسار. */
-const NODES: [number, number][] = [-90, 0, 45, 135, 180].map(at);
-/** من يخدمهم القطاع: أعلى اليمين، الأسفل، أعلى اليسار. */
-const AUD: [number, number][] = [-45, 90, -135].map(at);
+const CY = 236;
+/** مواضع الإدارات على مخمّس منتظم حول المركز: الأعلى ثم يمينًا مع عقارب الساعة. */
+const NODES: [number, number][] = [0, 1, 2, 3, 4].map((i) => {
+  const a = ((-90 + 72 * i) * Math.PI) / 180;
+  return [Math.round(CX + 206 * Math.cos(a)), Math.round(CY + 196 * Math.sin(a))];
+});
 /** نصف قطر هالة المركز: تنتهي الخطوط عند حافتها. */
 const CORE_R = 84;
 
-/** من المركز إلى الفئة المخدومة (اتجاه معاكس لخطوط الإدارات). */
-function audiencePath([x, y]: [number, number]) {
-  const dx = x - CX;
-  const dy = y - CY;
-  const len = Math.hypot(dx, dy);
-  const sx = CX + (dx / len) * CORE_R;
-  const sy = CY + (dy / len) * CORE_R;
-  const mx = (x + sx) / 2 + (dy / len) * 22;
-  const my = (y + sy) / 2 - (dx / len) * 22;
-  return `M ${sx.toFixed(1)} ${sy.toFixed(1)} Q ${mx.toFixed(1)} ${my.toFixed(1)}, ${x} ${y}`;
+/** من يخدمهم القطاع: صف في أسفل المخطط (الأول يمينًا)، يتفرع إليه جذع من المركز. */
+const AUD_Y = 518;
+const AUD_X = [496, 300, 104];
+const TRUNK_Y = 452;
+function audiencePath(x: number) {
+  const top = CY + CORE_R;
+  if (x === CX) return `M ${CX} ${top} L ${CX} ${AUD_Y}`;
+  return `M ${CX} ${top} L ${CX} ${TRUNK_Y} C ${CX} ${TRUNK_Y + 36}, ${x} ${TRUNK_Y + 18}, ${x} ${AUD_Y}`;
 }
 
 /** منحنى خفيف من الإدارة إلى حافة المركز، بانحناء واحد مع عقارب الساعة. */
@@ -93,10 +83,6 @@ export function DepartmentsHub() {
           <h3 id="departments-title" className="sector__viz-title">
             {about.departmentsHeading}
           </h3>
-          <ul className="dmap__legend" aria-hidden="true">
-            <li className="dmap__legend-item dmap__legend-item--dep">{about.departmentsHeading}</li>
-            <li className="dmap__legend-item dmap__legend-item--aud">{about.audienceHeading}</li>
-          </ul>
           <div className={`dmap ${dep ? "has-active" : ""} ${aud ? "has-aud" : ""}`}
             onMouseLeave={() => {
               setActive(null);
@@ -112,8 +98,8 @@ export function DepartmentsHub() {
               ))}
               {about.audiences.map((a, i) => (
                 <g key={a.id} className={`dmap__link dmap__link--aud ${aud === a.id ? "is-active" : ""}`}>
-                  <path className="dmap__path" d={audiencePath(AUD[i])} />
-                  <path className="dmap__flow" d={audiencePath(AUD[i])} pathLength={100} style={{ animationDelay: `${0.4 + i * 0.5}s` }} />
+                  <path className="dmap__path" d={audiencePath(AUD_X[i])} />
+                  <path className="dmap__flow" d={audiencePath(AUD_X[i])} pathLength={100} style={{ animationDelay: `${0.4 + i * 0.5}s` }} />
                 </g>
               ))}
             </svg>
@@ -181,7 +167,9 @@ export function DepartmentsHub() {
 
             {/* من يخدمهم القطاع: فروع من المركز إلى أسفل المخطط */}
             <div className="dmap__serve">
-              <h3 className="dmap__serve-title">{about.audienceHeading}</h3>
+              <h3 className="dmap__serve-title" style={{ top: `${(TRUNK_Y / VB_H) * 100}%` }}>
+                {about.audienceHeading}
+              </h3>
               <ul className="dmap__auds">
                 {about.audiences.map((a, i) => {
                   const Icon = audienceIcons[a.icon];
@@ -189,7 +177,7 @@ export function DepartmentsHub() {
                     <li
                       key={a.id}
                       className={`dmap__aud ${aud === a.id ? "is-active" : ""}`}
-                      style={{ left: `${(AUD[i][0] / VB_W) * 100}%`, top: `${(AUD[i][1] / VB_H) * 100}%` }}
+                      style={{ left: `${(AUD_X[i] / VB_W) * 100}%`, top: `${(AUD_Y / VB_H) * 100}%` }}
                       tabIndex={0}
                       onMouseEnter={() => setAud(a.id)}
                       onFocus={() => setAud(a.id)}

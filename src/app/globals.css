@@ -4472,3 +4472,22 @@ html[dir="rtl"] .tchart__bar{border-radius:4px 0 0 4px}
 .scard__avatar svg{margin-block-start:12px;width:40px;height:40px}
 .scard__person-name{font-size:.82rem}
 .scard__person{width:136px}
+
+/* تصنيفات مميّزة (الصحة، التعليم والأبحاث، الثقافة والترفيه، البيئة): لون بارز بالحجم نفسه */
+.catcard.is-key .catcard__hit{background:#DCEAF4;border:1.5px solid var(--blue)}
+.catcard.is-key .catcard__icon{background:var(--blue);color:#fff}
+.catcard.is-key .catcard__count{color:var(--blue)}
+.catcard.is-key .catcard__name{color:var(--navy)}
+.catcard.is-key .catcard__hit:hover,.catcard.is-key.is-active .catcard__hit,.catcard.is-key .catcard__hit:focus-visible{background:var(--navy);border-color:var(--navy)}
+.catcard.is-key .catcard__hit:hover .catcard__count,.catcard.is-key.is-active .catcard__count,.catcard.is-key .catcard__hit:focus-visible .catcard__count{color:#fff}
+.catcard.is-key .catcard__hit:hover .catcard__name,.catcard.is-key.is-active .catcard__name,.catcard.is-key .catcard__hit:focus-visible .catcard__name{color:rgba(255,255,255,.82)}
+
+/* رجوع لمخطط الإدارات مع فرع «من يخدمهم القطاع» في الأسفل، بارتفاع أقل */
+.dmap{aspect-ratio:600/560}
+.dmap .dmap__core{top:42.14%}
+.dmap__serve-title{display:block}
+.dmap__link--aud .dmap__path{stroke-dasharray:4 5}
+@media (min-width:760px){
+  .sector__viz-title{position:static;width:auto;height:auto;overflow:visible;clip-path:none}
+}
+@media (max-width:759px){.dmap{aspect-ratio:auto}.dmap .dmap__core{top:auto}}
