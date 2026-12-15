@@ -42,7 +42,7 @@ export function EntityTypeChart({ data, id, detailed = false }: { data: EntityTy
       return [
         { label: "الإجمالي", value: fmt.format(d.current) },
         { label: data.currentYear, value: fmt.format(added), color: YEAR_COLORS[data.currentYear] },
-        ...(base > 0 ? [{ label: "نسبة النمو", value: `+${pctText((added / base) * 100)}%`, strong: true }] : []),
+        ...(d.growth || base > 0 ? [{ label: "نسبة النمو", value: `+${d.growth ?? pctText((added / base) * 100)}%`, strong: true }] : []),
       ];
     })(),
   });
@@ -176,7 +176,7 @@ export function EntityTypeChart({ data, id, detailed = false }: { data: EntityTy
                     </td>
                     <td className="num">{fmt.format(d.current)}</td>
                     <td className="num">{fmt.format(added)}</td>
-                    <td className="num pie__table-pct">{base > 0 ? `+${pctText((added / base) * 100)}%` : "—"}</td>
+                    <td className="num pie__table-pct">{d.growth ? `+${d.growth}%` : base > 0 ? `+${pctText((added / base) * 100)}%` : "—"}</td>
                   </tr>
                 );
               })}

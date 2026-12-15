@@ -241,12 +241,12 @@ export const growthPillar: Pillar = {
       currentYear: "2026",
       totalLabel: "المجموع", // نص واجهة
       addedLabel: "إضافات 2026",
-      // current = كل السنوات (يظهر على الدائرة)؛ yearly = أعداد 2025 و2026 (تظهر عند المرور)
+      // من جدول نوع الكيان: previous = نهاية 2025، current = نهاية 2026 (الإجمالي)، added = الزيادة (عدد 2026)، growth = نسبة الزيادة كما في الجدول
       items: [
-        { name: "جمعية أهلية", previous: 5564, added: 852, current: 6416, yearly: { "2025": 1022, "2026": 852 } },
-        { name: "صندوق عائلي", previous: 945, added: 332, current: 1277, yearly: { "2025": 337, "2026": 332 } },
-        { name: "مؤسسة أهلية", previous: 578, added: 118, current: 696, yearly: { "2025": 141, "2026": 118 } },
-        { name: "صندوق أهلي", previous: 2, added: 19, current: 21, yearly: { "2025": 2, "2026": 19 } },
+        { name: "جمعية أهلية", previous: 5562, added: 854, current: 6416, yearly: { "2025": 1022, "2026": 854 }, growth: "15.4" },
+        { name: "صندوق عائلي", previous: 945, added: 332, current: 1277, yearly: { "2025": 337, "2026": 332 }, growth: "35.1" },
+        { name: "مؤسسة أهلية", previous: 578, added: 118, current: 696, yearly: { "2025": 141, "2026": 118 }, growth: "20.4" },
+        { name: "صندوق أهلي", previous: 2, added: 19, current: 21, yearly: { "2025": 2, "2026": 19 }, growth: "950" },
       ],
     },
     regionGrowth: {
@@ -257,21 +257,21 @@ export const growthPillar: Pillar = {
       pickLabel: "اختر المنطقة", // نص واجهة
       previousYear: "2025",
       currentYear: "2026",
-      // من جدول النطاق الجغرافي (المنطقة): previous = أعداد 2025، current = أعداد 2026، total = كل السنوات (يظهر على الخريطة)؛ النسبة = 2026 ÷ (الإجمالي − 2026) × 100
+      // من جدول النطاق الجغرافي (المنطقة): current = الزيادة (عدد 2026)، total = نهاية 2026 (الإجمالي، يظهر على الخريطة)، growth = نسبة الزيادة كما في الجدول
       items: [
-        { iso: "SA-12", name: "الجوف", growth: { value: 25.95, display: "+25.95%" }, previous: 25, current: 48, total: 233 },
-        { iso: "SA-14", name: "عسير", growth: { value: 22.02, display: "+22.02%" }, previous: 123, current: 124, total: 687 },
-        { iso: "SA-05", name: "القصيم", growth: { value: 19.91, display: "+19.91%" }, previous: 139, current: 139, total: 837 },
-        { iso: "SA-01", name: "الرياض", growth: { value: 18.5, display: "+18.5%" }, previous: 360, current: 350, total: 2242 },
-        { iso: "SA-08", name: "الحدود الشمالية", growth: { value: 25.58, display: "+25.58%" }, previous: 34, current: 33, total: 162 },
+        { iso: "SA-12", name: "الجوف", growth: { value: 25.9, display: "+25.9%" }, previous: 25, current: 48, total: 233 },
+        { iso: "SA-14", name: "عسير", growth: { value: 22, display: "+22%" }, previous: 123, current: 124, total: 687 },
+        { iso: "SA-05", name: "القصيم", growth: { value: 19.9, display: "+19.9%" }, previous: 139, current: 139, total: 837 },
+        { iso: "SA-01", name: "الرياض", growth: { value: 18.6, display: "+18.6%" }, previous: 360, current: 352, total: 2242 },
+        { iso: "SA-08", name: "الحدود الشمالية", growth: { value: 25.6, display: "+25.6%" }, previous: 34, current: 33, total: 162 },
         { iso: "SA-09", name: "جازان", growth: { value: 19.2, display: "+19.2%" }, previous: 64, current: 62, total: 385 },
-        { iso: "SA-11", name: "الباحة", growth: { value: 16.42, display: "+16.42%" }, previous: 36, current: 33, total: 234 },
-        { iso: "SA-04", name: "الشرقية", growth: { value: 17.81, display: "+17.81%" }, previous: 121, current: 109, total: 721 },
-        { iso: "SA-02", name: "مكة المكرمة", growth: { value: 20.52, display: "+20.52%" }, previous: 368, current: 282, total: 1656 },
-        { iso: "SA-10", name: "نجران", growth: { value: 14.89, display: "+14.89%" }, previous: 28, current: 21, total: 162 },
-        { iso: "SA-03", name: "المدينة المنورة", growth: { value: 17.06, display: "+17.06%" }, previous: 103, current: 73, total: 501 },
-        { iso: "SA-07", name: "تبوك", growth: { value: 10.49, display: "+10.49%" }, previous: 23, current: 15, total: 158 },
-        { iso: "SA-06", name: "حائل", growth: { value: 8.0, display: "+8%" }, previous: 78, current: 32, total: 432 },
+        { iso: "SA-11", name: "الباحة", growth: { value: 16.4, display: "+16.4%" }, previous: 36, current: 33, total: 234 },
+        { iso: "SA-04", name: "الشرقية", growth: { value: 17.8, display: "+17.8%" }, previous: 121, current: 109, total: 721 },
+        { iso: "SA-02", name: "مكة المكرمة", growth: { value: 20.5, display: "+20.5%" }, previous: 368, current: 282, total: 1656 },
+        { iso: "SA-10", name: "نجران", growth: { value: 14.9, display: "+14.9%" }, previous: 28, current: 21, total: 162 },
+        { iso: "SA-03", name: "المدينة المنورة", growth: { value: 17.1, display: "+17.1%" }, previous: 103, current: 73, total: 501 },
+        { iso: "SA-07", name: "تبوك", growth: { value: 10.5, display: "+10.5%" }, previous: 23, current: 15, total: 158 },
+        { iso: "SA-06", name: "حائل", growth: { value: 8, display: "+8%" }, previous: 78, current: 32, total: 432 },
       ],
     },
     categories: {

@@ -145,7 +145,8 @@ export interface EntityTypeGrowth {
   growthNote?: string;
   /** previous = رصيد 2025، current = رصيد 2026 التراكمي، added = إضافات 2026. */
   /** current = كل السنوات (على الدائرة)؛ yearly = عدد كل سنة (في التلميح) */
-  items: { name: string; previous: number; added: number; current: number; yearly?: Record<string, number> }[];
+  /** growth = نسبة الزيادة كما وردت في جدول المصدر (تُعرض كما هي بدل حسابها) */
+  items: { name: string; previous: number; added: number; current: number; yearly?: Record<string, number>; growth?: string }[];
 }
 
 /** الخريطة: نسبة نمو رصيد الكيانات في كل منطقة. */
