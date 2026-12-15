@@ -269,7 +269,9 @@ export const allMedia = items;
  * "عبدالعزيز الشمري": "/images/final/people/abdulaziz-alshammari.jpg",
  * الاسم بلا صورة يظهر بأيقونة شخص في مكان الصورة.
  */
-const peoplePhotos: Record<string, string> = {};
+const peoplePhotos: Record<string, string> = {
+  "عبدالعزيز الشمري": "/images/final/people/abdulaziz-alshammari.jpg",
+};
 
 export function personPhoto(name: string): string | null {
   const src = peoplePhotos[name];

@@ -7,7 +7,6 @@ import { TrendTriangle } from "../Trend";
 import { ChartHead, ChartTip, useChartTip, YEAR_COLORS } from "./ChartTip";
 
 const fmt = new Intl.NumberFormat("en-US");
-const pctFmt = new Intl.NumberFormat("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 /** ألوان أنواع الكيانات: من الكحلي إلى الأزرق الفاتح (ثابتة لكل نوع في الدائرتين). */
 const TYPE_COLORS = ["#202B45", "#6F93B8", "#B8D0E3", "#69B2B0"];
 /** الأعداد خارج الحلقة بجانب شرائحها، حتى تُقرأ كلها بوضوح مهما صغرت الشريحة. */
@@ -35,8 +34,8 @@ export function EntityTypeChart({ data, id }: { data: EntityTypeGrowth; id: stri
     key: d.name,
     title: d.name,
     rows: [
-      { label: data.previousYear, value: `${fmt.format(d.previous)}  (${pctFmt.format(share(d, "previous"))}%)`, color: YEAR_COLORS[data.previousYear] },
-      { label: data.currentYear, value: `${fmt.format(d.current)}  (${pctFmt.format(share(d, "current"))}%)`, color: YEAR_COLORS[data.currentYear] },
+      { label: data.previousYear, value: fmt.format(d.previous), color: YEAR_COLORS[data.previousYear] },
+      { label: data.currentYear, value: fmt.format(d.current), color: YEAR_COLORS[data.currentYear] },
       { label: data.addedLabel, value: `+${fmt.format(d.added)}` },
     ],
   });
