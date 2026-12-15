@@ -3,7 +3,8 @@
 import { AnimatePresence, motion, useReducedMotion, type PanInfo } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Achievement, Story } from "@/content/types";
-import { IconArrowLeft, IconArrowRight, IconTeam } from "../Icons";
+import { IconArrowLeft, IconArrowRight } from "../Icons";
+import { personPhoto } from "@/content/media";
 import { Media } from "../Media";
 import { SectionHead } from "../SectionHead";
 
@@ -181,14 +182,25 @@ export function StoryStack({
                             <div className="scard__people">
                               <h4 className="scard__h">المساهمون في هذا النجاح</h4>
                               <ul className="scard__people-list">
-                                {s.contributors.map((c) => (
-                                  <li key={c} className="scard__person">
-                                    <span className="scard__avatar" aria-hidden="true">
-                                      <IconTeam width={16} height={16} />
-                                    </span>
-                                    {c}
-                                  </li>
-                                ))}
+                                {s.contributors.map((c) => {
+                                  const photo = personPhoto(c);
+                                  return (
+                                    <li key={c} className="scard__person">
+                                      <span className={`scard__avatar ${photo ? "has-photo" : ""}`} aria-hidden="true">
+                                        {photo ? (
+                                          // eslint-disable-next-line @next/next/no-img-element
+                                          <img src={photo} alt="" width={48} height={48} loading="lazy" />
+                                        ) : (
+                                          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                                            <circle cx="12" cy="8.5" r="4" />
+                                            <path d="M4 20.5c.8-4 4-6 8-6s7.2 2 8 6z" />
+                                          </svg>
+                                        )}
+                                      </span>
+                                      <span className="scard__person-name">{c}</span>
+                                    </li>
+                                  );
+                                })}
                               </ul>
                             </div>
                           ) : null}

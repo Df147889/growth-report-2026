@@ -262,3 +262,16 @@ export function getMedia(id: string): MediaItem {
 }
 
 export const allMedia = items;
+
+/**
+ * صور المساهمين في قصص النجاح، بالاسم كما ورد في القصة.
+ * ضع الصورة (مربعة، 400×400 بكسل على الأقل) في public/images/final/people/ ثم أضف السطر هنا، مثل:
+ * "عبدالعزيز الشمري": "/images/final/people/abdulaziz-alshammari.jpg",
+ * الاسم بلا صورة يظهر بأيقونة شخص في مكان الصورة.
+ */
+const peoplePhotos: Record<string, string> = {};
+
+export function personPhoto(name: string): string | null {
+  const src = peoplePhotos[name];
+  return src ? asset(src) : null;
+}
