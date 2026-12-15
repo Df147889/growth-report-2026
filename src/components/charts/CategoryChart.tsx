@@ -66,7 +66,11 @@ const fmt = new Intl.NumberFormat("en-US");
 export function CategoryChart({ data, id }: { data: CategoryShares; id: string }) {
   const [active, setActive] = useState<string | null>(null);
   const last = data.years[data.years.length - 1];
-  const cards = useMemo(() => [...data.items].sort((a, b) => b.counts[last] - a.counts[last]), [data.items, last]);
+  // التصنيفات المميّزة أولًا، ثم البقية؛ وداخل كل مجموعة من الأكبر إلى الأصغر
+  const cards = useMemo(() => {
+    const key = (n: string) => (data.highlight?.includes(n) ? 0 : 1);
+    return [...data.items].sort((a, b) => key(a.name) - key(b.name) || b.counts[last] - a.counts[last]);
+  }, [data.items, data.highlight, last]);
 
   return (
     <figure className="gcard catcards" aria-labelledby={id}>

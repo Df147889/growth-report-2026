@@ -4491,3 +4491,16 @@ html[dir="rtl"] .tchart__bar{border-radius:4px 0 0 4px}
   .sector__viz-title{position:static;width:auto;height:auto;overflow:visible;clip-path:none}
 }
 @media (max-width:759px){.dmap{aspect-ratio:auto}.dmap .dmap__core{top:auto}}
+/* التصنيفات المميّزة: تعبئة كاملة بلون أغمق بلا حدود، والنص أبيض */
+.catcard.is-key .catcard__hit{background:var(--blue);border-color:var(--blue)}
+.catcard.is-key .catcard__icon{background:rgba(255,255,255,.18);color:#fff}
+.catcard.is-key .catcard__count{color:#fff}
+.catcard.is-key .catcard__name{color:rgba(255,255,255,.9)}
+
+/* وثيقة داخل إطار أطول منها: خلفية مضبّبة ملوّنة، والوثيقة في المنتصف بظل */
+.media--contain{background:var(--navy);isolation:isolate}
+.media--contain .media__backdrop{filter:blur(22px) saturate(1.2);transform:scale(1.25);opacity:.55;z-index:0}
+.media--contain::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(51,123,168,.55),rgba(32,43,69,.75))}
+.media--contain .media__doc{position:absolute;inset:8%;z-index:1;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35))}
+.media--contain .media__doc img{border-radius:6px}
+.scard__kicker{font-size:var(--step-2);line-height:1.3}

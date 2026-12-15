@@ -53,7 +53,18 @@ export function Media({
     );
   } else if ((!isVideo && m.src) || (isVideo && (m.poster || fallback))) {
     const src = (isVideo ? m.poster : m.src) as string;
-    body = <Image src={src} alt={m.alt} fill priority={priority} sizes={sizes} style={pos} />;
+    body =
+      m.fit === "contain" && !isVideo ? (
+        // صورة وثيقة/شهادة: خلفية مضبّبة من الصورة نفسها تملأ الإطار، والوثيقة كاملة فوقها بظل
+        <>
+          <Image src={src} alt="" aria-hidden fill sizes="200px" className="media__backdrop" style={{ objectFit: "cover" }} />
+          <div className="media__doc">
+            <Image src={src} alt={m.alt} fill priority={priority} sizes={sizes} style={pos} />
+          </div>
+        </>
+      ) : (
+        <Image src={src} alt={m.alt} fill priority={priority} sizes={sizes} style={pos} />
+      );
   } else {
     body = (
       <div className={`placeholder placeholder--${tone}`} role="img" aria-label={m.alt}>
