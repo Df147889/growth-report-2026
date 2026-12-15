@@ -144,7 +144,8 @@ export interface EntityTypeGrowth {
   /** عبارة النمو بجانب دائرة السنة الحالية. */
   growthNote?: string;
   /** previous = رصيد 2025، current = رصيد 2026 التراكمي، added = إضافات 2026. */
-  items: { name: string; previous: number; added: number; current: number }[];
+  /** current = كل السنوات (على الدائرة)؛ yearly = عدد كل سنة (في التلميح) */
+  items: { name: string; previous: number; added: number; current: number; yearly?: Record<string, number> }[];
 }
 
 /** الخريطة: نسبة نمو رصيد الكيانات في كل منطقة. */
@@ -159,7 +160,8 @@ export interface RegionGrowth {
   previousYear: string;
   currentYear: string;
   /** previous/current: عدد الكيانات في المنطقة لكل سنة. null = غير متوفر (لا يُعرض). */
-  items: { iso: string; name: string; growth: Percent; previous: number | null; current: number | null }[];
+  /** total: عدد كل السنوات، ويظهر على المنطقة */
+  items: { iso: string; name: string; growth: Percent; previous: number | null; current: number | null; total?: number }[];
 }
 
 /** الرسم الأخير: نسب التصنيفات الرئيسية للسنتين معًا (والعدد في التلميح). */

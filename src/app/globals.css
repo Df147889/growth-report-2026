@@ -4206,6 +4206,14 @@ html[dir="rtl"] .tchart__bar{border-radius:4px 0 0 4px}
 .catcards__list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-3)}
 @media (min-width:700px){.catcards__list{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (min-width:1000px){.catcards__list{grid-template-columns:repeat(5,minmax(0,1fr))}}
+/* 11 تصنيفًا في صفّين على الشاشات الواسعة، ببطاقات أصغر قليلًا */
+@media (min-width:1000px){
+  .catcards__list{grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--s-2)}
+  .catcards__list .catcard__hit{padding:var(--s-3);gap:6px}
+  .catcards__list .catcard__icon{width:36px;height:36px}
+  .catcards__list .catcard__count{font-size:var(--step-2)}
+  .catcards__list .catcard__name{font-size:.78rem}
+}
 .catcard{min-width:0;transition:opacity .2s}
 .catcard.is-dim{opacity:.5}
 .catcard__hit{height:100%;display:grid;align-content:start;justify-items:start;gap:8px;padding:var(--s-4);border-radius:18px;background:var(--surface,#F4F7FB);border:1px solid rgba(32,43,69,.06);outline:none;cursor:default;transition:background-color .2s,box-shadow .2s,transform .2s var(--ease-out)}

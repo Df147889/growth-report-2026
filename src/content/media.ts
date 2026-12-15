@@ -271,6 +271,7 @@ export const allMedia = items;
  */
 const peoplePhotos: Record<string, string> = {
   "عبدالعزيز الشمري": "/images/final/people/abdulaziz-alshammari.jpg",
+  "تركي المطيري": "/images/final/people/turki-almutairi.jpg",
 };
 
 export function personPhoto(name: string): string | null {

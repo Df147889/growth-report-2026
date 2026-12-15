@@ -202,7 +202,7 @@ export function MapExplorer({ data, id, lead }: { data: RegionGrowth; id: string
                   role="button"
                   tabIndex={0}
                   aria-pressed={pinned === g.iso}
-                  aria-label={`${r.name}: ${r.current != null ? `${fmt.format(r.current)}، ` : ""}${r.growth.display}`}
+                  aria-label={`${r.name}: ${(r.total ?? r.current) != null ? `${fmt.format((r.total ?? r.current)!)}، ` : ""}${r.growth.display}`}
                   onMouseEnter={() => setHover(g.iso)}
                   onFocus={() => setHover(g.iso)}
                   onBlur={() => setHover(null)}
@@ -244,7 +244,7 @@ export function MapExplorer({ data, id, lead }: { data: RegionGrowth; id: string
                   }}
                 >
                   <span className="glabel__name">{r.name}</span>
-                  {r.current != null ? <span className="glabel__count num">{fmt.format(r.current)}</span> : null}
+                  {(r.total ?? r.current) != null ? <span className="glabel__count num">{fmt.format((r.total ?? r.current)!)}</span> : null}
                 </span>
               );
             })}

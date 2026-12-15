@@ -34,9 +34,8 @@ export function EntityTypeChart({ data, id }: { data: EntityTypeGrowth; id: stri
     key: d.name,
     title: d.name,
     rows: [
-      { label: data.previousYear, value: fmt.format(d.previous), color: YEAR_COLORS[data.previousYear] },
-      { label: data.currentYear, value: fmt.format(d.current), color: YEAR_COLORS[data.currentYear] },
-      { label: data.addedLabel, value: `+${fmt.format(d.added)}` },
+      { label: data.previousYear, value: fmt.format(d.yearly?.[data.previousYear] ?? d.previous), color: YEAR_COLORS[data.previousYear] },
+      { label: data.currentYear, value: fmt.format(d.yearly?.[data.currentYear] ?? d.added), color: YEAR_COLORS[data.currentYear] },
     ],
   });
 
