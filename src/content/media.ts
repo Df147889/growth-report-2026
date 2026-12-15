@@ -106,8 +106,8 @@ const items: MediaItem[] = [
   },
   {
     id: "story-fund-models",
-    src: null,
-    alt: "مخطط نماذج الصناديق الأهلية الثلاثة",
+    src: "/images/final/story-fund-models.webp",
+    alt: "جدول معايير تحديد الصناديق الأهلية ذات الأولوية للبدء، ونماذج الصناديق الخمسة",
     fit: "contain", // وثيقة/مخطط: يُعرض كاملًا من دون قص
     ratio: "4 / 3",
     slot: "قصة نجاح — وثيقة أو مخطط يُعرض كاملًا داخل الإطار من دون قص (fit: contain)",
