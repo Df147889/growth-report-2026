@@ -1,4 +1,4 @@
-// يحوّل صفحة /print إلى ملف PDF (A4 أفقي) بمتصفح Chromium.
+// يحوّل صفحة /print إلى ملف PDF (شرائح 16:9) بمتصفح Chromium.
 // الاستخدام: node scripts/pdf.mjs <رابط صفحة print> <مسار الملف الناتج>
 // المتصفح: CHROME_PATH، وإلا Chrome على Linux أو Edge على Windows.
 import { chromium } from "playwright-core";
@@ -16,7 +16,7 @@ const executablePath = candidates.find((p) => existsSync(p));
 if (!executablePath) throw new Error("No Chrome/Edge found; set CHROME_PATH");
 
 const browser = await chromium.launch({ executablePath });
-const page = await browser.newPage({ viewport: { width: 1123, height: 794 } });
+const page = await browser.newPage({ viewport: { width: 1440, height: 810 } });
 await page.goto(url, { waitUntil: "networkidle" });
 
 // المرور على الصفحة كاملة لتشغيل الحركات المرتبطة بالظهور وتحميل الصور
@@ -35,6 +35,6 @@ await page.waitForTimeout(300);
 const count = await page.locator(".pg").count();
 
 // يُمرَّر المقاس صراحةً لأن استعلامات @media في الطباعة تُقاس على حجم الورق المعطى هنا
-await page.pdf({ path: out, width: "297mm", height: "210mm", printBackground: true });
+await page.pdf({ path: out, width: "1440px", height: "810px", printBackground: true });
 await browser.close();
 console.log(`PDF: ${out} (${count} pages)`);

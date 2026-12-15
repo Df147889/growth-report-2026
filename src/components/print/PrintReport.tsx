@@ -7,17 +7,15 @@ import type { Pillar } from "@/content/types";
 import { Media } from "../Media";
 import { About } from "../sections/About";
 import { PillarsDivider } from "../sections/PillarsDivider";
-import { SnapshotScene } from "../pillar/SnapshotScene";
+import { PrintMap } from "./PrintMap";
+import { EntityTypeChart } from "../charts/EntityTypeChart";
+import { CategoryChart } from "../charts/CategoryChart";
 import { IndicatorBoard } from "../pillar/IndicatorBoard";
 import { StoryCardBody, type Card } from "../pillar/StoryStack";
 import { FOLDER_COLORS } from "../pillar/PillarFolders";
-import { pctText } from "../charts/CategoryChart";
 
-const fmt = new Intl.NumberFormat("en-US");
 const PILLARS: Pillar[] = [growthPillar, enablementPillar, satisfactionPillar];
 
-/** نسبة النمو: عدد آخر سنة مقارنةً بالرصيد قبله (الإجمالي ناقص عدد آخر سنة). */
-const growth = (total: number, added: number) => (total - added > 0 ? `+${pctText((added / (total - added)) * 100)}%` : "—");
 
 type PageDef = {
   key: string;
@@ -38,86 +36,47 @@ function chunk<T>(a: T[], n: number): T[][] {
   return out;
 }
 
-type Row = { key: string; name: string; total?: number | null; added?: number | null; growth: string; extra?: boolean };
-
-function DataTable({ title, head, year, rows }: { title: string; head: string; year: string; rows: Row[] }) {
+/** شريحة المشهد العام: العنوان والمقدمة، والخريطة ببيانات كل منطقة، والتوزيع حسب النوع ببياناته. */
+function SnapshotSlide({ pillar }: { pillar: Pillar }) {
+  const s = pillar.snapshot!;
+  const h = s.headline;
   return (
-    <section className="pdf-table-card">
-      <h3 className="pdf-table-card__title">{title}</h3>
-      <table className="pdf-table">
-        <thead>
-          <tr>
-            <th>{head}</th>
-            <th className="num">الإجمالي</th>
-            <th className="num">{year}</th>
-            <th className="num">نسبة النمو</th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((r) => (
-            <tr key={r.key} className={r.extra ? "is-extra" : undefined}>
-              <td>{r.name}</td>
-              <td className="num">{r.total != null ? fmt.format(r.total) : "—"}</td>
-              <td className="num">{r.added != null ? fmt.format(r.added) : "—"}</td>
-              <td className="num pdf-table__pct">{r.growth}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </section>
+    <div className="pdf-snap">
+      <header className="pdf-head">
+        <h2 className="pdf-head__title">{pillar.name}</h2>
+        <p className="pdf-head__q">{pillar.question}</p>
+        <p className="pdf-head__lead">{s.intro}</p>
+      </header>
+      <div className="pdf-snap__grid">
+        {s.regionGrowth ? (
+          <figure className="gcard pdf-mapcard">
+            <div className="pdf-mapcard__head">
+              <h3 className="gcard__title">{s.regionGrowth.title}</h3>
+              {h ? (
+                <p className="pdf-mapcard__hero">
+                  <span className="num">{h.display}</span> {h.label}
+                </p>
+              ) : null}
+            </div>
+            <PrintMap data={s.regionGrowth} />
+          </figure>
+        ) : null}
+        {s.entityTypes ? <EntityTypeChart data={s.entityTypes} id={`${pillar.id}-print-types`} detailed /> : null}
+      </div>
+    </div>
   );
 }
 
-/** جداول بيانات الخريطة والدائرة والتصنيفات (ما يظهر في الموقع عند التمرير أو مختصرًا). */
-function SnapshotData({ pillar }: { pillar: Pillar }) {
-  const s = pillar.snapshot!;
-  const rg = s.regionGrowth;
-  const et = s.entityTypes;
-  const cs = s.categories;
-  const csYear = cs ? cs.years[cs.years.length - 1] : "";
-  const catRow = (d: { name: string; counts: Record<string, number>; total: number }, extra?: boolean): Row => {
-    const added = d.counts[csYear] ?? 0;
-    return { key: d.name, name: d.name, total: d.total, added, growth: growth(d.total, added), extra };
-  };
+/** شريحة التوزيع حسب تصنيف الكيان بعرض الصفحة، والأسماء كاملة. */
+function CategoriesSlide({ pillar }: { pillar: Pillar }) {
+  const cs = pillar.snapshot!.categories!;
   return (
-    <div className="pdf-data">
-      <header className="pdf-data__head">
+    <div className="pdf-cats">
+      <header className="pdf-stories__head">
         <p className="kicker">{pillar.name}</p>
-        <h2 className="pdf-data__title">بيانات المشهد العام</h2>
+        <h2 className="pdf-stories__title">{cs.title}</h2>
       </header>
-      <div className="pdf-data__grid">
-        {rg ? (
-          <DataTable
-            title={rg.title}
-            head="المنطقة"
-            year={rg.currentYear ?? "2026"}
-            rows={[...rg.items]
-              .sort((a, b) => (b.total ?? 0) - (a.total ?? 0))
-              .map((r) => ({ key: r.iso, name: r.name, total: r.total, added: r.current, growth: r.growth.display }))}
-          />
-        ) : null}
-        <div className="pdf-data__col">
-          {et ? (
-            <DataTable
-              title={et.title}
-              head="النوع"
-              year={et.currentYear}
-              rows={et.items.map((t) => {
-                const added = t.yearly?.[et.currentYear] ?? t.added;
-                return { key: t.name, name: t.name, total: t.current, added, growth: growth(t.current, added) };
-              })}
-            />
-          ) : null}
-          {cs ? (
-            <DataTable
-              title={cs.title}
-              head="التصنيف"
-              year={csYear}
-              rows={[...cs.items.map((d) => catRow(d)), ...(cs.extra ? [catRow(cs.extra, true)] : [])]}
-            />
-          ) : null}
-        </div>
-      </div>
+      <CategoryChart data={cs} id={`${pillar.id}-print-cats`} />
     </div>
   );
 }
@@ -174,8 +133,9 @@ function buildPages(): PageDef[] {
   PILLARS.forEach((p, i) => {
     const cards: Card[] = [...p.stories, ...(p.achievements ?? []).map((a) => ({ ...a, kicker: a.figure, figure: a.figure }))];
     if (p.snapshot) {
-      pages.push({ key: `${p.id}-snapshot`, toc: p.name, tone: "pillar", pillar: i, node: <SnapshotScene pillar={p} sectionId={`${p.id}-snapshot`} /> });
-      pages.push({ key: `${p.id}-data`, toc: "بيانات المشهد العام", tocSub: true, tone: "pillar", pillar: i, node: <SnapshotData pillar={p} /> });
+      pages.push({ key: `${p.id}-snapshot`, toc: p.name, tone: "pillar", pillar: i, node: <SnapshotSlide pillar={p} /> });
+      if (p.snapshot.categories)
+        pages.push({ key: `${p.id}-cats`, toc: p.snapshot.categories.title, tocSub: true, tone: "pillar", pillar: i, node: <CategoriesSlide pillar={p} /> });
       pages.push({ key: `${p.id}-indicators`, toc: "المؤشرات", tocSub: true, tone: "pillar", pillar: i, node: <IndicatorBoard pillar={p} sectionId={`${p.id}-indicators`} /> });
     } else {
       pages.push({ key: `${p.id}-indicators`, toc: p.name, tone: "pillar", pillar: i, node: <IndicatorBoard pillar={p} sectionId={`${p.id}-indicators`} opensChapter /> });
@@ -264,6 +224,10 @@ export function PrintReport() {
           );
         return (
           <section key={def.key} className={`pg pg--${def.tone} ${c ? "folder is-open" : ""}`} style={style}>
+            {def.bare ? null : (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img className="pg__logo" src={asset(def.tone === "light" ? "/brand/logo-color.svg" : "/brand/logo-white.svg")!} alt="" width={128} height={63} />
+            )}
             <div className={`pg__inner ${c ? "folder__content-inner" : ""}`}>{inner}</div>
             {def.bare ? null : (
               <footer className="pg__foot">

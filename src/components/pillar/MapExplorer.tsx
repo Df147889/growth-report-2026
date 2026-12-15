@@ -34,7 +34,7 @@ function mix(a: string, b: string, t: number) {
   const B = hexToRgb(b);
   return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(",")})`;
 }
-function rampAt(t: number) {
+export function rampAt(t: number) {
   const x = Math.max(0, Math.min(1, t)) * (RAMP.length - 1);
   const i = Math.min(RAMP.length - 2, Math.floor(x));
   return mix(RAMP[i], RAMP[i + 1], x - i);

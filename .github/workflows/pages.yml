@@ -30,13 +30,6 @@ jobs:
           PAGES_EXPORT: "1"
           NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
       - run: touch out/.nojekyll
-      - name: Build report PDF
-        run: |
-          mkdir -p /tmp/site
-          cp -r out "/tmp/site/${{ github.event.repository.name }}"
-          (python3 -m http.server 4173 --directory /tmp/site >/dev/null 2>&1 &)
-          sleep 2
-          node scripts/pdf.mjs "http://localhost:4173/${{ github.event.repository.name }}/print/" out/report-2026.pdf
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out

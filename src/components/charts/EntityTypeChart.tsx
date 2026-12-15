@@ -16,7 +16,8 @@ const LABEL_R = 66;
 type Item = EntityTypeGrowth["items"][number];
 
 /** الرسم الأول: دائرة 2026 لتوزيع الكيانات حسب النوع، وعدد كل نوع على شريحته، والمجموع في الوسط، ومفتاح الألوان تحتها. */
-export function EntityTypeChart({ data, id }: { data: EntityTypeGrowth; id: string }) {
+/** detailed: نسخة الطباعة، يصبح مفتاح الألوان جدولًا فيه بيانات كل نوع بدل التمرير. */
+export function EntityTypeChart({ data, id, detailed = false }: { data: EntityTypeGrowth; id: string; detailed?: boolean }) {
   const boxRef = useRef<HTMLDivElement>(null);
   const { tip, showAtPointer, showAtElement, hide } = useChartTip(boxRef);
   const [hot, setHot] = useState<string | null>(null);
@@ -152,8 +153,37 @@ export function EntityTypeChart({ data, id }: { data: EntityTypeGrowth; id: stri
           </span>
         ) : null}
 
-        {/* مفتاح الألوان: النوع ولونه */}
-        <ul className="pie__legend">
+        {/* مفتاح الألوان: النوع ولونه (وبياناته في نسخة الطباعة) */}
+        {detailed ? (
+          <table className="pie__table">
+            <thead>
+              <tr>
+                <th>النوع</th>
+                <th className="num">الإجمالي</th>
+                <th className="num">{data.currentYear}</th>
+                <th className="num">نسبة النمو</th>
+              </tr>
+            </thead>
+            <tbody>
+              {data.items.map((d, i) => {
+                const added = d.yearly?.[data.currentYear] ?? d.added;
+                const base = d.current - added;
+                return (
+                  <tr key={d.name}>
+                    <td>
+                      <span className="pie__swatch" style={{ background: TYPE_COLORS[i] }} aria-hidden="true" />
+                      {d.name}
+                    </td>
+                    <td className="num">{fmt.format(d.current)}</td>
+                    <td className="num">{fmt.format(added)}</td>
+                    <td className="num pie__table-pct">{base > 0 ? `+${pctText((added / base) * 100)}%` : "—"}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        ) : null}
+        <ul className="pie__legend" hidden={detailed}>
           {data.items.map((d, i) => (
             <li
               key={d.name}

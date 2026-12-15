@@ -3,7 +3,7 @@
 import { asset } from "@/lib/asset";
 import { motion } from "motion/react";
 import { cover } from "@/content/report";
-import { IconArrowDown, IconDownload } from "../Icons";
+import { IconArrowDown } from "../Icons";
 import { Media } from "../Media";
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -58,10 +58,6 @@ export function Cover() {
               <span className="arrow-btn arrow-btn--sm" aria-hidden="true">
                 <IconArrowDown width={16} height={16} className="cover__scroll-hint" />
               </span>
-            </a>
-            <a href={asset("/report-2026.pdf")!} download className="btn btn--ghost">
-              <IconDownload width={18} height={18} />
-              تحميل التقرير PDF
             </a>
           </motion.div>
         </div>
