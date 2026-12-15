@@ -4741,3 +4741,14 @@ a.sarrows__btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
   .gsnap__trio .catcard__meta{grid-column:3;grid-row:1 / span 2;margin:0;flex-direction:column;align-items:flex-end;gap:4px}
   .indicators__lead{margin-bottom:4px}
 }
+/* رقم السنة شارة صغيرة مستقلة عن قيمتها، لتسهل القراءة */
+.catcard__meta .catcard__year{gap:6px}
+.catcard__meta .catcard__year>span.num{display:inline-block;padding:1px 6px;border-radius:6px;background:#E6EFF6;color:var(--blue);font-size:.66rem;font-weight:700;line-height:1.5}
+.catcard__meta .catcard__year b{font-size:.92rem}
+.catcard.is-key .catcard__meta .catcard__year>span.num{background:rgba(255,255,255,.2);color:#fff}
+/* الصناديق الأهلية: شريط مستقل أسفل بطاقات التصنيف */
+.catcards__extra{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;padding:8px 14px;border-radius:14px;background:#E6EFF6;color:var(--navy)}
+.catcards__extra-name{font-weight:700;font-size:.86rem}
+.catcards__extra .catcard__count{font-size:var(--step-1);font-weight:800;margin-inline-end:auto}
+.catcards__extra .catcard__meta{flex-direction:row;align-items:center;gap:10px;margin:0}
+.catcards__extra .catcard__meta .catcard__year>span.num{background:#fff}

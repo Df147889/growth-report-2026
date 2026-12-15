@@ -174,6 +174,8 @@ export interface CategoryShares {
   highlight?: string[];
   /** total = عدد كل السنوات، ويظهر على البطاقة؛ counts = أعداد كل سنة عند المرور */
   items: { name: string; counts: Record<string, number>; total: number }[];
+  /** بند خارج التصنيفات (الصناديق الأهلية) يُعرض في شريط أسفل البطاقات */
+  extra?: { name: string; counts: Record<string, number>; total: number };
 }
 
 /** «المشهد العام» الخاص بكل ركيزة: يُعرض في بداية فصلها. */

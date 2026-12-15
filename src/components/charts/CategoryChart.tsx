@@ -71,6 +71,35 @@ const CATEGORY_ICONS: Record<string, ComponentType<P>> = {
 
 const fmt = new Intl.NumberFormat("en-US");
 
+type Item = CategoryShares["items"][number];
+
+/** عدد آخر سنة ونسبة الزيادة فيها: عددها مقارنةً بالرصيد قبلها (الكلي ناقص عددها). */
+function Meta({ d, year }: { d: Item; year: string }) {
+  const added = d.counts[year] ?? 0;
+  const base = d.total - added;
+  const pct = base > 0 ? `${((added / base) * 100).toFixed(2)}%` : "";
+  return (
+    <span className="catcard__meta" aria-hidden="true">
+      <span className="catcard__year">
+        <span className="num">{year}</span>
+        <b className="num">{fmt.format(added)}</b>
+      </span>
+      {pct ? (
+        <span className="catcard__pct num">
+          <span className="catcard__tri">▲</span>
+          {pct}
+        </span>
+      ) : null}
+    </span>
+  );
+}
+
+const label = (d: Item, year: string) => {
+  const added = d.counts[year] ?? 0;
+  const base = d.total - added;
+  return `${d.name}: ${fmt.format(d.total)}، ${year}: ${fmt.format(added)}${base > 0 ? `، زيادة ${((added / base) * 100).toFixed(2)}%` : ""}`;
+};
+
 /** التوزيع حسب تصنيف الكيان: بطاقة لكل تصنيف بأيقونته وعدد كل السنوات، وتحته عدد آخر سنة ونسبة الزيادة فيها ظاهرة دون تمرير. */
 export function CategoryChart({ data, id }: { data: CategoryShares; id: string }) {
   const year = data.years[data.years.length - 1];
@@ -83,35 +112,27 @@ export function CategoryChart({ data, id }: { data: CategoryShares; id: string }
       <ul className="catcards__list">
         {cards.map((d) => {
           const Icon = CATEGORY_ICONS[d.name] ?? IconHeartHand;
-          const added = d.counts[year] ?? 0;
-          // نسبة الزيادة في آخر سنة: عددها مقارنةً بالرصيد قبلها (الكلي ناقص عددها)
-          const base = d.total - added;
-          const pct = base > 0 ? `${((added / base) * 100).toFixed(2)}%` : "";
           return (
             <li key={d.name} className={`catcard ${data.highlight?.includes(d.name) ? "is-key" : ""}`}>
-              <div className="catcard__hit" aria-label={`${d.name}: ${fmt.format(d.total)}، ${year}: ${fmt.format(added)}${pct ? `، زيادة ${pct}` : ""}`}>
+              <div className="catcard__hit" aria-label={label(d, year)}>
                 <span className="catcard__icon" aria-hidden="true">
                   <Icon width={22} height={22} />
                 </span>
                 <span className="catcard__count num">{fmt.format(d.total)}</span>
                 <span className="catcard__name">{d.name}</span>
-                <span className="catcard__meta" aria-hidden="true">
-                  <span className="catcard__year">
-                    <span className="num">{year}</span>
-                    <b className="num">{fmt.format(added)}</b>
-                  </span>
-                  {pct ? (
-                    <span className="catcard__pct num">
-                      <span className="catcard__tri">▲</span>
-                      {pct}
-                    </span>
-                  ) : null}
-                </span>
+                <Meta d={d} year={year} />
               </div>
             </li>
           );
         })}
       </ul>
+      {data.extra ? (
+        <div className="catcards__extra" aria-label={label(data.extra, year)}>
+          <span className="catcards__extra-name">{data.extra.name}</span>
+          <span className="catcard__count num">{fmt.format(data.extra.total)}</span>
+          <Meta d={data.extra} year={year} />
+        </div>
+      ) : null}
       {data.note ? <p className="catcards__note">{data.note}</p> : null}
     </figure>
   );
