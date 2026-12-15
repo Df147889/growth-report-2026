@@ -1,9 +1,9 @@
 "use client";
 
-import { useMemo, useState, type ComponentType, type SVGProps } from "react";
+import { useMemo, useRef, useState, type ComponentType, type SVGProps } from "react";
 import type { CategoryShares } from "@/content/types";
 import { IconBook, IconBusiness, IconCoins, IconHome } from "../Icons";
-import { ChartHead, YEAR_COLORS } from "./ChartTip";
+import { ChartHead, ChartTip, useChartTip, YEAR_COLORS } from "./ChartTip";
 
 type P = SVGProps<SVGSVGElement>;
 const base = { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.7, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true, focusable: false };
@@ -74,11 +74,33 @@ const fmt = new Intl.NumberFormat("en-US");
 /** التوزيع حسب تصنيف الكيان: بطاقة لكل تصنيف بأيقونته وعدد كيانات أحدث سنة؛ المرور أو اللمس يُبرز البطاقة ويعرض عدد السنتين داخلها. */
 export function CategoryChart({ data, id }: { data: CategoryShares; id: string }) {
   const [active, setActive] = useState<string | null>(null);
+  const boxRef = useRef<HTMLElement | null>(null);
+  const { tip, showAtElement, hide } = useChartTip(boxRef);
+  // تلميح بنمط تلميح الخريطة: اسم التصنيف وعدد السنتين
+  const tipFor = (d: CategoryShares["items"][number]) => ({
+    key: d.name,
+    title: d.name,
+    rows: data.years.map((y) => ({ label: y, value: fmt.format(d.counts[y]), color: YEAR_COLORS[y] })),
+  });
+  const open = (el: Element, d: CategoryShares["items"][number]) => {
+    setActive(d.name);
+    // فوق البطاقة، وتحتها في الصف الأول حتى لا يغطي عنوان الرسم أو البطاقة نفسها
+    const box = boxRef.current?.getBoundingClientRect();
+    const r = el.getBoundingClientRect();
+    if (!box) return;
+    const x = r.left + r.width / 2 - box.left;
+    const firstRow = r.top - box.top < 130;
+    showAtElement(el, tipFor(d), firstRow ? { x, y: r.bottom - box.top + 4, place: "below" } : { x, y: r.top - box.top - 4, place: "above" });
+  };
+  const close = (name: string) => {
+    setActive((v) => (v === name ? null : v));
+    hide();
+  };
   // من الأكبر عددًا إلى الأصغر؛ التصنيفات المميّزة تحتفظ بلونها
   const cards = useMemo(() => [...data.items].sort((a, b) => b.total - a.total), [data.items]);
 
   return (
-    <figure className="gcard catcards" aria-labelledby={id}>
+    <figure ref={boxRef} className="gcard catcards" aria-labelledby={id}>
       <ChartHead id={id} title={data.title} />
       <ul className="catcards__list">
         {cards.map((d) => {
@@ -90,32 +112,23 @@ export function CategoryChart({ data, id }: { data: CategoryShares; id: string }
                 className="catcard__hit"
                 tabIndex={0}
                 aria-label={`${d.name}: ${data.years.map((y) => `${y} ${fmt.format(d.counts[y])}`).join("، ")}`}
-                onPointerEnter={(e) => e.pointerType === "mouse" && setActive(d.name)}
-                onPointerLeave={(e) => e.pointerType === "mouse" && setActive((v) => (v === d.name ? null : v))}
-                onPointerUp={(e) => e.pointerType !== "mouse" && setActive((v) => (v === d.name ? null : d.name))}
-                onFocus={() => setActive(d.name)}
-                onBlur={() => setActive((v) => (v === d.name ? null : v))}
+                onPointerEnter={(e) => e.pointerType === "mouse" && open(e.currentTarget, d)}
+                onPointerLeave={(e) => e.pointerType === "mouse" && close(d.name)}
+                onPointerUp={(e) => e.pointerType !== "mouse" && (on ? close(d.name) : open(e.currentTarget, d))}
+                onFocus={(e) => open(e.currentTarget, d)}
+                onBlur={() => close(d.name)}
               >
                 <span className="catcard__icon" aria-hidden="true">
                   <Icon width={22} height={22} />
                 </span>
                 <span className="catcard__count num">{fmt.format(d.total)}</span>
                 <span className="catcard__name">{d.name}</span>
-                {/* عدد السنتين: يظهر عند إبراز البطاقة */}
-                <span className="catcard__years" aria-hidden="true">
-                  {data.years.map((y) => (
-                    <span key={y} className="catcard__year">
-                      <span className="catcard__key" style={{ background: YEAR_COLORS[y] }} />
-                      <span className="num">{y}</span>
-                      <b className="num">{fmt.format(d.counts[y])}</b>
-                    </span>
-                  ))}
-                </span>
               </div>
             </li>
           );
         })}
       </ul>
+      <ChartTip tip={tip} />
     </figure>
   );
 }

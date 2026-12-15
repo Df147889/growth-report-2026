@@ -99,9 +99,10 @@ const frontTitle = (page) => page.locator('#growth-stories .scard[data-front="tr
   const lay = await page.evaluate(() => {
     const r = (s) => document.querySelector(s)?.getBoundingClientRect();
     const [lead, map, pie, cats] = [r(".gsnap__lead"), r(".gmap"), r(".pie"), r(".catcards")];
-    return { row: pie.right < map.left + 4 && Math.abs(pie.top - map.top) < 4 && cats.top > map.bottom, below: map.top > lead.bottom, heroInMap: !!document.querySelector(".gmap .gsnap__hero") };
+    const sec = r("#growth-snapshot");
+    return { row: pie.right < map.left + 4 && cats.right < pie.left + 4 && Math.abs(pie.top - map.top) < 4 && Math.abs(cats.top - map.top) < 4, level: Math.abs(pie.bottom - map.bottom) < 4 && Math.abs(cats.bottom - map.bottom) < 4, below: map.top > lead.bottom, fits: sec.height <= innerHeight - 64 + 40, heroInMap: !!document.querySelector(".gmap .gsnap__hero") };
   });
-  check("النص بعرض الصفحة، وتحته الخريطة والدائرة متجاورتان ثم بطاقات التصنيفات", lay.row && lay.below && lay.heroInMap, JSON.stringify(lay));
+  check("عرض الشريحة: النص ثم الخريطة والدائرة والتصنيفات متجاورة ومتساوية الارتفاع داخل الشاشة", lay.row && lay.level && lay.below && lay.fits && lay.heroInMap, JSON.stringify(lay));
 
   // الخريطة
   await scrollTo(page, ".gmap");
@@ -146,7 +147,7 @@ const frontTitle = (page) => page.locator('#growth-stories .scard[data-front="tr
   check("لا «أخرى» ولا إجمالي في التصنيفات", (await page.locator(".catcards").getByText("أخرى").count()) === 0);
   await page.locator(".catcard__hit").nth(1).hover();
   await page.waitForTimeout(300);
-  const ctip = await page.locator(".catcard").nth(1).locator(".catcard__years").innerText();
+  const ctip = await page.locator(".catcards .ctip").innerText();
   check("المرور على بطاقة يعرض عدد السنتين", ctip.includes("2025") && ctip.includes("2026") && !ctip.includes("%"), ctip.replace(/\n/g, " | "));
   await page.screenshot({ path: `${SHOTS}/d-06-pair.png` });
   await scrollTo(page, "#growth-indicators");
@@ -260,7 +261,7 @@ const frontTitle = (page) => page.locator('#growth-stories .scard[data-front="tr
   await page.waitForTimeout(800);
   await page.locator(".catcard__hit").nth(2).tap();
   await page.waitForTimeout(400);
-  check("اللمس على بطاقة تصنيف يُبرزها ويعرض عدد السنتين", (await page.locator(".catcard.is-active .catcard__years").innerText()).includes("2025"));
+  check("اللمس على بطاقة تصنيف يُبرزها ويعرض عدد السنتين", (await page.locator(".catcard.is-active").count()) === 1 && (await page.locator(".catcards .ctip").innerText()).includes("2025"));
   await page.screenshot({ path: `${SHOTS}/m-04b-categories.png` });
   await page.evaluate(() => document.querySelector(".gmap")?.scrollIntoView({ block: "start", behavior: "instant" }));
   await page.waitForTimeout(500);

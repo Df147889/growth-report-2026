@@ -24,6 +24,8 @@ export interface TipState {
   y: number;
   /** عرض الحاوية، لإبقاء التلميح داخلها. */
   w: number;
+  /** فرض موضع التلميح فوق نقطة الارتكاز أو تحتها. */
+  place?: "above" | "below";
 }
 
 type TipContent = Omit<TipState, "x" | "y" | "w">;
@@ -48,14 +50,14 @@ export function useChartTip(boxRef: RefObject<HTMLElement | null>) {
 
   /** للتركيز بلوحة المفاتيح واللمس: يرتكز التلميح على العنصر نفسه. */
   const showAtElement = useCallback(
-    (el: Element, t: TipContent, at?: { x: number; y: number }) => {
+    (el: Element, t: TipContent, at?: { x: number; y: number; place?: "above" | "below" }) => {
       const box = boxRef.current?.getBoundingClientRect();
       if (!box) return;
       const r = el.getBoundingClientRect();
       last.current = t.key;
       const x = at ? at.x : r.left + r.width / 2 - box.left;
       const y = at ? at.y : r.top - box.top + 6;
-      setTip({ ...t, x, y, w: box.width });
+      setTip({ ...t, x, y, w: box.width, place: at?.place });
     },
     [boxRef],
   );
@@ -83,7 +85,7 @@ export function ChartTip({ tip }: { tip: TipState | null }) {
   // يبقى التلميح داخل حدود الحاوية: يُزاح عن الحافة القريبة
   const w = tip?.w ?? 0;
   const side = tip && w ? (tip.x < 110 ? "left" : tip.x > w - 110 ? "right" : "mid") : "mid";
-  const below = tip ? tip.y < (tip.media ? 200 : 96) : false;
+  const below = tip ? (tip.place ? tip.place === "below" : tip.y < (tip.media ? 200 : 96)) : false;
   return (
     <AnimatePresence>
       {tip ? (
