@@ -124,6 +124,12 @@ export interface RegionDataset {
   steps: { id: string; text: string; highlight: string[] }[];
 }
 
+/** قيمة معنونة تُعرض كما هي في التلميح أو البطاقة (مثل «عدد الكيانات: 886»). */
+export interface Stat {
+  label: string;
+  value: number;
+}
+
 /** نسبة جاهزة للعرض كما وردت في البيانات (مثل "+25.95%"). */
 export interface Percent {
   value: number;
@@ -146,7 +152,8 @@ export interface EntityTypeGrowth {
   /** previous = رصيد 2025، current = رصيد 2026 التراكمي، added = إضافات 2026. */
   /** current = كل السنوات (على الدائرة)؛ yearly = عدد كل سنة (في التلميح) */
   /** growth = نسبة الزيادة كما وردت في جدول المصدر (تُعرض كما هي بدل حسابها) */
-  items: { name: string; previous: number; added: number; current: number; yearly?: Record<string, number>; growth?: string }[];
+  /** stats = بيانات تُعرض في التلميح بدل الإجمالي وعدد السنة ونسبة النمو (مثل ركيزة التمكين) */
+  items: { name: string; previous?: number; added?: number; current: number; yearly?: Record<string, number>; growth?: string; stats?: Stat[] }[];
 }
 
 /** الخريطة: نسبة نمو رصيد الكيانات في كل منطقة. */
@@ -162,7 +169,8 @@ export interface RegionGrowth {
   currentYear: string;
   /** previous/current: عدد الكيانات في المنطقة لكل سنة. null = غير متوفر (لا يُعرض). */
   /** total: عدد كل السنوات، ويظهر على المنطقة */
-  items: { iso: string; name: string; growth: Percent; previous: number | null; current: number | null; total?: number }[];
+  /** stats = بيانات التلميح بدل الإجمالي وعدد السنة ونسبة النمو؛ ويُلوَّن بـ total عند غياب growth */
+  items: { iso: string; name: string; growth?: Percent; previous: number | null; current: number | null; total?: number; stats?: Stat[] }[];
 }
 
 /** الرسم الأخير: نسب التصنيفات الرئيسية للسنتين معًا (والعدد في التلميح). */
@@ -175,7 +183,8 @@ export interface CategoryShares {
   highlight?: string[];
   /** total = عدد كل السنوات، ويظهر على البطاقة؛ counts = أعداد كل سنة عند المرور */
   /** growth = نسبة الزيادة كما في جدول المصدر (تُعرض كما هي بدل حسابها) */
-  items: { name: string; counts: Record<string, number>; total: number; growth?: string }[];
+  /** stats = بيانات تحت العدد بدل عدد السنة ونسبة الزيادة */
+  items: { name: string; counts: Record<string, number>; total: number; growth?: string; stats?: Stat[] }[];
   /** بند خارج التصنيفات (الصناديق الأهلية) يُعرض في شريط أسفل البطاقات */
   extra?: { name: string; counts: Record<string, number>; total: number; growth?: string };
 }

@@ -27,9 +27,11 @@ export function SnapshotScene({ pillar, sectionId }: { pillar: Pillar; sectionId
               <Reveal delay={0.06}>
                 <p className="opener__question gsnap__question">{pillar.question}</p>
               </Reveal>
-              <Reveal delay={0.12}>
-                <p className="gsnap__intro">{snapshot.intro}</p>
-              </Reveal>
+              {snapshot.intro ? (
+                <Reveal delay={0.12}>
+                  <p className="gsnap__intro">{snapshot.intro}</p>
+                </Reveal>
+              ) : null}
             </div>
           </div>
 

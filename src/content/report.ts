@@ -461,6 +461,74 @@ export const enablementPillar: Pillar = {
   available: true,
   media: "pillar-card-enablement",
   opener: { media: "pillar-card-enablement", headline: { indicatorId: "permit-time" } },
+  snapshot: {
+    kicker: "المشهد العام", // يظهر في الفهرس الجانبي فقط
+    intro: "",
+    // من ملف «طلبات تنفيذ الأنشطة» — شيت «ملخص البرامج والأنشطة 2026»
+    headline: {
+      value: 49168,
+      display: "49,168",
+      label: "برنامجًا ونشاطًا، نفّذتها 3,861 منظمة غير ربحية في 2026",
+      period: { kind: "period", label: "2026" },
+    },
+    entityTypes: {
+      title: "التوزيع حسب نوع الكيان",
+      source: "المصدر: ملف طلبات تنفيذ الأنشطة", // نص واجهة
+      previousYear: "2025",
+      currentYear: "2026",
+      totalLabel: "المجموع", // نص واجهة
+      addedLabel: "",
+      // current = عدد البرامج والأنشطة (على الدائرة)
+      items: [
+        { name: "جمعية أهلية", current: 48634, stats: [{ label: "عدد البرامج والأنشطة", value: 48634 }, { label: "عدد الكيانات", value: 3774 }] },
+        { name: "مؤسسة أهلية", current: 534, stats: [{ label: "عدد البرامج والأنشطة", value: 534 }, { label: "عدد الكيانات", value: 87 }] },
+      ],
+    },
+    regionGrowth: {
+      title: "التوزيع حسب المنطقة الجغرافية",
+      legendTitle: "عدد البرامج والأنشطة", // نص واجهة
+      note: "",
+      source: "المصدر: ملف طلبات تنفيذ الأنشطة", // نص واجهة
+      pickLabel: "اختر المنطقة", // نص واجهة
+      previousYear: "2025",
+      currentYear: "2026",
+      // total = عدد البرامج والأنشطة (يظهر على المنطقة ويحدد لونها)
+      items: [
+        { iso: "SA-02", name: "مكة المكرمة", previous: null, current: null, total: 12666, stats: [{ label: "عدد البرامج والأنشطة", value: 12666 }, { label: "عدد الكيانات", value: 886 }] },
+        { iso: "SA-01", name: "الرياض", previous: null, current: null, total: 9346, stats: [{ label: "عدد البرامج والأنشطة", value: 9346 }, { label: "عدد الكيانات", value: 782 }] },
+        { iso: "SA-04", name: "الشرقية", previous: null, current: null, total: 5245, stats: [{ label: "عدد البرامج والأنشطة", value: 5245 }, { label: "عدد الكيانات", value: 337 }] },
+        { iso: "SA-14", name: "عسير", previous: null, current: null, total: 4319, stats: [{ label: "عدد البرامج والأنشطة", value: 4319 }, { label: "عدد الكيانات", value: 351 }] },
+        { iso: "SA-05", name: "القصيم", previous: null, current: null, total: 4293, stats: [{ label: "عدد البرامج والأنشطة", value: 4293 }, { label: "عدد الكيانات", value: 374 }] },
+        { iso: "SA-03", name: "المدينة المنورة", previous: null, current: null, total: 3147, stats: [{ label: "عدد البرامج والأنشطة", value: 3147 }, { label: "عدد الكيانات", value: 237 }] },
+        { iso: "SA-09", name: "جازان", previous: null, current: null, total: 2935, stats: [{ label: "عدد البرامج والأنشطة", value: 2935 }, { label: "عدد الكيانات", value: 200 }] },
+        { iso: "SA-06", name: "حائل", previous: null, current: null, total: 1993, stats: [{ label: "عدد البرامج والأنشطة", value: 1993 }, { label: "عدد الكيانات", value: 206 }] },
+        { iso: "SA-11", name: "الباحة", previous: null, current: null, total: 1392, stats: [{ label: "عدد البرامج والأنشطة", value: 1392 }, { label: "عدد الكيانات", value: 112 }] },
+        { iso: "SA-12", name: "الجوف", previous: null, current: null, total: 1318, stats: [{ label: "عدد البرامج والأنشطة", value: 1318 }, { label: "عدد الكيانات", value: 113 }] },
+        { iso: "SA-10", name: "نجران", previous: null, current: null, total: 915, stats: [{ label: "عدد البرامج والأنشطة", value: 915 }, { label: "عدد الكيانات", value: 96 }] },
+        { iso: "SA-07", name: "تبوك", previous: null, current: null, total: 909, stats: [{ label: "عدد البرامج والأنشطة", value: 909 }, { label: "عدد الكيانات", value: 88 }] },
+        { iso: "SA-08", name: "الحدود الشمالية", previous: null, current: null, total: 690, stats: [{ label: "عدد البرامج والأنشطة", value: 690 }, { label: "عدد الكيانات", value: 79 }] },
+      ],
+    },
+    categories: {
+      title: "التوزيع حسب المجال (التصنيف الرئيسي)",
+      source: "المصدر: ملف طلبات تنفيذ الأنشطة", // نص واجهة
+      years: ["2026"],
+      highlight: ["الصحة", "التعليم والأبحاث", "الثقافة والترفيه", "البيئة"],
+      // total = عدد البرامج والأنشطة. لم يُضف بعد: «تصنيف اساسي اخرى» (1 نشاط، 1 كيان) و«كيانات غير موجودة في بيانات الكيانات» (11 نشاطًا، 2 كيانان)
+      items: [
+        { name: "الثقافة والترفيه", counts: {}, total: 2575, stats: [{ label: "عدد الكيانات", value: 194 }] },
+        { name: "التعليم والأبحاث", counts: {}, total: 1091, stats: [{ label: "عدد الكيانات", value: 189 }] },
+        { name: "الصحة", counts: {}, total: 4289, stats: [{ label: "عدد الكيانات", value: 367 }] },
+        { name: "الخدمات الاجتماعية", counts: {}, total: 25174, stats: [{ label: "عدد الكيانات", value: 1458 }] },
+        { name: "البيئة", counts: {}, total: 1696, stats: [{ label: "عدد الكيانات", value: 204 }] },
+        { name: "التنمية والإسكان", counts: {}, total: 10370, stats: [{ label: "عدد الكيانات", value: 836 }] },
+        { name: "التأييد والمؤازرة", counts: {}, total: 513, stats: [{ label: "عدد الكيانات", value: 75 }] },
+        { name: "دعم العمل الخيري", counts: {}, total: 1074, stats: [{ label: "عدد الكيانات", value: 132 }] },
+        { name: "الدعوة والإرشاد والتعليم الديني وخدمة ضيوف الرحمن", counts: {}, total: 1948, stats: [{ label: "عدد الكيانات", value: 307 }] },
+        { name: "الروابط المهنية", counts: {}, total: 426, stats: [{ label: "عدد الكيانات", value: 96 }] },
+      ],
+    },
+  },
   indicators: {
     heading: "ما الذي تحقق في تمكين المنظمات وتطوير خدماتها؟",
     intro:

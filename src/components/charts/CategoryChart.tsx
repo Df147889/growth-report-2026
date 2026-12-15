@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, type ComponentType, type SVGProps } from "react";
+import { Fragment, useMemo, type ComponentType, type SVGProps } from "react";
 import type { CategoryShares } from "@/content/types";
 import { IconBook, IconBusiness, IconCoins, IconHome } from "../Icons";
 import { ChartHead } from "./ChartTip";
@@ -78,6 +78,20 @@ export const pctText = (v: number) => String(Number(v.toFixed(2)));
 
 /** عدد آخر سنة ونسبة الزيادة فيها: عددها مقارنةً بالرصيد قبلها (الكلي ناقص عددها). */
 function Meta({ d, year }: { d: Item; year: string }) {
+  // بيانات غير النمو (مثل عدد الكيانات): العنوان في الشارة والقيمة بجانبها
+  if (d.stats)
+    return (
+      <span className="catcard__meta catcard__meta--stat" aria-hidden="true">
+        {d.stats.slice(0, 1).map((x) => (
+          <Fragment key={x.label}>
+            <span className="catcard__year">
+              <span className="num">{x.label}</span>
+            </span>
+            <span className="catcard__pct num">{fmt.format(x.value)}</span>
+          </Fragment>
+        ))}
+      </span>
+    );
   const added = d.counts[year] ?? 0;
   const base = d.total - added;
   const pct = d.growth ? `${d.growth}%` : base > 0 ? `${pctText((added / base) * 100)}%` : "";
@@ -98,6 +112,7 @@ function Meta({ d, year }: { d: Item; year: string }) {
 }
 
 const label = (d: Item, year: string) => {
+  if (d.stats) return `${d.name}: ${fmt.format(d.total)}، ${d.stats.map((x) => `${x.label} ${fmt.format(x.value)}`).join("، ")}`;
   const added = d.counts[year] ?? 0;
   const base = d.total - added;
   return `${d.name}: ${fmt.format(d.total)}، ${year}: ${fmt.format(added)}${d.growth ? `، زيادة ${d.growth}%` : base > 0 ? `، زيادة ${pctText((added / base) * 100)}%` : ""}`;

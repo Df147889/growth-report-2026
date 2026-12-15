@@ -30,7 +30,7 @@ export function PrintMap({ data }: { data: RegionGrowth }) {
   const mx = CW + GAP;
   const my = (H - mapH) / 2;
   const byIso = new Map(data.items.map((r) => [r.iso, r]));
-  const vals = data.items.map((r) => r.growth.value);
+  const vals = data.items.map((r) => r.growth?.value ?? r.total ?? 0);
   const lo = Math.floor(Math.min(...vals));
   const hi = Math.ceil(Math.max(...vals));
   const tOf = (v: number) => (v - lo) / (hi - lo || 1);
@@ -57,7 +57,7 @@ export function PrintMap({ data }: { data: RegionGrowth }) {
         <g transform={`translate(${mx} ${my}) scale(${s})`}>
           {g.regions.map((r) => {
             const it = byIso.get(r.iso);
-            return it ? <path key={r.iso} d={r.d} fill={rampAt(tOf(it.growth.value))} stroke="#fff" strokeWidth={1.4 / s} /> : null;
+            return it ? <path key={r.iso} d={r.d} fill={rampAt(tOf(it.growth?.value ?? it.total ?? 0))} stroke="#fff" strokeWidth={1.4 / s} /> : null;
           })}
         </g>
         {boxes.map((b) => (
@@ -74,7 +74,7 @@ export function PrintMap({ data }: { data: RegionGrowth }) {
           <div key={b.iso} className="pmap__tip" style={{ left: b.x, top: b.y, width: CW, height: CH }}>
             <div className="pmap__row">
               <span className="pmap__name">{r.name}</span>
-              <span className="pmap__pct num">{r.growth.display}</span>
+              <span className="pmap__pct num">{r.growth?.display}</span>
             </div>
             <div className="pmap__row pmap__row--sub">
               <span>

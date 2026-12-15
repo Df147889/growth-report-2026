@@ -72,6 +72,10 @@ function useWidth(ref: React.RefObject<HTMLElement | null>) {
   return w;
 }
 
+type Region = RegionGrowth["items"][number];
+/** قيمة التلوين والترتيب: نسبة النمو، أو العدد عند غيابها. */
+const valueOf = (r: Region) => r.growth?.value ?? r.total ?? 0;
+
 /** خريطة نمو الكيانات حسب المنطقة: الاسم والعدد على كل منطقة، والتلوين بنسبة النمو. */
 export function MapExplorer({ data, id, lead }: { data: RegionGrowth; id: string; lead?: React.ReactNode }) {
   const [geo, setGeo] = useState<GeoData | null>(null);
@@ -83,10 +87,10 @@ export function MapExplorer({ data, id, lead }: { data: RegionGrowth; id: string
   const reduce = useReducedMotion();
   const stageW = useWidth(stageRef);
 
-  const items = useMemo(() => [...data.items].sort((a, b) => b.growth.value - a.growth.value), [data.items]);
+  const items = useMemo(() => [...data.items].sort((a, b) => valueOf(b) - valueOf(a)), [data.items]);
   const byIso = useMemo(() => new Map(items.map((r) => [r.iso, r])), [items]);
-  const lo = Math.floor(Math.min(...items.map((r) => r.growth.value)));
-  const hi = Math.ceil(Math.max(...items.map((r) => r.growth.value)));
+  const lo = Math.floor(Math.min(...items.map(valueOf)));
+  const hi = Math.ceil(Math.max(...items.map(valueOf)));
   const tOf = (v: number) => (v - lo) / (hi - lo || 1);
 
   // تحميل حدود المناطق عند اقتراب المشهد أو وقت الخمول، أيهما أسبق
@@ -127,11 +131,14 @@ export function MapExplorer({ data, id, lead }: { data: RegionGrowth; id: string
   const focusItem = focusIso ? byIso.get(focusIso) : null;
 
   // التلميح: الاسم، والإجمالي، وعدد آخر سنة، ونسبة النمو (عدد آخر سنة مقارنةً بالرصيد قبله)
-  const tipRows = (r: RegionGrowth["items"][number]): TipRow[] => [
+  const tipRows = (r: Region): TipRow[] =>
+    r.stats
+      ? r.stats.map((x, i) => ({ label: x.label, value: fmt.format(x.value), strong: i === 0 }))
+      : [
     ...(r.total != null ? [{ label: "الإجمالي", value: fmt.format(r.total) }] : []),
     // العدد غير المتوفر يُكتب «00» كما في التقرير حتى يُستكمل
     { label: data.currentYear, value: r.current != null ? fmt.format(r.current) : "00", color: YEAR_COLORS[data.currentYear] },
-    { label: data.legendTitle, value: r.growth.display, strong: true },
+    ...(r.growth ? [{ label: data.legendTitle, value: r.growth.display, strong: true }] : []),
   ];
   const tip: TipState | null =
     focusGeo && focusItem && stageW
@@ -195,14 +202,14 @@ export function MapExplorer({ data, id, lead }: { data: RegionGrowth; id: string
                   d={g.d}
                   data-iso={g.iso}
                   className={`gregion ${focusIso === g.iso ? "is-focus" : ""}`}
-                  fill={rampAt(tOf(r.growth.value))}
+                  fill={rampAt(tOf(valueOf(r)))}
                   initial={reduce ? false : { opacity: 0 }}
                   animate={inView || reduce ? { opacity: dim ? 0.45 : 1 } : { opacity: 0 }}
                   transition={{ duration: 0.5, delay: inView && !focusIso ? 0.2 + rank * 0.05 : 0 }}
                   role="button"
                   tabIndex={0}
                   aria-pressed={pinned === g.iso}
-                  aria-label={`${r.name}: ${(r.total ?? r.current) != null ? `${fmt.format((r.total ?? r.current)!)}، ` : ""}${r.growth.display}`}
+                  aria-label={`${r.name}: ${(r.total ?? r.current) != null ? `${fmt.format((r.total ?? r.current)!)}، ` : ""}${r.growth?.display ?? (r.stats ?? []).map((x) => `${x.label} ${fmt.format(x.value)}`).join("، ")}`}
                   onMouseEnter={() => setHover(g.iso)}
                   onFocus={() => setHover(g.iso)}
                   onBlur={() => setHover(null)}
@@ -218,7 +225,7 @@ export function MapExplorer({ data, id, lead }: { data: RegionGrowth; id: string
             })}
             {/* المنطقة المختارة ترتفع فوق البقية */}
             {focusGeo && focusItem ? (
-              <path d={focusGeo.d} fill={rampAt(tOf(focusItem.growth.value))} className="gregion-lift" filter={`url(#${id}-lift)`} />
+              <path d={focusGeo.d} fill={rampAt(tOf(valueOf(focusItem)))} className="gregion-lift" filter={`url(#${id}-lift)`} />
             ) : null}
           </svg>
         ) : (
@@ -232,7 +239,7 @@ export function MapExplorer({ data, id, lead }: { data: RegionGrowth; id: string
               const r = byIso.get(g.iso);
               if (!r) return null;
               const off = LABEL_OFFSET[g.iso] ?? { dx: 0, dy: 0 };
-              const t = tOf(r.growth.value);
+              const t = tOf(valueOf(r));
               return (
                 <span
                   key={g.iso}

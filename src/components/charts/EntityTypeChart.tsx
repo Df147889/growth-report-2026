@@ -28,8 +28,8 @@ export function EntityTypeChart({ data, id, detailed = false }: { data: EntityTy
     { year: data.previousYear, key: "previous" as const },
     { year: data.currentYear, key: "current" as const },
   ];
-  const totals = Object.fromEntries(years.map((y) => [y.key, data.items.reduce((s, d) => s + d[y.key], 0)])) as Record<"previous" | "current", number>;
-  const share = (d: Item, k: "previous" | "current") => (d[k] / totals[k]) * 100;
+  const totals = Object.fromEntries(years.map((y) => [y.key, data.items.reduce((s, d) => s + (d[y.key] ?? 0), 0)])) as Record<"previous" | "current", number>;
+  const share = (d: Item, k: "previous" | "current") => ((d[k] ?? 0) / totals[k]) * 100;
   const active = tip?.key ?? hot;
 
   const content = (d: Item) => ({
@@ -37,7 +37,8 @@ export function EntityTypeChart({ data, id, detailed = false }: { data: EntityTy
     title: d.name,
     // الإجمالي، وعدد آخر سنة، ونسبة النمو: عدد آخر سنة مقارنةً بالرصيد قبله (الإجمالي ناقص عددها)
     rows: (() => {
-      const added = d.yearly?.[data.currentYear] ?? d.added;
+      if (d.stats) return d.stats.map((x, i) => ({ label: x.label, value: fmt.format(x.value), strong: i === 0 }));
+      const added = d.yearly?.[data.currentYear] ?? d.added ?? 0;
       const base = d.current - added;
       return [
         { label: "الإجمالي", value: fmt.format(d.current) },
@@ -130,7 +131,7 @@ export function EntityTypeChart({ data, id, detailed = false }: { data: EntityTy
                     })()}
                   </svg>
                   <div className="pie__center">
-                    <span className="pie__total num">{fmt.format(totals[key])}</span>
+                    <span className={`pie__total num ${totals[key] >= 10000 ? "pie__total--long" : ""}`}>{fmt.format(totals[key])}</span>
                     <span className="pie__total-label">{data.totalLabel}</span>
                   </div>
                 </div>
@@ -166,7 +167,7 @@ export function EntityTypeChart({ data, id, detailed = false }: { data: EntityTy
             </thead>
             <tbody>
               {data.items.map((d, i) => {
-                const added = d.yearly?.[data.currentYear] ?? d.added;
+                const added = d.yearly?.[data.currentYear] ?? d.added ?? 0;
                 const base = d.current - added;
                 return (
                   <tr key={d.name}>

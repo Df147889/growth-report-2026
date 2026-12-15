@@ -4927,3 +4927,9 @@ a.sarrows__btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .pdf .pdf-card .scard__media{height:250px}
 .pdf .pdf-stories{flex:1}
 .pdf .pdf-stories__grid{flex:1}
+/* بطاقات المجال بعدد الكيانات (ركيزة التمكين): العنوان في الشارة وفوق، والعدد تحته */
+.catcard__meta--stat .catcard__pct{background:none;box-shadow:none;padding:0;color:var(--navy);font-weight:800;font-size:.92rem}
+.catcard.is-key .catcard__meta--stat .catcard__pct{color:#fff}
+/* المجموع بخمس خانات أو أكثر (مثل 49,168): أصغر قليلًا حتى يبقى داخل الحلقة */
+.gsnap__trio .pie__total.pie__total--long{font-size:clamp(1.7rem,2.6vw,2.4rem)}
+@media (min-width:1100px) and (min-height:620px){.gsnap__trio .pie__total.pie__total--long{font-size:clamp(1.1rem,calc(min(100cqw - 92px,100cqh - 56px) * .115),2.2rem)}}
