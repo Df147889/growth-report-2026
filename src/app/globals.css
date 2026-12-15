@@ -4524,3 +4524,4 @@ html[dir="rtl"] .tchart__bar{border-radius:4px 0 0 4px}
   .dmap__aud:first-child:hover .dmap__aud-detail,.dmap__aud:first-child.is-active .dmap__aud-detail,.dmap__aud:last-child:hover .dmap__aud-detail,.dmap__aud:last-child.is-active .dmap__aud-detail{transform:none}
   .dmap__aud.is-active,.dmap__aud:hover{z-index:4}
 }
+.media--contain .media__doc{inset:4% 3%}
