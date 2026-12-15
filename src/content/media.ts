@@ -88,9 +88,9 @@ const items: MediaItem[] = [
   },
   {
     id: "story-gates-office",
-    src: null,
-    alt: "صورة لقصة تسجيل المكتب الإقليمي لمؤسسة غيتس",
-    fit: "cover",
+    src: "/images/final/story-gates-office.png",
+    alt: "شهادة تسجيل مكتب مؤسسة غيتس الإقليمي في الرياض",
+    fit: "contain",
     focus: "50% 50%",
     ratio: "4 / 3",
     slot: "قصة نجاح — 1600×1600 بكسل، تُقص حول نقطة التركيز في البطاقة وقارئ القصة",
