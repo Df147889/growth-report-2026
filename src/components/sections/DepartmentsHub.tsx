@@ -64,6 +64,8 @@ export function DepartmentsHub() {
   const [active, setActive] = useState<string | null>(null);
   const [aud, setAud] = useState<string | null>(null);
   const dep = departments.find((d) => d.id === active) ?? null;
+  // المركز يعرض الإدارة المختارة؛ تعريف الفئة المخدومة يظهر في بطاقة فوقها
+  const focus = dep ? { id: dep.id, name: dep.name, text: dep.role } : null;
 
   return (
     <div className="scene scene--dark hub-scene sector">
@@ -104,23 +106,23 @@ export function DepartmentsHub() {
               ))}
             </svg>
 
-            <div className={`dmap__core ${dep ? "is-filled" : ""}`} aria-live="polite">
+            <div className={`dmap__core ${focus ? "is-filled" : ""}`} aria-live="polite">
               <span className="dmap__halo" aria-hidden="true" />
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={asset("/brand/mark-white.svg")!} alt="" width={72} height={72} className="dmap__mark" />
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
-                  key={dep ? dep.id : "core"}
+                  key={focus ? focus.id : "core"}
                   className="dmap__core-text"
                   initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -6 }}
                   transition={{ duration: 0.22 }}
                 >
-                  {dep ? (
+                  {focus ? (
                     <>
-                      <span className="dmap__core-name">{dep.name}</span>
-                      <span className="dmap__core-role">{dep.role}</span>
+                      <span className="dmap__core-name">{focus.name}</span>
+                      <span className="dmap__core-role">{focus.text}</span>
                     </>
                   ) : (
                     <>
@@ -148,9 +150,18 @@ export function DepartmentsHub() {
                       type="button"
                       className={`deplist__btn dmap__node ${active === d.id ? "is-active" : ""}`}
                       aria-pressed={active === d.id}
-                      onMouseEnter={() => setActive(d.id)}
-                      onFocus={() => setActive(d.id)}
-                      onClick={() => setActive(d.id)}
+                      onMouseEnter={() => {
+                        setActive(d.id);
+                        setAud(null);
+                      }}
+                      onFocus={() => {
+                        setActive(d.id);
+                        setAud(null);
+                      }}
+                      onClick={() => {
+                        setActive(d.id);
+                        setAud(null);
+                      }}
                     >
                       <span className="dmap__icon">
                         <Icon />
@@ -179,14 +190,27 @@ export function DepartmentsHub() {
                       className={`dmap__aud ${aud === a.id ? "is-active" : ""}`}
                       style={{ left: `${(AUD_X[i] / VB_W) * 100}%`, top: `${(AUD_Y / VB_H) * 100}%` }}
                       tabIndex={0}
-                      onMouseEnter={() => setAud(a.id)}
-                      onFocus={() => setAud(a.id)}
+                      onMouseEnter={() => {
+                        setAud(a.id);
+                        setActive(null);
+                      }}
+                      onFocus={() => {
+                        setAud(a.id);
+                        setActive(null);
+                      }}
                       onBlur={() => setAud(null)}
+                      onClick={() => {
+                        setAud(a.id);
+                        setActive(null);
+                      }}
                     >
                       <span className="dmap__aud-icon" aria-hidden="true">
                         <Icon />
                       </span>
-                      <span className="dmap__aud-name">{a.name}</span>
+                      <span className="dmap__aud-text">
+                        <span className="dmap__aud-name">{a.name}</span>
+                        <span className="dmap__aud-detail">{a.detail}</span>
+                      </span>
                     </li>
                   );
                 })}

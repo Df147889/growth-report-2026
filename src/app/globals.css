@@ -4504,3 +4504,23 @@ html[dir="rtl"] .tchart__bar{border-radius:4px 0 0 4px}
 .media--contain .media__doc{position:absolute;inset:8%;z-index:1;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35))}
 .media--contain .media__doc img{border-radius:6px}
 .scard__kicker{font-size:var(--step-2);line-height:1.3}
+
+/* من يخدمهم القطاع: التعريف يظهر في المركز عند المرور؛ الأسماء الأطول تلتف على سطرين */
+.dmap__aud{max-width:190px;text-align:start}
+.dmap__aud-text{display:grid;gap:2px;min-width:0}
+.dmap__aud-name{line-height:1.3}
+.dmap__aud-detail{display:none;font-size:.76rem;font-weight:500;line-height:1.55;color:var(--ink-soft,#5B6478)}
+.dmap__core.is-aud .dmap__core-role{font-size:.6rem;line-height:1.5}
+.dmap__core.is-aud > :not(.dmap__halo){max-width:84%}
+@media (max-width:759px){
+  .dmap__aud{max-width:none;align-items:flex-start}
+  .dmap__aud-detail{display:block}
+}
+@media (min-width:760px){
+  .dmap__aud-detail{display:block;position:absolute;bottom:calc(100% + 12px);left:50%;width:260px;padding:12px 14px;border-radius:14px;background:#fff;color:var(--navy);font-size:.8rem;line-height:1.65;text-align:start;box-shadow:0 18px 40px rgba(0,0,0,.35);opacity:0;visibility:hidden;transform:translate(-50%,6px);transition:opacity .2s,transform .2s,visibility .2s;pointer-events:none;z-index:5}
+  .dmap__aud:first-child .dmap__aud-detail{left:auto;right:0;transform:translateY(6px)}
+  .dmap__aud:last-child .dmap__aud-detail{left:0;transform:translateY(6px)}
+  .dmap__aud:hover .dmap__aud-detail,.dmap__aud.is-active .dmap__aud-detail,.dmap__aud:focus-visible .dmap__aud-detail{opacity:1;visibility:visible;transform:translate(-50%,0)}
+  .dmap__aud:first-child:hover .dmap__aud-detail,.dmap__aud:first-child.is-active .dmap__aud-detail,.dmap__aud:last-child:hover .dmap__aud-detail,.dmap__aud:last-child.is-active .dmap__aud-detail{transform:none}
+  .dmap__aud.is-active,.dmap__aud:hover{z-index:4}
+}
