@@ -36,7 +36,7 @@ export function SnapshotScene({ pillar, sectionId }: { pillar: Pillar; sectionId
             </div>
           </div>
 
-          <div className="gsnap__pair gsnap__trio">
+          <div className={`gsnap__pair gsnap__trio${snapshot.entityTypes || snapshot.trend ? "" : " gsnap__trio--duo"}`}>
             {snapshot.regionGrowth ? (
               <Reveal className="gsnap__map">
                 <MapExplorer

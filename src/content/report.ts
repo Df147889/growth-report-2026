@@ -840,20 +840,6 @@ export const satisfactionPillar: Pillar = {
         { iso: "SA-11", name: "الباحة", growth: { value: 80, display: "80%" }, previous: null, current: null, stats: [{ label: "نسبة الرضا", value: 80, display: "80%" }] },
       ],
     },
-    // من لوحة «الحل من أول تواصل – 2026»
-    trend: {
-      title: "نسبة الحل من أول تواصل",
-      headline: { value: 91.1, display: "91.1%", decimals: 1 },
-      target: { value: 85, label: "المستهدف" },
-      points: [
-        { label: "الربع الأول", value: 91.1, display: "91.1%" },
-        { label: "الربع الثاني", value: 91.8, display: "91.8%" },
-        { label: "الربع الثالث", value: 94.9, display: "94.9%" },
-        { label: "الربع الرابع", value: 97.1, display: "97.1%" },
-      ],
-      yMin: 80,
-      yMax: 100,
-    },
     // من جدول «نسبة الرضا» حسب التصنيف
     categories: {
       title: "نسبة الرضا حسب المجال", // نص واجهة

@@ -5078,3 +5078,8 @@ a.sarrows__btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .catcards__extrapill .catcard__statpart{display:inline-flex;align-items:baseline;gap:4px;line-height:1.5}
 .catcards__extrapill .catcard__statpart>*{display:inline;line-height:1.5}
 .catcards__extrapill b{font-size:inherit}
+
+/* مشهد ببطاقتين فقط (الخريطة والمجالات): عمودان متساويان بدل ثلاثة */
+.gsnap__trio.gsnap__trio--duo>*{grid-area:auto}
+@media (min-width:900px){.gsnap__pair.gsnap__trio.gsnap__trio--duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:none}}
+@media (max-width:899px){.gsnap__pair.gsnap__trio.gsnap__trio--duo{grid-template-columns:minmax(0,1fr);grid-template-areas:none}}
