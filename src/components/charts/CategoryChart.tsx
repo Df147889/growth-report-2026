@@ -130,14 +130,18 @@ export function CategoryChart({ data, id }: { data: CategoryShares; id: string }
       <ul className="catcards__list">
         {cards.map((d) => {
           const Icon = CATEGORY_ICONS[d.name] ?? IconHeartHand;
+          const key = data.highlight?.includes(d.name);
           return (
-            <li key={d.name} className={`catcard ${data.highlight?.includes(d.name) ? "is-key" : ""}`}>
-              <div className="catcard__hit" aria-label={label(d, year)}>
+            <li key={d.name} className={`catcard ${key ? "is-priority" : ""}`}>
+              <div className="catcard__hit" aria-label={`${label(d, year)}${key ? "، مجال ذو أولوية" : ""}`}>
                 <span className="catcard__icon" aria-hidden="true">
                   <Icon width={22} height={22} />
                 </span>
-                <span className="catcard__count num">{fmt.format(d.total)}</span>
-                <span className="catcard__name">{d.name}</span>
+                <span className="catcard__count num">
+                  {fmt.format(d.total)}
+                  {key ? <span className="catcard__star" aria-hidden="true">★</span> : null}
+                </span>
+                <span className="catcard__name" title={d.name}>{d.name}</span>
                 <Meta d={d} year={year} />
               </div>
             </li>
@@ -150,6 +154,12 @@ export function CategoryChart({ data, id }: { data: CategoryShares; id: string }
           <span className="catcard__count num">{fmt.format(data.extra.total)}</span>
           <Meta d={data.extra} year={year} />
         </div>
+      ) : null}
+      {data.highlight?.length ? (
+        <p className="catcards__legend">
+          <span className="catcard__star" aria-hidden="true">★</span>
+          مجالات ذات أولوية
+        </p>
       ) : null}
       {data.note ? <p className="catcards__note">{data.note}</p> : null}
     </figure>
