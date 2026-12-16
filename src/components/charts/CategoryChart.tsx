@@ -77,33 +77,42 @@ type Item = CategoryShares["items"][number];
 export const pctText = (v: number) => String(Number(v.toFixed(2)));
 
 /** عدد آخر سنة ونسبة الزيادة فيها: عددها مقارنةً بالرصيد قبلها (الكلي ناقص عددها). */
-function Meta({ d, year }: { d: Item; year: string }) {
-  // بيانات غير النمو (مثل عدد الكيانات): العنوان في الشارة والقيمة بجانبها
+function MetaParts({ d, year }: { d: Item; year: string }) {
+  // بيانات غير النمو (مثل عدد الكيانات): العنوان والقيمة
   if (d.stats)
     return (
-      <span className="catcard__meta catcard__meta--stat" aria-hidden="true">
+      <>
         {d.stats.slice(0, 1).map((x) => (
-          <span key={x.label} className="catcard__statpill">
+          <span key={x.label} className="catcard__statpart">
             {x.label}:{" "}<b className="num">{x.display ?? fmt.format(x.value)}</b>
           </span>
         ))}
-      </span>
+      </>
     );
   const added = d.counts[year] ?? 0;
   const base = d.total - added;
   const pct = d.growth ? `${d.growth}%` : base > 0 ? `${pctText((added / base) * 100)}%` : "";
   return (
-    <span className="catcard__meta" aria-hidden="true">
-      <span className="catcard__year">
-        <span className="num">{year}</span>
-        <b className="num">{fmt.format(added)}</b>
+    <>
+      <span className="catcard__statpart">
+        <span className="num">{year}</span>:{" "}<b className="num">{fmt.format(added)}</b>
       </span>
       {pct ? (
-        <span className="catcard__pct num">
+        <span className="catcard__statpart catcard__statpct num">
           <span className="catcard__tri">▲</span>
           {pct}
         </span>
       ) : null}
+    </>
+  );
+}
+
+function Meta({ d, year }: { d: Item; year: string }) {
+  return (
+    <span className="catcard__meta catcard__meta--stat" aria-hidden="true">
+      <span className={`catcard__statpill${d.stats ? "" : " catcard__statpill--growth"}`}>
+        <MetaParts d={d} year={year} />
+      </span>
     </span>
   );
 }
@@ -148,9 +157,12 @@ export function CategoryChart({ data, id }: { data: CategoryShares; id: string }
       </ul>
       {data.extra ? (
         <div className="catcards__extra" aria-label={label(data.extra, year)}>
-          <span className="catcards__extra-name">{data.extra.name}</span>
-          <span className="catcard__count num">{fmt.format(data.extra.total)}</span>
-          <Meta d={data.extra} year={year} />
+          <span className="catcard__statpill catcards__extrapill" aria-hidden="true">
+            <span className="catcard__statpart">
+              {data.extra.name}:{" "}<b className="num">{fmt.format(data.extra.total)}</b>
+            </span>
+            <MetaParts d={data.extra} year={year} />
+          </span>
         </div>
       ) : null}
       {data.highlight?.length ? (

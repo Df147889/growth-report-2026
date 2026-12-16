@@ -5061,3 +5061,20 @@ a.sarrows__btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .catcard__meta.catcard__meta--stat{min-width:0;max-width:100%}
 .catcard__statpill{max-width:100%}
 @media (max-width:699px){.catcard__meta.catcard__meta--stat,.catcard__statpill{white-space:normal}.catcard__statpill{display:inline-block;text-align:start;line-height:1.45;border-radius:12px;padding:3px 9px}}
+
+/* النمو والتوسع: عدد السنة ونسبة الزيادة في شارة واحدة بالزاوية السفلية اليسرى */
+.catcard__statpill--growth{gap:10px}
+.catcard__statpart{display:inline-flex;align-items:baseline;gap:4px;white-space:nowrap}
+.catcard__statpct{color:var(--blue);font-weight:800;gap:3px}
+.catcard__statpct .catcard__tri{font-size:.8em}
+.catcard.is-key .catcard__statpill{background:rgba(255,255,255,.2);color:#fff}
+.catcard.is-key .catcard__statpill b,.catcard.is-key .catcard__statpct{color:#fff}
+@media (max-width:699px){.catcard__statpill--growth{display:inline-flex;flex-wrap:wrap;gap:0 8px}}
+.catcards__extra .catcard__meta .catcard__statpill.catcard__statpill--growth{display:inline-flex;align-items:baseline;gap:10px}
+.catcards__extra .catcard__statpart{gap:4px}
+
+/* سطر الصناديق / أخرى: شارة واحدة تجمع الاسم والعدد وعدد السنة والنسبة */
+.catcards__extra>.catcard__statpill.catcards__extrapill{display:inline-flex;align-items:baseline;flex-wrap:wrap;gap:4px 18px;padding:4px 14px;font-size:.74rem;line-height:1.5;white-space:normal;max-width:100%}
+.catcards__extrapill .catcard__statpart{display:inline-flex;align-items:baseline;gap:4px;line-height:1.5}
+.catcards__extrapill .catcard__statpart>*{display:inline;line-height:1.5}
+.catcards__extrapill b{font-size:inherit}
