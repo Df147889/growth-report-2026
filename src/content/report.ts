@@ -851,6 +851,7 @@ export const satisfactionPillar: Pillar = {
         { label: "الربع الثالث", value: 94.9, display: "94.9%" },
         { label: "الربع الرابع", value: 97.1, display: "97.1%" },
       ],
+      year: "2026",
       yMin: 80,
       yMax: 100,
     },

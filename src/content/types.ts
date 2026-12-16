@@ -202,6 +202,8 @@ export interface QuarterTrend {
   headline: { value: number; display: string; decimals?: number };
   target?: { value: number; label: string };
   points: { label: string; value: number; display: string }[];
+  /** سنة الأرباع، تُكتب أعلى الرسم */
+  year?: string;
   /** حدود المحور الرأسي (بالنسبة المئوية) */
   yMin: number;
   yMax: number;

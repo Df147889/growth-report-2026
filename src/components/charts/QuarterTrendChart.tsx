@@ -77,6 +77,12 @@ export function QuarterTrendChart({ data, id }: { data: QuarterTrend; id: string
               </text>
             </g>
           ))}
+          {/* سنة الأرباع أعلى الرسم فوق المحور */}
+          {data.year ? (
+            <text x={PAD.left - 6} y={PAD.top - 16} textAnchor="start" className="qtrend__year">
+              {data.year}
+            </text>
+          ) : null}
           {data.target ? (
             <g className="qtrend__target">
               <line x1={PAD.left} x2={W - PAD.right} y1={y(data.target.value)} y2={y(data.target.value)} />
