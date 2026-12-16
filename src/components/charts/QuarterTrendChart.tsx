@@ -3,10 +3,9 @@
 import { motion, useInView, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import type { QuarterTrend } from "@/content/types";
-import { TrendTriangle } from "../Trend";
+import { CountUp } from "../motion";
 import { ChartHead } from "./ChartTip";
 
-const pct = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 /** أبعاد الرسم بوحدات SVG (يتمدد بعرض البطاقة). */
 const W = 280;
@@ -46,36 +45,21 @@ export function QuarterTrendChart({ data, id }: { data: QuarterTrend; id: string
   const step = (data.yMax - data.yMin) / 4;
   const ticks = Array.from({ length: 5 }, (_, i) => data.yMin + i * step);
   const show = inView || !!reduce;
-  const { target, actual } = data.kpi;
-  const diff = ((actual.value - target.value) / target.value) * 100;
-  const dir = diff > 0 ? "up" : diff < 0 ? "down" : "same";
 
   return (
     <figure className="gcard qtrend" aria-labelledby={id}>
       <ChartHead id={id} title={data.title} description={data.description} />
 
-      {/* المستهدف والمحقق بطريقة بطاقات المؤشرات: نسبة الاختلاف عن المستهدف وسهمها بجانب المحقق */}
-      <dl className="kpi__pair qtrend__kpi">
-        <div className="kpi__cell kpi__cell--target">
-          <dt className="kpi__tag">المستهدف</dt>
-          <dd className="kpi__num num">{data.kpi.target.display}</dd>
-        </div>
-        <div className={`kpi__cell kpi__cell--actual kpi__cell--${dir}`}>
-          <dt className="kpi__tag">
-            المحقق
-            {dir !== "same" ? (
-              <span className={`kpi__diff kpi__diff--${dir}`}>
-                <TrendTriangle up={dir === "up"} />
-                <span className="num" dir="ltr">
-                  {pct.format(Math.abs(diff))}%
-                </span>
-                <span className="sr-only">{dir === "up" ? "تجاوز المستهدف" : "لم يحقق المستهدف"}</span>
-              </span>
-            ) : null}
-          </dt>
-          <dd className="kpi__num num">{data.kpi.actual.display}</dd>
-        </div>
-      </dl>
+      {/* النسبة المحققة رقمًا كبيرًا مثل رقم بطاقة الخريطة */}
+      <div className="gsnap__hero qtrend__hero">
+        <CountUp
+          className="gsnap__hero-value"
+          value={data.headline.value}
+          display={data.headline.display}
+          decimals={data.headline.decimals ?? 0}
+          suffix="%"
+        />
+      </div>
 
       <div className="qtrend__plot" ref={plotRef}>
         <svg

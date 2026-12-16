@@ -806,7 +806,8 @@ export const satisfactionPillar: Pillar = {
   opener: { media: "pillar-card-satisfaction", headline: { indicatorId: "tickets-sla" } },
   snapshot: {
     kicker: "المشهد العام", // يظهر في الفهرس الجانبي فقط
-    intro: "",
+    intro:
+      "تابع قطاع النمو رضا المستفيدين عن الخدمات بحسب المنطقة ومجال عمل المنظمات، وحلّل الشكاوى والاستفسارات لرصد المشكلات المتكررة وتحديد أولويات تحسين الخدمات. كما مكّن فرق الخدمة من معالجة الطلبات من أول تواصل، بما يقلّل حاجة المتعاملين إلى المتابعة.",
     // نسبة الرضا بشكل عام: «00%» حتى يصل الرقم
     headline: {
       value: 0,
@@ -842,7 +843,7 @@ export const satisfactionPillar: Pillar = {
     // من لوحة «الحل من أول تواصل – 2026»
     trend: {
       title: "نسبة الحل من أول تواصل",
-      kpi: { target: { value: 85, display: "85%" }, actual: { value: 91.1, display: "91.1%" } },
+      headline: { value: 91.1, display: "91.1%", decimals: 1 },
       target: { value: 85, label: "المستهدف" },
       points: [
         { label: "الربع الأول", value: 91.1, display: "91.1%" },

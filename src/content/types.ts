@@ -198,8 +198,8 @@ export interface QuarterTrend {
   title: string;
   description?: string;
   source?: string;
-  /** المستهدف والمحقق بطريقة بطاقات المؤشرات (مع نسبة الاختلاف وسهمها) */
-  kpi: { target: { value: number; display: string }; actual: { value: number; display: string } };
+  /** النسبة المحققة: رقم كبير أعلى البطاقة مثل رقم بطاقة الخريطة */
+  headline: { value: number; display: string; decimals?: number };
   target?: { value: number; label: string };
   points: { label: string; value: number; display: string }[];
   /** حدود المحور الرأسي (بالنسبة المئوية) */
