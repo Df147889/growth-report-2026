@@ -186,7 +186,7 @@ export interface CategoryShares {
   /** stats = بيانات تحت العدد بدل عدد السنة ونسبة الزيادة */
   items: { name: string; counts: Record<string, number>; total: number; growth?: string; stats?: Stat[] }[];
   /** بند خارج التصنيفات (الصناديق الأهلية) يُعرض في شريط أسفل البطاقات */
-  extra?: { name: string; counts: Record<string, number>; total: number; growth?: string };
+  extra?: { name: string; counts: Record<string, number>; total: number; growth?: string; stats?: Stat[] };
 }
 
 /** «المشهد العام» الخاص بكل ركيزة: يُعرض في بداية فصلها. */

@@ -4993,3 +4993,9 @@ a.sarrows__btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
 @media (min-width:1100px) and (min-height:620px){
   .stories>.container{max-width:min(1760px,calc(100vw - var(--rail-space,80px) - 64px));width:100%;padding-inline:0}
 }
+
+/* سطر «أخرى» أسفل بطاقات المجال: بنفس شكل سطر «الصناديق» في الركيزة الأولى */
+.catcards__extra .catcard__meta.catcard__meta--stat,.gsnap__trio .catcards__extra .catcard__meta.catcard__meta--stat{display:inline-flex;flex-direction:row;align-items:baseline;gap:6px;position:static}
+.catcards__extra .catcard__meta--stat .catcard__year>span.num,.gsnap__trio .catcards__extra .catcard__meta--stat .catcard__year>span.num{max-width:none;white-space:nowrap;padding:0 7px}
+.catcards__extra .catcard__meta--stat .catcard__year::after{content:none}
+.catcards__extra .catcard__meta--stat .catcard__pct{font-size:.84rem;padding:0}

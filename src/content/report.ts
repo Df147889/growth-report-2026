@@ -497,11 +497,11 @@ export const enablementPillar: Pillar = {
     kicker: "المشهد العام", // يظهر في الفهرس الجانبي فقط
     intro:
       "تابع قطاع النمو طلبات التصاريح بالتنسيق مع الوحدات الإشرافية، وطوّر أدوات الإشراف الفني، وأتاح حلولًا للتمويل والتشغيل تساعد المنظمات غير الربحية على تنفيذ برامجها والاستمرار.",
-    // من ملف «طلبات تنفيذ الأنشطة» — شيت «ملخص البرامج والأنشطة 2026»
+    // من جداول «التوزيع حسب نوع الكيان / المنطقة / المجال» (الإجمالي 32,307 برنامجًا ونشاطًا، 3,544 كيانًا)
     headline: {
-      value: 49168,
-      display: "49,168",
-      label: "برنامجًا ونشاطًا، نفّذتها 3,861 منظمة غير ربحية في 2026",
+      value: 32307,
+      display: "32,307",
+      label: "برنامجًا ونشاطًا، نفّذتها 3,544 منظمة غير ربحية في 2026",
       period: { kind: "period", label: "2026" },
     },
     entityTypes: {
@@ -513,8 +513,8 @@ export const enablementPillar: Pillar = {
       addedLabel: "",
       // current = عدد البرامج والأنشطة (على الدائرة)
       items: [
-        { name: "جمعية أهلية", current: 48634, stats: [{ label: "عدد البرامج والأنشطة", value: 48634 }, { label: "عدد الكيانات المساهمة", value: 3774 }] },
-        { name: "مؤسسة أهلية", current: 534, stats: [{ label: "عدد البرامج والأنشطة", value: 534 }, { label: "عدد الكيانات المساهمة", value: 87 }] },
+        { name: "جمعية أهلية", current: 31872, stats: [{ label: "عدد البرامج والأنشطة", value: 31872 }, { label: "عدد الكيانات المساهمة", value: 3472 }] },
+        { name: "مؤسسة أهلية", current: 435, stats: [{ label: "عدد البرامج والأنشطة", value: 435 }, { label: "عدد الكيانات المساهمة", value: 72 }] },
       ],
     },
     regionGrowth: {
@@ -527,19 +527,19 @@ export const enablementPillar: Pillar = {
       currentYear: "2026",
       // total = عدد البرامج والأنشطة (يظهر على المنطقة ويحدد لونها)
       items: [
-        { iso: "SA-02", name: "مكة المكرمة", previous: null, current: null, total: 12666, stats: [{ label: "عدد البرامج والأنشطة", value: 12666 }, { label: "عدد الكيانات المساهمة", value: 886 }] },
-        { iso: "SA-01", name: "الرياض", previous: null, current: null, total: 9346, stats: [{ label: "عدد البرامج والأنشطة", value: 9346 }, { label: "عدد الكيانات المساهمة", value: 782 }] },
-        { iso: "SA-04", name: "الشرقية", previous: null, current: null, total: 5245, stats: [{ label: "عدد البرامج والأنشطة", value: 5245 }, { label: "عدد الكيانات المساهمة", value: 337 }] },
-        { iso: "SA-14", name: "عسير", previous: null, current: null, total: 4319, stats: [{ label: "عدد البرامج والأنشطة", value: 4319 }, { label: "عدد الكيانات المساهمة", value: 351 }] },
-        { iso: "SA-05", name: "القصيم", previous: null, current: null, total: 4293, stats: [{ label: "عدد البرامج والأنشطة", value: 4293 }, { label: "عدد الكيانات المساهمة", value: 374 }] },
-        { iso: "SA-03", name: "المدينة المنورة", previous: null, current: null, total: 3147, stats: [{ label: "عدد البرامج والأنشطة", value: 3147 }, { label: "عدد الكيانات المساهمة", value: 237 }] },
-        { iso: "SA-09", name: "جازان", previous: null, current: null, total: 2935, stats: [{ label: "عدد البرامج والأنشطة", value: 2935 }, { label: "عدد الكيانات المساهمة", value: 200 }] },
-        { iso: "SA-06", name: "حائل", previous: null, current: null, total: 1993, stats: [{ label: "عدد البرامج والأنشطة", value: 1993 }, { label: "عدد الكيانات المساهمة", value: 206 }] },
-        { iso: "SA-11", name: "الباحة", previous: null, current: null, total: 1392, stats: [{ label: "عدد البرامج والأنشطة", value: 1392 }, { label: "عدد الكيانات المساهمة", value: 112 }] },
-        { iso: "SA-12", name: "الجوف", previous: null, current: null, total: 1318, stats: [{ label: "عدد البرامج والأنشطة", value: 1318 }, { label: "عدد الكيانات المساهمة", value: 113 }] },
-        { iso: "SA-10", name: "نجران", previous: null, current: null, total: 915, stats: [{ label: "عدد البرامج والأنشطة", value: 915 }, { label: "عدد الكيانات المساهمة", value: 96 }] },
-        { iso: "SA-07", name: "تبوك", previous: null, current: null, total: 909, stats: [{ label: "عدد البرامج والأنشطة", value: 909 }, { label: "عدد الكيانات المساهمة", value: 88 }] },
-        { iso: "SA-08", name: "الحدود الشمالية", previous: null, current: null, total: 690, stats: [{ label: "عدد البرامج والأنشطة", value: 690 }, { label: "عدد الكيانات المساهمة", value: 79 }] },
+        { iso: "SA-02", name: "مكة المكرمة", previous: null, current: null, total: 7679, stats: [{ label: "عدد البرامج والأنشطة", value: 7679 }, { label: "عدد الكيانات المساهمة", value: 799 }] },
+        { iso: "SA-01", name: "الرياض", previous: null, current: null, total: 6538, stats: [{ label: "عدد البرامج والأنشطة", value: 6538 }, { label: "عدد الكيانات المساهمة", value: 720 }] },
+        { iso: "SA-04", name: "الشرقية", previous: null, current: null, total: 3534, stats: [{ label: "عدد البرامج والأنشطة", value: 3534 }, { label: "عدد الكيانات المساهمة", value: 318 }] },
+        { iso: "SA-05", name: "القصيم", previous: null, current: null, total: 3121, stats: [{ label: "عدد البرامج والأنشطة", value: 3121 }, { label: "عدد الكيانات المساهمة", value: 345 }] },
+        { iso: "SA-14", name: "عسير", previous: null, current: null, total: 2750, stats: [{ label: "عدد البرامج والأنشطة", value: 2750 }, { label: "عدد الكيانات المساهمة", value: 318 }] },
+        { iso: "SA-03", name: "المدينة المنورة", previous: null, current: null, total: 2036, stats: [{ label: "عدد البرامج والأنشطة", value: 2036 }, { label: "عدد الكيانات المساهمة", value: 219 }] },
+        { iso: "SA-09", name: "جازان", previous: null, current: null, total: 1876, stats: [{ label: "عدد البرامج والأنشطة", value: 1876 }, { label: "عدد الكيانات المساهمة", value: 188 }] },
+        { iso: "SA-06", name: "حائل", previous: null, current: null, total: 1318, stats: [{ label: "عدد البرامج والأنشطة", value: 1318 }, { label: "عدد الكيانات المساهمة", value: 191 }] },
+        { iso: "SA-12", name: "الجوف", previous: null, current: null, total: 835, stats: [{ label: "عدد البرامج والأنشطة", value: 835 }, { label: "عدد الكيانات المساهمة", value: 101 }] },
+        { iso: "SA-11", name: "الباحة", previous: null, current: null, total: 818, stats: [{ label: "عدد البرامج والأنشطة", value: 818 }, { label: "عدد الكيانات المساهمة", value: 101 }] },
+        { iso: "SA-10", name: "نجران", previous: null, current: null, total: 694, stats: [{ label: "عدد البرامج والأنشطة", value: 694 }, { label: "عدد الكيانات المساهمة", value: 87 }] },
+        { iso: "SA-07", name: "تبوك", previous: null, current: null, total: 623, stats: [{ label: "عدد البرامج والأنشطة", value: 623 }, { label: "عدد الكيانات المساهمة", value: 85 }] },
+        { iso: "SA-08", name: "الحدود الشمالية", previous: null, current: null, total: 485, stats: [{ label: "عدد البرامج والأنشطة", value: 485 }, { label: "عدد الكيانات المساهمة", value: 72 }] },
       ],
     },
     categories: {
@@ -547,18 +547,19 @@ export const enablementPillar: Pillar = {
       source: "المصدر: ملف طلبات تنفيذ الأنشطة", // نص واجهة
       years: ["2026"],
       highlight: ["الصحة", "التعليم والأبحاث", "الثقافة والترفيه", "البيئة"],
-      // total = عدد البرامج والأنشطة. لم يُضف بعد: «تصنيف اساسي اخرى» (1 نشاط، 1 كيان) و«كيانات غير موجودة في بيانات الكيانات» (11 نشاطًا، 2 كيانان)
+      // total = عدد البرامج والأنشطة. «كيانات غير موجودة في بيانات الكيانات» تظهر باسم «أخرى» في الشريط أسفل البطاقات؛ «تصنيف اساسي اخرى» بلا قيم (-)
+      extra: { name: "أخرى", counts: {}, total: 7, stats: [{ label: "عدد الكيانات المساهمة", value: 2 }] },
       items: [
-        { name: "الثقافة والترفيه", counts: {}, total: 2575, stats: [{ label: "عدد الكيانات المساهمة", value: 194 }] },
-        { name: "التعليم والأبحاث", counts: {}, total: 1091, stats: [{ label: "عدد الكيانات المساهمة", value: 189 }] },
-        { name: "الصحة", counts: {}, total: 4289, stats: [{ label: "عدد الكيانات المساهمة", value: 367 }] },
-        { name: "الخدمات الاجتماعية", counts: {}, total: 25174, stats: [{ label: "عدد الكيانات المساهمة", value: 1458 }] },
-        { name: "البيئة", counts: {}, total: 1696, stats: [{ label: "عدد الكيانات المساهمة", value: 204 }] },
-        { name: "التنمية والإسكان", counts: {}, total: 10370, stats: [{ label: "عدد الكيانات المساهمة", value: 836 }] },
-        { name: "التأييد والمؤازرة", counts: {}, total: 513, stats: [{ label: "عدد الكيانات المساهمة", value: 75 }] },
-        { name: "دعم العمل الخيري", counts: {}, total: 1074, stats: [{ label: "عدد الكيانات المساهمة", value: 132 }] },
-        { name: "الدعوة والإرشاد والتعليم الديني وخدمة ضيوف الرحمن", counts: {}, total: 1948, stats: [{ label: "عدد الكيانات المساهمة", value: 307 }] },
-        { name: "الروابط المهنية", counts: {}, total: 426, stats: [{ label: "عدد الكيانات المساهمة", value: 96 }] },
+        { name: "الثقافة والترفيه", counts: {}, total: 2188, stats: [{ label: "عدد الكيانات المساهمة", value: 169 }] },
+        { name: "التعليم والأبحاث", counts: {}, total: 687, stats: [{ label: "عدد الكيانات المساهمة", value: 148 }] },
+        { name: "الصحة", counts: {}, total: 2476, stats: [{ label: "عدد الكيانات المساهمة", value: 346 }] },
+        { name: "الخدمات الاجتماعية", counts: {}, total: 16228, stats: [{ label: "عدد الكيانات المساهمة", value: 1423 }] },
+        { name: "البيئة", counts: {}, total: 1468, stats: [{ label: "عدد الكيانات المساهمة", value: 196 }] },
+        { name: "التنمية والإسكان", counts: {}, total: 6875, stats: [{ label: "عدد الكيانات المساهمة", value: 814 }] },
+        { name: "التأييد والمؤازرة", counts: {}, total: 412, stats: [{ label: "عدد الكيانات المساهمة", value: 70 }] },
+        { name: "دعم العمل الخيري", counts: {}, total: 855, stats: [{ label: "عدد الكيانات المساهمة", value: 126 }] },
+        { name: "الدعوة والإرشاد والتعليم الديني وخدمة ضيوف الرحمن", counts: {}, total: 829, stats: [{ label: "عدد الكيانات المساهمة", value: 168 }] },
+        { name: "الروابط المهنية", counts: {}, total: 282, stats: [{ label: "عدد الكيانات المساهمة", value: 82 }] },
       ],
     },
   },
