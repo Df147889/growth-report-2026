@@ -4,7 +4,7 @@
 import { chromium } from "playwright-core";
 import { existsSync, mkdirSync } from "node:fs";
 
-const BASE = process.env.BASE_URL ?? "http://localhost:3000";
+const BASE = process.env.BASE_URL ?? "http://localhost:3000/report/"; // التقرير نفسه؛ الصفحة الرئيسية تعرضه في إطار ثابت
 const SHOTS = process.env.SHOTS ?? "test-results";
 mkdirSync(SHOTS, { recursive: true });
 
