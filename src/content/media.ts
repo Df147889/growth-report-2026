@@ -297,8 +297,8 @@ const items: MediaItem[] = [
   },
   {
     id: "story-first-contact",
-    src: "/images/final/stories/first-contact.webp",
-    alt: "نسبة الحل من أول تواصل",
+    src: "/images/final/stories/first-contact-quarters.webp",
+    alt: "نسبة الحل من أول تواصل خلال أرباع 2026",
     fit: "contain", // صورة المنجز من ملف «قصص النجاح وصورها»: تُعرض كاملة دون قص
     ratio: "4 / 3",
     slot: "صورة منجز — تُعرض كاملة داخل الإطار",
