@@ -359,6 +359,7 @@ const peoplePhotos: Record<string, string> = {
   "عابد الطلحي": "/images/final/people/abed-altalhi.jpg",
   "محمد بن محمود": "/images/final/people/mohammed-binmahmoud.jpg",
   "سلطان المقرن": "/images/final/people/sultan-almuqrin.jpg",
+  "ناصر الشعيل": "/images/final/people/nasser-alshuail.jpg",
 };
 
 export function personPhoto(name: string): string | null {
