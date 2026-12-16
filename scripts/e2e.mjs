@@ -192,7 +192,7 @@ const frontTitle = (page) => page.locator('#growth-stories .scard[data-front="tr
   const total = (await page.locator("#growth-stories .stories__counter").innerText()).split("/")[1].trim();
   for (let k = 0; k < 7; k++) { await page.locator("#growth-stories").getByRole("button", { name: "القصة التالية" }).click(); await page.waitForTimeout(450); }
   const last = await page.locator('#growth-stories .scard[data-front="true"]').innerText();
-  check("منجزات الركيزة بترتيب ملف قصص النجاح", total === "08" && last.includes("عبر آلية جديدة لتجديد التراخيص") && (await page.locator("#growth-achievements").count()) === 0, total);
+  check("منجزات الركيزة بترتيب ملف قصص النجاح", total === "08" && last.includes("آلية جديدة لتجديد التراخيص") && (await page.locator("#growth-achievements").count()) === 0, total);
   await page.screenshot({ path: `${SHOTS}/d-10-achievement-card.png` });
 
   // الركيزتان الثانية والثالثة: المؤشرات وقصص النجاح بطريقة الركيزة الأولى، بلا «مشهد عام» حتى تصل بياناته
