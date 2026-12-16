@@ -1,7 +1,8 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { useCallback, useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from "react";
+import { createPortal } from "react-dom";
 import { Media } from "../Media";
 
 export interface TipRow {
@@ -80,48 +81,100 @@ export function useChartTip(boxRef: RefObject<HTMLElement | null>) {
   return { tip, showAtPointer, showAtElement, hide };
 }
 
-/** تلميح صغير، نصه محاذى لبداية السطر (يمين). */
+/**
+ * تلميح صغير، نصه محاذى لبداية السطر (يمين).
+ * يُرسم فوق الصفحة (خارج بطاقة الرسم) حتى لا تقصّه حواف البطاقة،
+ * ويُوضع فوق نقطة الارتكاز أو تحتها حسب المساحة المتاحة، ويبقى كاملًا داخل الشاشة مهما كان حجمها.
+ */
 export function ChartTip({ tip }: { tip: TipState | null }) {
-  // يبقى التلميح داخل حدود الحاوية: يُزاح عن الحافة القريبة
-  const w = tip?.w ?? 0;
-  const side = tip && w ? (tip.x < 110 ? "left" : tip.x > w - 110 ? "right" : "mid") : "mid";
-  const below = tip ? (tip.place ? tip.place === "below" : tip.y < (tip.media ? 200 : 96)) : false;
+  const anchor = useRef<HTMLSpanElement>(null);
+  const box = useRef<HTMLDivElement>(null);
+  const [pos, setPos] = useState<{ left: number; top: number } | null>(null);
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+
+  useLayoutEffect(() => {
+    if (!tip) {
+      setPos(null);
+      return;
+    }
+    const place = () => {
+      const a = anchor.current?.getBoundingClientRect();
+      const b = box.current;
+      if (!a || !b) return;
+      const m = 8;
+      const gap = 12;
+      const bw = b.offsetWidth;
+      const bh = b.offsetHeight;
+      const vw = document.documentElement.clientWidth;
+      const vh = window.innerHeight;
+      const roomAbove = a.top - gap - m;
+      const roomBelow = vh - a.top - gap - m;
+      const preferBelow = tip.place === "below";
+      const below = preferBelow ? roomBelow >= bh || roomBelow >= roomAbove : roomAbove < bh && roomBelow > roomAbove;
+      let top = below ? a.top + gap : a.top - gap - bh;
+      top = Math.max(m, Math.min(top, vh - bh - m));
+      const left = Math.max(m, Math.min(a.left - bw / 2, vw - bw - m));
+      setPos((p) => (p && Math.abs(p.left - left) < 0.5 && Math.abs(p.top - top) < 0.5 ? p : { left, top }));
+    };
+    place();
+    // الصورة تغيّر ارتفاع التلميح بعد تحميلها
+    const ro = new ResizeObserver(place);
+    if (box.current) ro.observe(box.current);
+    window.addEventListener("scroll", place, true);
+    window.addEventListener("resize", place);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("scroll", place, true);
+      window.removeEventListener("resize", place);
+    };
+  }, [tip]);
+
   return (
-    <AnimatePresence>
-      {tip ? (
-        <motion.div
-          key="tip"
-          className={`ctip ctip--${side} ${below ? "ctip--below" : ""}`}
-          style={{ left: tip.x, top: tip.y }}
-          initial={{ opacity: 0, y: 4 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.14 }}
-          role="status"
-          aria-live="polite"
-        >
-          <div className={`ctip__box ${tip.media ? "ctip__box--media" : ""}`}>
-            {tip.media ? <Media id={tip.media} className="ctip__media" sizes="200px" /> : null}
-            <p className="ctip__title">{tip.title}</p>
-            {tip.rows.length ? (
-              <dl className="ctip__rows">
-                {tip.rows.map((r) => (
-                  <div key={r.label} className={`ctip__row ${r.strong ? "is-strong" : ""}`}>
-                    <dt>
-                      {r.color ? <span className="ctip__key" style={{ background: r.color }} aria-hidden="true" /> : null}
-                      {r.label}
-                    </dt>
-                    <dd className="num" dir="ltr">
-                      {r.value}
-                    </dd>
+    <>
+      {tip ? <span ref={anchor} className="ctip" style={{ left: tip.x, top: tip.y }} aria-hidden="true" /> : null}
+      {mounted
+        ? createPortal(
+            <AnimatePresence>
+              {tip ? (
+                <motion.div
+                  key="tip"
+                  ref={box}
+                  className="ctip-float"
+                  style={{ left: pos?.left ?? 0, top: pos?.top ?? 0, visibility: pos ? "visible" : "hidden" }}
+                  initial={{ opacity: 0, y: 4 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.14 }}
+                  role="status"
+                  aria-live="polite"
+                >
+                  <div className={`ctip__box ${tip.media ? "ctip__box--media" : ""}`}>
+                    {tip.media ? <Media id={tip.media} className="ctip__media" sizes="200px" /> : null}
+                    <p className="ctip__title">{tip.title}</p>
+                    {tip.rows.length ? (
+                      <dl className="ctip__rows">
+                        {tip.rows.map((r) => (
+                          <div key={r.label} className={`ctip__row ${r.strong ? "is-strong" : ""}`}>
+                            <dt>
+                              {r.color ? <span className="ctip__key" style={{ background: r.color }} aria-hidden="true" /> : null}
+                              {r.label}
+                            </dt>
+                            <dd className="num" dir="ltr">
+                              {r.value}
+                            </dd>
+                          </div>
+                        ))}
+                      </dl>
+                    ) : null}
                   </div>
-                ))}
-              </dl>
-            ) : null}
-          </div>
-        </motion.div>
-      ) : null}
-    </AnimatePresence>
+                </motion.div>
+              ) : null}
+            </AnimatePresence>,
+            document.body,
+          )
+        : null}
+    </>
   );
 }
 

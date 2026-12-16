@@ -114,17 +114,33 @@ const frontTitle = (page) => page.locator('#growth-stories .scard[data-front="tr
   check("على كل منطقة اسمها وعددها", (await page.locator("#growth-snapshot .glabel").count()) === 13 && /\d/.test(lbl), lbl.replace(/\n/g, " | "));
   await page.locator('#growth-snapshot path.gregion[aria-label^="القصيم"]').hover();
   await page.waitForTimeout(400);
-  const tip = await page.locator("#growth-snapshot .gmap .ctip").innerText();
+  const tip = await page.locator(".ctip-float").innerText();
   check("التمرير على منطقة يعرض الاسم والعدد والنسبة", tip.includes("القصيم") && tip.includes("+19.9%") && tip.includes("837") && tip.includes("139"), tip.replace(/\n/g, " | "));
-  const align = await page.locator("#growth-snapshot .gmap .ctip__box").evaluate((el) => getComputedStyle(el).textAlign);
+  const align = await page.locator(".ctip-float .ctip__box").evaluate((el) => getComputedStyle(el).textAlign);
   check("نص التلميح محاذى لليمين", align === "right", align);
-  check("التلميح يعرض صورة المنطقة", (await page.locator("#growth-snapshot .gmap .ctip [data-media-id='region-SA-05'] img").count()) === 1);
+  {
+    // التلميح كامل داخل الشاشة لكل المناطق
+    const out = [];
+    for (const r of ["الرياض", "الحدود الشمالية", "جازان", "الشرقية", "تبوك"]) {
+      await page.locator(`#growth-snapshot path.gregion[aria-label^="${r}"]`).hover({ force: true });
+      await page.waitForTimeout(450);
+      const ok = await page.locator(".ctip-float").evaluate((el) => {
+        const b = el.getBoundingClientRect();
+        return b.top >= 0 && b.left >= 0 && b.bottom <= innerHeight && b.right <= document.documentElement.clientWidth && el.innerText.includes("%");
+      });
+      if (!ok) out.push(r);
+    }
+    check("تلميح الخريطة كامل داخل الشاشة لكل المناطق", out.length === 0, out.join("، "));
+    await page.locator('#growth-snapshot path.gregion[aria-label^="القصيم"]').hover();
+    await page.waitForTimeout(400);
+  }
+  check("التلميح يعرض صورة المنطقة", (await page.locator(".ctip-float [data-media-id='region-SA-05'] img").count()) === 1);
   await page.screenshot({ path: `${SHOTS}/d-05-map-tooltip.png` });
   await page.mouse.move(5, 5);
   await page.locator('#growth-snapshot path.gregion[aria-label^="حائل"]').focus();
   await page.keyboard.press("Enter");
   await page.waitForTimeout(300);
-  const tip2 = await page.locator("#growth-snapshot .gmap .ctip").innerText();
+  const tip2 = await page.locator(".ctip-float").innerText();
   check("اختيار منطقة بلوحة المفاتيح", tip2.includes("حائل") && tip2.includes("+8%"), tip2.replace(/\n/g, " | "));
   check("حُذفت الخطوط والدوائر الزخرفية", (await page.locator(".brand-lines, .hub__links, .audience__shape, .cover__stats, .cover__eyebrow").count()) === 0);
   check("لا نصوص مؤقتة أو تجريبية", !(await page.locator("body").innerText()).match(/مؤقت|بانتظار|توضيحي|مكان صورة|مكان فيديو/));
@@ -246,11 +262,11 @@ const frontTitle = (page) => page.locator('#growth-stories .scard[data-front="tr
   await page.mouse.move(2, 2); // مؤشر الفأرة المتبقي من النقرات السابقة لا يوجد في الجوال الحقيقي
   await page.locator('#growth-snapshot path.gregion[aria-label^="الرياض"]').tap();
   await page.waitForTimeout(500);
-  const tip = await page.locator("#growth-snapshot .gmap .ctip").innerText();
+  const tip = await page.locator(".ctip-float").innerText();
   check("اللمس على منطقة في الجوال يعرض نسبتها", tip.includes("الرياض") && tip.includes("+18.6%"), tip.replace(/\n/g, " | "));
   await page.locator("#growth-snapshot .gmap__pick select").selectOption("SA-12");
   await page.waitForTimeout(500);
-  const tip3 = await page.locator("#growth-snapshot .gmap .ctip").innerText();
+  const tip3 = await page.locator(".ctip-float").innerText();
   check("اختيار المنطقة من القائمة في الجوال", tip3.includes("الجوف") && tip3.includes("+25.9%"), tip3.replace(/\n/g, " | "));
   await scrollTo(page, ".pie");
   await page.waitForTimeout(800);

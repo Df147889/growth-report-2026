@@ -4963,3 +4963,7 @@ a.sarrows__btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .catcard__star{display:inline-block;margin-inline-start:5px;font-size:.62em;line-height:1;vertical-align:.45em;color:#F2B01E}
 .catcards__legend{display:flex;align-items:center;gap:6px;margin:0;font-size:.78rem;font-weight:600;color:#5B6478}
 .catcards__legend .catcard__star{margin:0;font-size:.85rem;vertical-align:0}
+
+/* التلميح فوق الصفحة: لا تقصّه حواف البطاقات، ويبقى داخل الشاشة */
+.ctip-float{position:fixed;z-index:1000;pointer-events:none}
+.ctip-float .ctip__box{position:static;transform:none}
