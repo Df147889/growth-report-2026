@@ -4960,6 +4960,6 @@ a.sarrows__btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
 
 /* بطاقات التصنيف: تصميم واحد لكل البطاقات، الاسم في سطر واحد (الباقي في تلميح المتصفح)، ونجمة للمجالات ذات الأولوية */
 .catcards .catcard__name,.gsnap__trio .catcards .catcard__name{display:block;width:100%;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;-webkit-line-clamp:unset}
-.catcard__star{display:inline-block;margin-inline-start:5px;font-size:.62em;line-height:1;vertical-align:.45em;color:var(--blue)}
+.catcard__star{display:inline-block;margin-inline-start:5px;font-size:.62em;line-height:1;vertical-align:.45em;color:#F2B01E}
 .catcards__legend{display:flex;align-items:center;gap:6px;margin:0;font-size:.78rem;font-weight:600;color:#5B6478}
 .catcards__legend .catcard__star{margin:0;font-size:.85rem;vertical-align:0}
