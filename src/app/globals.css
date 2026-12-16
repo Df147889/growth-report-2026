@@ -5083,3 +5083,15 @@ a.sarrows__btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .gsnap__trio.gsnap__trio--duo>*{grid-area:auto}
 @media (min-width:900px){.gsnap__pair.gsnap__trio.gsnap__trio--duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:none}}
 @media (max-width:899px){.gsnap__pair.gsnap__trio.gsnap__trio--duo{grid-template-columns:minmax(0,1fr);grid-template-areas:none}}
+
+/* المؤشرات: الخانتان في أسفل كل بطاقة، وسطر «المستهدف/المحقق» بارتفاع واحد حتى تتحاذى الأرقام */
+.indicators .kpi__pair{margin-top:auto}
+.indicators .kpi__tag{min-height:28px;align-items:center}
+/* النسبة دائمًا بجانب «المحقق» وبحجم واحد في كل بوكسات المؤشرات */
+.indicators .kpi__cell--actual .kpi__tag{flex-wrap:nowrap;white-space:nowrap;gap:4px}
+.indicators .kpi__cell--actual .kpi__diff{flex:none;padding:1px 7px;font-size:.68rem;gap:3px;line-height:1.6}
+.indicators .kpi__cell--actual .kpi__diff .tri{width:8px;height:5px}
+/* عناوين المؤشرات: خط أصغر قليلًا حتى تبقى كلها على سطرين */
+@media (min-width:1100px) and (min-height:620px){
+  .indicators .kpi__label{font-size:.9rem;line-height:1.45}
+}
