@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useInView, useReducedMotion } from "motion/react";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { QuarterTrend } from "@/content/types";
 import { TrendTriangle } from "../Trend";
 import { ChartHead } from "./ChartTip";
@@ -10,7 +10,7 @@ const pct = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFr
 
 /** أبعاد الرسم بوحدات SVG (يتمدد بعرض البطاقة). */
 const W = 280;
-const H = 200;
+const H_MIN = 200;
 const PAD = { top: 30, right: 12, bottom: 28, left: 34 };
 
 /**
@@ -19,6 +19,22 @@ const PAD = { top: 30, right: 12, bottom: 28, left: 34 };
  */
 export function QuarterTrendChart({ data, id }: { data: QuarterTrend; id: string }) {
   const ref = useRef<SVGSVGElement>(null);
+  const plotRef = useRef<HTMLDivElement>(null);
+  // ارتفاع الرسم يتبع المساحة المتاحة في البطاقة (عرض الشريحة)، فيملأ الفراغ تحت المستهدف والمحقق
+  const [H, setH] = useState(H_MIN);
+  useEffect(() => {
+    const el = plotRef.current;
+    if (!el) return;
+    const fit = () => {
+      const { clientWidth: w, clientHeight: h } = el;
+      if (!w || !h || getComputedStyle(el).position !== "relative") return setH(H_MIN);
+      setH(Math.max(H_MIN, Math.round((W * h) / w)));
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
   const inView = useInView(ref, { once: true, margin: "0px 0px -10% 0px" });
   const reduce = useReducedMotion();
 
@@ -61,7 +77,7 @@ export function QuarterTrendChart({ data, id }: { data: QuarterTrend; id: string
         </div>
       </dl>
 
-      <div className="qtrend__plot">
+      <div className="qtrend__plot" ref={plotRef}>
         <svg
           ref={ref}
           viewBox={`0 0 ${W} ${H}`}
