@@ -5051,3 +5051,13 @@ a.sarrows__btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .cover__media{overflow:hidden}
 .cover__media .media{transform:scale(1.32);transform-origin:50% 58%}
 @media (max-width:759px){.cover__media .media{transform:scale(1.15)}}
+
+/* عدد الكيانات المساهمة: شارة واحدة في الزاوية السفلية اليسرى من البطاقة */
+.catcard__meta.catcard__meta--stat,.gsnap__trio .catcard .catcard__meta.catcard__meta--stat{position:static;inset:auto;grid-column:1 / -1;grid-row:auto;justify-self:end;align-self:end;display:inline-flex;flex-direction:row;margin:4px 0 0;white-space:nowrap}
+.gsnap__trio .catcard__hit:has(.catcard__meta--stat){padding-inline-end:12px;grid-template-rows:auto auto auto}
+.catcard__statpill{display:inline-flex;align-items:baseline;gap:4px;padding:3px 10px;border-radius:999px;background:#E6EFF6;color:var(--navy);font-size:.66rem;font-weight:700;line-height:1.5;white-space:nowrap}
+.catcard__statpill b{font-weight:800;font-size:inherit;color:var(--navy)}
+.catcards__extra .catcard__meta.catcard__meta--stat{grid-column:auto;justify-self:auto;margin:0}
+.catcard__meta.catcard__meta--stat{min-width:0;max-width:100%}
+.catcard__statpill{max-width:100%}
+@media (max-width:699px){.catcard__meta.catcard__meta--stat,.catcard__statpill{white-space:normal}.catcard__statpill{display:inline-block;text-align:start;line-height:1.45;border-radius:12px;padding:3px 9px}}

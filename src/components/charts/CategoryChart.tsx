@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useMemo, type ComponentType, type SVGProps } from "react";
+import { useMemo, type ComponentType, type SVGProps } from "react";
 import type { CategoryShares } from "@/content/types";
 import { IconBook, IconBusiness, IconCoins, IconHome } from "../Icons";
 import { ChartHead } from "./ChartTip";
@@ -83,12 +83,9 @@ function Meta({ d, year }: { d: Item; year: string }) {
     return (
       <span className="catcard__meta catcard__meta--stat" aria-hidden="true">
         {d.stats.slice(0, 1).map((x) => (
-          <Fragment key={x.label}>
-            <span className="catcard__year">
-              <span className="num">{x.label}</span>
-            </span>
-            <span className="catcard__pct num">{fmt.format(x.value)}</span>
-          </Fragment>
+          <span key={x.label} className="catcard__statpill">
+            {x.label}:{" "}<b className="num">{x.display ?? fmt.format(x.value)}</b>
+          </span>
         ))}
       </span>
     );
