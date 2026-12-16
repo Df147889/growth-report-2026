@@ -26,12 +26,11 @@ const items: MediaItem[] = [
   {
     id: "cover",
     kind: "image", // يمكن تحويله إلى "video" مع src لملف mp4 و poster
-    src: "/images/temp/cover-ncnp-building.png",
+    src: "/images/final/cover-ncnp-building.webp",
     alt: "واجهة مبنى المركز الوطني لتنمية القطاع غير الربحي",
     fit: "cover",
-    focus: "30% 45%",
+    focus: "50% 60%",
     ratio: "16 / 9",
-    temporary: true,
     slot: "الغلاف — صورة أو فيديو ممتد بعرض الشاشة، 2400×1350 بكسل على الأقل",
   },
   {

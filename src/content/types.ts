@@ -198,7 +198,8 @@ export interface QuarterTrend {
   title: string;
   description?: string;
   source?: string;
-  tiles: { label: string; value: string; trend?: boolean }[];
+  /** المستهدف والمحقق بطريقة بطاقات المؤشرات (مع نسبة الاختلاف وسهمها) */
+  kpi: { target: { value: number; display: string }; actual: { value: number; display: string } };
   target?: { value: number; label: string };
   points: { label: string; value: number; display: string }[];
   /** حدود المحور الرأسي (بالنسبة المئوية) */

@@ -3,7 +3,10 @@
 import { motion, useInView, useReducedMotion } from "motion/react";
 import { useRef } from "react";
 import type { QuarterTrend } from "@/content/types";
+import { TrendTriangle } from "../Trend";
 import { ChartHead } from "./ChartTip";
+
+const pct = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 /** أبعاد الرسم بوحدات SVG (يتمدد بعرض البطاقة). */
 const W = 280;
@@ -27,22 +30,36 @@ export function QuarterTrendChart({ data, id }: { data: QuarterTrend; id: string
   const step = (data.yMax - data.yMin) / 4;
   const ticks = Array.from({ length: 5 }, (_, i) => data.yMin + i * step);
   const show = inView || !!reduce;
+  const { target, actual } = data.kpi;
+  const diff = ((actual.value - target.value) / target.value) * 100;
+  const dir = diff > 0 ? "up" : diff < 0 ? "down" : "same";
 
   return (
     <figure className="gcard qtrend" aria-labelledby={id}>
       <ChartHead id={id} title={data.title} description={data.description} />
 
-      <ul className="qtrend__tiles">
-        {data.tiles.map((t) => (
-          <li key={t.label} className={`qtrend__tile ${t.trend ? "is-trend" : ""}`}>
-            <span className="qtrend__tile-label">{t.label}</span>
-            <span className="qtrend__tile-value num">
-              {t.trend ? <span aria-hidden="true">↗ </span> : null}
-              {t.value}
-            </span>
-          </li>
-        ))}
-      </ul>
+      {/* المستهدف والمحقق بطريقة بطاقات المؤشرات: نسبة الاختلاف عن المستهدف وسهمها بجانب المحقق */}
+      <dl className="kpi__pair qtrend__kpi">
+        <div className="kpi__cell kpi__cell--target">
+          <dt className="kpi__tag">المستهدف</dt>
+          <dd className="kpi__num num">{data.kpi.target.display}</dd>
+        </div>
+        <div className={`kpi__cell kpi__cell--actual kpi__cell--${dir}`}>
+          <dt className="kpi__tag">
+            المحقق
+            {dir !== "same" ? (
+              <span className={`kpi__diff kpi__diff--${dir}`}>
+                <TrendTriangle up={dir === "up"} />
+                <span className="num" dir="ltr">
+                  {pct.format(Math.abs(diff))}%
+                </span>
+                <span className="sr-only">{dir === "up" ? "تجاوز المستهدف" : "لم يحقق المستهدف"}</span>
+              </span>
+            ) : null}
+          </dt>
+          <dd className="kpi__num num">{data.kpi.actual.display}</dd>
+        </div>
+      </dl>
 
       <div className="qtrend__plot">
         <svg
