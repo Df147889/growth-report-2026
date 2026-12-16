@@ -5037,16 +5037,6 @@ a.sarrows__btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .qtrend__grid text,.qtrend__target text{font-size:9px}
 .qtrend__value{font-size:11px}
 .qtrend__x{font-size:9.5px}
-
-/* الغلاف (صورة مبنى المركز): تعتيم أخف يُظهر المبنى، وأغمق خلف النص في الوسط فقط حتى يبقى العنوان واضحًا */
-.cover__shade{background:
-  radial-gradient(ellipse 44% 40% at 50% 50%,rgba(32,43,69,.82) 0%,rgba(32,43,69,.62) 50%,rgba(32,43,69,0) 100%),
-  linear-gradient(to bottom,rgba(32,43,69,.62) 0%,rgba(32,43,69,.18) 26%,rgba(32,43,69,.22) 70%,rgba(32,43,69,.8) 100%)}
-@media (max-width:759px){
-  .cover__shade{background:
-    radial-gradient(ellipse 90% 34% at 50% 50%,rgba(32,43,69,.84) 0%,rgba(32,43,69,.6) 55%,rgba(32,43,69,0) 100%),
-    linear-gradient(to bottom,rgba(32,43,69,.6) 0%,rgba(32,43,69,.25) 30%,rgba(32,43,69,.3) 70%,rgba(32,43,69,.85) 100%)}
-}
 .qtrend .qtrend__kpi{margin:0;gap:8px}
 .qtrend .kpi__cell{padding:10px 12px 12px;gap:8px}
 .qtrend .kpi__num{font-size:clamp(1.3rem,18cqi,2rem)}

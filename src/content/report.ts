@@ -841,8 +841,7 @@ export const satisfactionPillar: Pillar = {
     },
     // من لوحة «الحل من أول تواصل – 2026»
     trend: {
-      title: "نسبة الحل من أول تواصل – 2026",
-      description: "النتائج الربعية خلال العام",
+      title: "نسبة الحل من أول تواصل",
       kpi: { target: { value: 85, display: "85%" }, actual: { value: 91.1, display: "91.1%" } },
       target: { value: 85, label: "المستهدف" },
       points: [
