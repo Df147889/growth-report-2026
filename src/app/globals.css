@@ -4974,3 +4974,10 @@ a.sarrows__btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
   .stories__index{position:relative;max-height:min(var(--stories-h,560px),68vh);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent;padding-inline-end:4px;align-content:start}
   .stories__index button{padding:var(--s-3) var(--s-4)}
 }
+
+/* أكثر من مساهمَين: بطاقات أصغر في صف واحد حتى لا تطول البطاقة */
+.scard__people-list--many{flex-wrap:nowrap;gap:8px}
+.scard__people-list--many .scard__person{flex:1 1 0;min-width:0;width:auto;max-width:124px;gap:6px;padding:9px 6px;border-radius:14px}
+.scard__people-list--many .scard__avatar{width:44px;height:44px}
+.scard__people-list--many .scard__avatar svg{margin-block-start:9px;width:32px;height:32px}
+.scard__people-list--many .scard__person-name{font-size:.74rem}

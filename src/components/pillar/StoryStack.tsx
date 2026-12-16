@@ -213,7 +213,7 @@ export function StoryCardBody({ s, priority = false }: { s: Card; priority?: boo
       {s.contributors?.length ? (
         <div className="scard__people">
           <h4 className="scard__h">المساهمون في هذا النجاح</h4>
-          <ul className="scard__people-list">
+          <ul className={`scard__people-list ${s.contributors.length > 2 ? "scard__people-list--many" : ""}`}>
             {s.contributors.map((c) => {
               const photo = personPhoto(c);
               return (
