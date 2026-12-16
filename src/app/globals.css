@@ -4981,3 +4981,15 @@ a.sarrows__btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .scard__people-list--many .scard__avatar{width:44px;height:44px}
 .scard__people-list--many .scard__avatar svg{margin-block-start:9px;width:32px;height:32px}
 .scard__people-list--many .scard__person-name{font-size:.74rem}
+
+/* بطاقة القصة الأمامية محاذاة لجهة القائمة (اليمين)، والبطاقات الخلفية تظهر يسارها، ومساحة أوسع للنص */
+@media (min-width:760px){
+  .scard{inset-inline-end:auto;inset-inline-start:0;grid-template-columns:minmax(0,1.3fr) minmax(0,.9fr)}
+}
+@media (min-width:1000px){
+  .stories__layout{grid-template-columns:minmax(0,.46fr) minmax(0,1.54fr);gap:var(--s-5)}
+}
+/* قسم قصص النجاح بنفس عرض المشهد العام والمؤشرات */
+@media (min-width:1100px) and (min-height:620px){
+  .stories>.container{max-width:min(1760px,calc(100vw - var(--rail-space,80px) - 64px));width:100%;padding-inline:0}
+}
