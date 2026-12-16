@@ -138,7 +138,7 @@ export function MapExplorer({ data, id, lead }: { data: RegionGrowth; id: string
   // التلميح: الاسم، والإجمالي، وعدد آخر سنة، ونسبة النمو (عدد آخر سنة مقارنةً بالرصيد قبله)
   const tipRows = (r: Region): TipRow[] =>
     r.stats
-      ? r.stats.map((x, i) => ({ label: x.label, value: fmt.format(x.value), strong: i === 0 }))
+      ? r.stats.map((x, i) => ({ label: x.label, value: x.display ?? fmt.format(x.value), strong: i === 0 }))
       : [
     ...(r.total != null ? [{ label: "الإجمالي", value: fmt.format(r.total) }] : []),
     // العدد غير المتوفر يُكتب «00» كما في التقرير حتى يُستكمل
@@ -270,7 +270,11 @@ export function MapExplorer({ data, id, lead }: { data: RegionGrowth; id: string
                   }}
                 >
                   <span className="glabel__name">{r.name}</span>
-                  {(r.total ?? r.current) != null ? <span className="glabel__count num">{fmt.format((r.total ?? r.current)!)}</span> : null}
+                  {(r.total ?? r.current) != null ? (
+                    <span className="glabel__count num">{fmt.format((r.total ?? r.current)!)}</span>
+                  ) : r.growth ? (
+                    <span className="glabel__count num">{r.growth.display}</span>
+                  ) : null}
                 </span>
               );
             })}

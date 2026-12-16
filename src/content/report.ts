@@ -804,6 +804,80 @@ export const satisfactionPillar: Pillar = {
   available: true,
   media: "pillar-card-satisfaction",
   opener: { media: "pillar-card-satisfaction", headline: { indicatorId: "tickets-sla" } },
+  snapshot: {
+    kicker: "المشهد العام", // يظهر في الفهرس الجانبي فقط
+    intro: "",
+    // نسبة الرضا بشكل عام: «00%» حتى يصل الرقم
+    headline: {
+      value: 0,
+      display: "00%",
+      label: "نسبة الرضا بشكل عام",
+      period: { kind: "period", label: "2026" },
+    },
+    // من جدول «نسبة الرضا» حسب المنطقة (اللون حسب النسبة)
+    regionGrowth: {
+      title: "نسبة الرضا حسب المنطقة", // نص واجهة
+      legendTitle: "نسبة الرضا",
+      note: "",
+      source: "",
+      pickLabel: "اختر المنطقة", // نص واجهة
+      previousYear: "2025",
+      currentYear: "2026",
+      items: [
+        { iso: "SA-04", name: "الشرقية", growth: { value: 96, display: "96%" }, previous: null, current: null, stats: [{ label: "نسبة الرضا", value: 96, display: "96%" }] },
+        { iso: "SA-14", name: "عسير", growth: { value: 94, display: "94%" }, previous: null, current: null, stats: [{ label: "نسبة الرضا", value: 94, display: "94%" }] },
+        { iso: "SA-02", name: "مكة المكرمة", growth: { value: 93, display: "93%" }, previous: null, current: null, stats: [{ label: "نسبة الرضا", value: 93, display: "93%" }] },
+        { iso: "SA-01", name: "الرياض", growth: { value: 92, display: "92%" }, previous: null, current: null, stats: [{ label: "نسبة الرضا", value: 92, display: "92%" }] },
+        { iso: "SA-08", name: "الحدود الشمالية", growth: { value: 91, display: "91%" }, previous: null, current: null, stats: [{ label: "نسبة الرضا", value: 91, display: "91%" }] },
+        { iso: "SA-12", name: "الجوف", growth: { value: 90, display: "90%" }, previous: null, current: null, stats: [{ label: "نسبة الرضا", value: 90, display: "90%" }] },
+        { iso: "SA-09", name: "جازان", growth: { value: 90, display: "90%" }, previous: null, current: null, stats: [{ label: "نسبة الرضا", value: 90, display: "90%" }] },
+        { iso: "SA-05", name: "القصيم", growth: { value: 88, display: "88%" }, previous: null, current: null, stats: [{ label: "نسبة الرضا", value: 88, display: "88%" }] },
+        { iso: "SA-06", name: "حائل", growth: { value: 88, display: "88%" }, previous: null, current: null, stats: [{ label: "نسبة الرضا", value: 88, display: "88%" }] },
+        { iso: "SA-07", name: "تبوك", growth: { value: 86, display: "86%" }, previous: null, current: null, stats: [{ label: "نسبة الرضا", value: 86, display: "86%" }] },
+        { iso: "SA-10", name: "نجران", growth: { value: 84, display: "84%" }, previous: null, current: null, stats: [{ label: "نسبة الرضا", value: 84, display: "84%" }] },
+        { iso: "SA-03", name: "المدينة المنورة", growth: { value: 83, display: "83%" }, previous: null, current: null, stats: [{ label: "نسبة الرضا", value: 83, display: "83%" }] },
+        { iso: "SA-11", name: "الباحة", growth: { value: 80, display: "80%" }, previous: null, current: null, stats: [{ label: "نسبة الرضا", value: 80, display: "80%" }] },
+      ],
+    },
+    // من لوحة «الحل من أول تواصل – 2026»
+    trend: {
+      title: "نسبة الحل من أول تواصل – 2026",
+      description: "النتائج الربعية خلال العام",
+      tiles: [
+        { label: "نسبة الحل من أول تواصل", value: "91.1%" },
+        { label: "المستهدف", value: "85%" },
+        { label: "اتجاه الأداء", value: "تحسن مستمر", trend: true },
+      ],
+      target: { value: 85, label: "المستهدف" },
+      points: [
+        { label: "الربع الأول", value: 91.1, display: "91.1%" },
+        { label: "الربع الثاني", value: 91.8, display: "91.8%" },
+        { label: "الربع الثالث", value: 94.9, display: "94.9%" },
+        { label: "الربع الرابع", value: 97.1, display: "97.1%" },
+      ],
+      yMin: 80,
+      yMax: 100,
+    },
+    // من جدول «نسبة الرضا» حسب التصنيف
+    categories: {
+      title: "نسبة الرضا حسب المجال", // نص واجهة
+      source: "",
+      years: ["2026"],
+      highlight: ["الصحة", "التعليم والأبحاث", "الثقافة والترفيه", "البيئة"],
+      items: [
+        { name: "البيئة", counts: {}, total: 90, display: "90%" },
+        { name: "التأييد والمؤازرة", counts: {}, total: 93, display: "93%" },
+        { name: "التعليم والأبحاث", counts: {}, total: 97, display: "97%" },
+        { name: "التنمية والإسكان", counts: {}, total: 86, display: "86%" },
+        { name: "الثقافة والترفيه", counts: {}, total: 98, display: "98%" },
+        { name: "الخدمات الاجتماعية", counts: {}, total: 86, display: "86%" },
+        { name: "الروابط المهنية", counts: {}, total: 97, display: "97%" },
+        { name: "الصحة", counts: {}, total: 96, display: "96%" },
+        { name: "الدعوة والإرشاد والتعليم الديني وخدمة ضيوف الرحمن", counts: {}, total: 92, display: "92%" },
+        { name: "دعم العمل الخيري", counts: {}, total: 97, display: "97%" },
+      ],
+    },
+  },
   indicators: {
     heading: "ما مستوى الرضا عن الخدمات، وكيف استجاب القطاع للشكاوى والاستفسارات؟",
     intro: "يعمل قطاع النمو من خلال ركيزة الرضا والحماية على تحسين تجربة المتعاملين والمستفيدين عبر:",

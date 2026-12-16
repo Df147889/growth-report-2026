@@ -128,6 +128,8 @@ export interface RegionDataset {
 export interface Stat {
   label: string;
   value: number;
+  /** نص القيمة كما يُعرض (مثل «92%») بدل تنسيق الرقم. */
+  display?: string;
 }
 
 /** نسبة جاهزة للعرض كما وردت في البيانات (مثل "+25.95%"). */
@@ -184,12 +186,26 @@ export interface CategoryShares {
   /** total = عدد كل السنوات، ويظهر على البطاقة؛ counts = أعداد كل سنة عند المرور */
   /** growth = نسبة الزيادة كما في جدول المصدر (تُعرض كما هي بدل حسابها) */
   /** stats = بيانات تحت العدد بدل عدد السنة ونسبة الزيادة */
-  items: { name: string; counts: Record<string, number>; total: number; growth?: string; stats?: Stat[] }[];
+  /** display = نص يُعرض بدل العدد (مثل «92%» لنسبة الرضا)، وحينها لا يظهر سطر السنة تحته */
+  items: { name: string; counts: Record<string, number>; total: number; growth?: string; stats?: Stat[]; display?: string }[];
   /** بند خارج التصنيفات (الصناديق الأهلية) يُعرض في شريط أسفل البطاقات */
   extra?: { name: string; counts: Record<string, number>; total: number; growth?: string; stats?: Stat[] };
 }
 
 /** «المشهد العام» الخاص بكل ركيزة: يُعرض في بداية فصلها. */
+/** مؤشر ربعي خلال السنة: بطاقات صغيرة ثم خط يربط نتائج الأرباع، مع خط المستهدف. */
+export interface QuarterTrend {
+  title: string;
+  description?: string;
+  source?: string;
+  tiles: { label: string; value: string; trend?: boolean }[];
+  target?: { value: number; label: string };
+  points: { label: string; value: number; display: string }[];
+  /** حدود المحور الرأسي (بالنسبة المئوية) */
+  yMin: number;
+  yMax: number;
+}
+
 export interface PillarSnapshot {
   /** اسم القسم في الفهرس الجانبي فقط. */
   kicker: string;
@@ -197,6 +213,8 @@ export interface PillarSnapshot {
   intro: string;
   headline?: { value: number; display: string; label: string; period: Period; source?: string };
   entityTypes?: EntityTypeGrowth;
+  /** يحل محل «التوزيع حسب نوع الكيان» في البطاقة الوسطى */
+  trend?: QuarterTrend;
   regionGrowth?: RegionGrowth;
   categories?: CategoryShares;
   map?: RegionDataset;

@@ -196,13 +196,13 @@ const frontTitle = (page) => page.locator('#growth-stories .scard[data-front="tr
   await page.screenshot({ path: `${SHOTS}/d-10-achievement-card.png` });
 
   // الركيزتان الثانية والثالثة: المؤشرات وقصص النجاح بطريقة الركيزة الأولى، بلا «مشهد عام» حتى تصل بياناته
-  for (const [id, kpis, cards, lastTitle, subs] of [["enablement", 4, "14", "معالجة معاملات الديوان الملكي", 3], ["satisfaction", 4, "06", "تحليل الطلبات الإلكترونية المرفوضة", 2]]) {
+  for (const [id, kpis, cards, lastTitle, subs] of [["enablement", 4, "14", "معالجة معاملات الديوان الملكي", 3], ["satisfaction", 4, "06", "تحليل الطلبات الإلكترونية المرفوضة", 3]]) {
     await page.locator(`.rail a[href="#${id}"]`).click();
     await page.waitForTimeout(1600);
     const top = await page.evaluate((i) => document.getElementById(i).getBoundingClientRect().top, id);
     check(`الفهرس يفتح فصل ${id}`, top >= -5 && top < 140, `top=${top}`);
     check(`${id}: أقسام الفهرس الفرعية (المؤشرات وقصص النجاح)`, (await page.locator(".rail .toc__sublink").count()) === subs);
-    check(`${id}: «المشهد العام» في التمكين فقط`, (await page.locator(`#${id}-snapshot`).count()) === (subs === 3 ? 1 : 0));
+    check(`${id}: «المشهد العام»`, (await page.locator(`#${id}-snapshot`).count()) === 1);
     const n = await page.locator(`#${id}-indicators .kpi`).count();
     check(`${id}: ${kpis} مؤشرات بالمستهدف والمحقق`, n === kpis && (await page.locator(`#${id}-indicators .kpi-legend`).count()) === 1, `n=${n}`);
     await scrollTo(page, `#${id}-indicators`);

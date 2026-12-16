@@ -4999,3 +4999,41 @@ a.sarrows__btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .catcards__extra .catcard__meta--stat .catcard__year>span.num,.gsnap__trio .catcards__extra .catcard__meta--stat .catcard__year>span.num{max-width:none;white-space:nowrap;padding:0 7px}
 .catcards__extra .catcard__meta--stat .catcard__year::after{content:none}
 .catcards__extra .catcard__meta--stat .catcard__pct{font-size:.84rem;padding:0}
+
+/* مؤشر ربعي (الحل من أول تواصل): بطاقات صغيرة ثم خط الأرباع مع المستهدف */
+.qtrend{display:grid;gap:var(--s-3);align-content:start}
+.qtrend__tiles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.qtrend__tile{display:grid;gap:4px;align-content:start;padding:10px 10px 9px;border-radius:14px;background:#F4F7FB;border:1px solid rgba(32,43,69,.06);min-width:0}
+.qtrend__tile-label{font-size:.72rem;font-weight:700;line-height:1.35;color:#5B6478}
+.qtrend__tile-value{font-size:clamp(1.05rem,1.5vw,1.35rem);font-weight:800;line-height:1.15;color:var(--navy)}
+.qtrend__tile.is-trend .qtrend__tile-value{color:var(--blue);font-size:clamp(.9rem,1.15vw,1.05rem)}
+.qtrend__plot{direction:ltr}
+.qtrend__svg{display:block;width:100%;height:auto;overflow:visible}
+.qtrend__grid line{stroke:rgba(32,43,69,.08);stroke-width:1}
+.qtrend__grid text{font-size:8px;fill:#7A8397;font-weight:600}
+.qtrend__target line{stroke:var(--navy);stroke-width:1;stroke-dasharray:4 3;opacity:.55}
+.qtrend__target text{font-size:8px;font-weight:700;fill:var(--navy);opacity:.75}
+.qtrend__area{fill:rgba(51,123,168,.14)}
+.qtrend__line{fill:none;stroke:var(--blue);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.qtrend__point circle{fill:#fff;stroke:var(--blue);stroke-width:2}
+.qtrend__value{font-size:9.5px;font-weight:800;fill:var(--navy)}
+.qtrend__x{font-size:8.5px;font-weight:700;fill:#5B6478}
+@media (min-width:1100px) and (min-height:620px){
+  .gsnap__trio .qtrend{display:flex;flex-direction:column;gap:12px}
+  .gsnap__trio .qtrend__plot{flex:1;display:flex;align-items:center;min-height:0}
+}
+.qtrend__plot{width:100%}
+.qtrend__tile.is-trend .qtrend__tile-value{white-space:nowrap;font-size:clamp(.82rem,1vw,.98rem)}
+@media (min-width:1100px) and (min-height:620px){
+  .gsnap__trio .qtrend__plot{display:flex;flex-direction:column;justify-content:center}
+  .gsnap__trio .qtrend__svg{width:100%;flex:none}
+}
+/* البطاقات الصغيرة صفوف: العنوان يمينًا والقيمة يسارًا (تناسب العمود الضيق) */
+.qtrend__tiles{grid-template-columns:minmax(0,1fr);gap:6px}
+.qtrend__tile{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px}
+.qtrend__tile-label{font-size:.78rem}
+.qtrend__tile-value{font-size:1.15rem;white-space:nowrap}
+.qtrend__tile.is-trend .qtrend__tile-value{font-size:.95rem}
+.qtrend__grid text,.qtrend__target text{font-size:9px}
+.qtrend__value{font-size:11px}
+.qtrend__x{font-size:9.5px}

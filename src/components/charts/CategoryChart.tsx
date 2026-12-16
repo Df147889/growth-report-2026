@@ -112,6 +112,7 @@ function Meta({ d, year }: { d: Item; year: string }) {
 }
 
 const label = (d: Item, year: string) => {
+  if (d.display) return `${d.name}: ${d.display}`;
   if (d.stats) return `${d.name}: ${fmt.format(d.total)}، ${d.stats.map((x) => `${x.label} ${fmt.format(x.value)}`).join("، ")}`;
   const added = d.counts[year] ?? 0;
   const base = d.total - added;
@@ -138,11 +139,11 @@ export function CategoryChart({ data, id }: { data: CategoryShares; id: string }
                   <Icon width={22} height={22} />
                 </span>
                 <span className="catcard__count num">
-                  {fmt.format(d.total)}
+                  {d.display ?? fmt.format(d.total)}
                   {key ? <span className="catcard__star" aria-hidden="true">★</span> : null}
                 </span>
                 <span className="catcard__name" title={d.name}>{d.name}</span>
-                <Meta d={d} year={year} />
+                {d.display ? null : <Meta d={d} year={year} />}
               </div>
             </li>
           );

@@ -1,6 +1,7 @@
 import type { Pillar } from "@/content/types";
 import { CategoryChart } from "../charts/CategoryChart";
 import { EntityTypeChart } from "../charts/EntityTypeChart";
+import { QuarterTrendChart } from "../charts/QuarterTrendChart";
 import { CountUp, Reveal } from "../motion";
 import { MapExplorer } from "./MapExplorer";
 
@@ -44,7 +45,12 @@ export function SnapshotScene({ pillar, sectionId }: { pillar: Pillar; sectionId
                   lead={
                     h ? (
                       <div className="gsnap__hero">
-                        <CountUp className="gsnap__hero-value" value={h.value} display={h.display} />
+                        {/* القيمة غير المتوفرة بعد (مثل «00%») تُكتب كما هي دون عدّاد */}
+                        {h.value ? (
+                          <CountUp className="gsnap__hero-value" value={h.value} display={h.display} />
+                        ) : (
+                          <span className="gsnap__hero-value num">{h.display}</span>
+                        )}
                         <p className="gsnap__hero-label">{h.label}</p>
                       </div>
                     ) : null
@@ -55,6 +61,11 @@ export function SnapshotScene({ pillar, sectionId }: { pillar: Pillar; sectionId
             {snapshot.entityTypes ? (
               <Reveal delay={0.08}>
                 <EntityTypeChart data={snapshot.entityTypes} id={`${sectionId}-types`} />
+              </Reveal>
+            ) : null}
+            {snapshot.trend ? (
+              <Reveal delay={0.08}>
+                <QuarterTrendChart data={snapshot.trend} id={`${sectionId}-trend`} />
               </Reveal>
             ) : null}
             {snapshot.categories ? (
