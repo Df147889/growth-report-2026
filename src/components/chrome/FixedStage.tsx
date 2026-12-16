@@ -16,7 +16,7 @@ export function FixedStage() {
   const [scale, setScale] = useState(0);
   // رابط قسم معيّن (#...) يُمرَّر إلى التقرير داخل الإطار
   const [src, setSrc] = useState<string>();
-  useEffect(() => setSrc(`${BASE}/report/${window.location.hash}`), []);
+  useEffect(() => setSrc(`${BASE}/report/?v=${process.env.NEXT_PUBLIC_BUILD_ID ?? ""}${window.location.hash}`), []);
 
   useEffect(() => {
     const fit = () => setScale(Math.min(window.innerWidth / W, window.innerHeight / H));
