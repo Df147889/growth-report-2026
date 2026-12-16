@@ -45,6 +45,7 @@ export function StoryStack({
   const [index, setIndex] = useState(0);
   const [dir, setDir] = useState(1);
   const deckRef = useRef<HTMLDivElement>(null);
+  const indexRef = useRef<HTMLOListElement>(null);
   const reduce = useReducedMotion();
   const n = stories.length;
 
@@ -65,11 +66,22 @@ export function StoryStack({
     const measure = () => {
       const h = Math.max(...Array.from(deck.querySelectorAll<HTMLElement>(".scard")).map((c) => c.offsetHeight));
       deck.style.setProperty("--stack-h", `${h}px`);
+      deck.closest<HTMLElement>(".stories__layout")?.style.setProperty("--stories-h", `${h}px`);
     };
     measure();
     const ro = new ResizeObserver(measure);
     deck.querySelectorAll(".scard").forEach((c) => ro.observe(c));
     return () => ro.disconnect();
+  }, [index]);
+
+  // القائمة الجانبية تتمرر داخليًا: يبقى عنوان البطاقة الحالية ظاهرًا فيها دون تحريك الصفحة
+  useEffect(() => {
+    const list = indexRef.current;
+    const item = list?.children[index] as HTMLElement | undefined;
+    if (!list || !item) return;
+    const top = item.offsetTop; // القائمة هي الأصل الموضعي (position: relative)
+    if (top < list.scrollTop) list.scrollTop = top;
+    else if (top + item.offsetHeight > list.scrollTop + list.clientHeight) list.scrollTop = top + item.offsetHeight - list.clientHeight;
   }, [index]);
 
   const onDragEnd = (_: unknown, info: PanInfo) => {
@@ -113,7 +125,7 @@ export function StoryStack({
         />
 
         <div className="stories__layout">
-          <ol className="stories__index" aria-label="قائمة القصص">
+          <ol className="stories__index" aria-label="قائمة القصص" ref={indexRef}>
             {stories.map((s, i) => (
               <li key={s.id}>
                 <button type="button" aria-current={i === index} onClick={() => go(i)}>

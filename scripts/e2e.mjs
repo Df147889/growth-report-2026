@@ -187,15 +187,16 @@ const frontTitle = (page) => page.locator('#growth-stories .scard[data-front="tr
   await page.screenshot({ path: `${SHOTS}/d-09-story.png` });
 
   // المنجزات بعد القصص في المجموعة نفسها، ولكل بطاقة مساهمون
-  check("المساهمون في هذا النجاح: اسمان على البطاقة", card.includes("المساهمون في هذا النجاح") && (await page.locator('#growth-stories .scard[data-front="true"] .scard__person').count()) === 2);
+  check("المساهمون في هذا النجاح بصورهم على البطاقة", card.includes("المساهمون في هذا النجاح") && card.includes("تركي المطيري") && (await page.locator('#growth-stories .scard[data-front="true"] .scard__avatar.has-photo').count()) === 1);
+  check("حُذف اسم عبدالعزيز الشمري من كل البطاقات", (await page.getByText("عبدالعزيز الشمري").count()) === 0);
   const total = (await page.locator("#growth-stories .stories__counter").innerText()).split("/")[1].trim();
-  for (let k = 0; k < 4; k++) { await page.locator("#growth-stories").getByRole("button", { name: "القصة التالية" }).click(); await page.waitForTimeout(450); }
+  for (let k = 0; k < 7; k++) { await page.locator("#growth-stories").getByRole("button", { name: "القصة التالية" }).click(); await page.waitForTimeout(450); }
   const last = await page.locator('#growth-stories .scard[data-front="true"]').innerText();
-  check("المنجزات تأتي بعد القصص في البطاقات", total === "05" && last.includes("رفع جاهزية طلبات تأسيس") && (await page.locator("#growth-achievements").count()) === 0, total);
+  check("منجزات الركيزة بترتيب ملف قصص النجاح", total === "08" && last.includes("عبر آلية جديدة لتجديد التراخيص") && (await page.locator("#growth-achievements").count()) === 0, total);
   await page.screenshot({ path: `${SHOTS}/d-10-achievement-card.png` });
 
   // الركيزتان الثانية والثالثة: المؤشرات وقصص النجاح بطريقة الركيزة الأولى، بلا «مشهد عام» حتى تصل بياناته
-  for (const [id, kpis, cards, lastTitle, subs] of [["enablement", 4, "05", "إطلاق خدمة التقييم الفني", 3], ["satisfaction", 4, "07", "تيسير إجراءات الترخيص للكيانات", 2]]) {
+  for (const [id, kpis, cards, lastTitle, subs] of [["enablement", 4, "14", "معالجة معاملات الديوان الملكي", 3], ["satisfaction", 4, "06", "تحليل الطلبات الإلكترونية المرفوضة", 2]]) {
     await page.locator(`.rail a[href="#${id}"]`).click();
     await page.waitForTimeout(1600);
     const top = await page.evaluate((i) => document.getElementById(i).getBoundingClientRect().top, id);

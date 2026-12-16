@@ -4967,3 +4967,10 @@ a.sarrows__btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
 /* التلميح فوق الصفحة: لا تقصّه حواف البطاقات، ويبقى داخل الشاشة */
 .ctip-float{position:fixed;z-index:1000;pointer-events:none}
 .ctip-float .ctip__box{position:static;transform:none}
+
+/* قائمة القصص الجانبية: ارتفاع ثابت يتمرر داخليًا مهما زاد عدد المنجزات، ومحاذاة مع أعلى البطاقة */
+@media (min-width:1000px){
+  .stories__layout{align-items:start}
+  .stories__index{position:relative;max-height:min(var(--stories-h,560px),68vh);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent;padding-inline-end:4px;align-content:start}
+  .stories__index button{padding:var(--s-3) var(--s-4)}
+}

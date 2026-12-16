@@ -106,137 +106,211 @@ const items: MediaItem[] = [
   },
   {
     id: "story-fund-models",
-    src: "/images/final/story-fund-models.webp",
-    alt: "جدول معايير تحديد الصناديق الأهلية ذات الأولوية للبدء، ونماذج الصناديق الخمسة",
-    fit: "contain", // وثيقة/مخطط: يُعرض كاملًا من دون قص
+    src: "/images/final/stories/fund-models.webp",
+    alt: "خدمة تأسيس الصناديق الأهلية على منصة نوى",
+    fit: "contain", // صورة المنجز من ملف «قصص النجاح وصورها»: تُعرض كاملة دون قص
     ratio: "4 / 3",
-    slot: "قصة نجاح — وثيقة أو مخطط يُعرض كاملًا داخل الإطار من دون قص (fit: contain)",
+    slot: "صورة منجز — تُعرض كاملة داخل الإطار",
   },
   {
-    id: "story-workshops",
-    src: null,
-    alt: "صورة لقصة ورش تعريف بالأنماط غير الربحية ومتطلبات تأسيسها",
-    fit: "cover",
-    focus: "50% 50%",
+    id: "story-misk-youth",
+    src: "/images/final/stories/misk-youth.webp",
+    alt: "برنامج حاضنة مسك للمبادرات",
+    fit: "contain", // صورة المنجز من ملف «قصص النجاح وصورها»: تُعرض كاملة دون قص
     ratio: "4 / 3",
-    slot: "قصة نجاح — 1600×1600 بكسل، تُقص حول نقطة التركيز في البطاقة",
+    slot: "صورة منجز — تُعرض كاملة داخل الإطار",
   },
   {
-    id: "story-key-accounts",
-    src: null,
-    alt: "صورة لقصة خط أعمال لاستقطاب كبار العملاء من القطاع الخاص",
-    fit: "cover",
-    focus: "50% 50%",
+    id: "story-fund-obstacles",
+    src: "/images/final/stories/fund-obstacles.webp",
+    alt: "تقرير مشروع تفعيل طلبات الصناديق الأهلية والعائلية",
+    fit: "contain", // صورة المنجز من ملف «قصص النجاح وصورها»: تُعرض كاملة دون قص
     ratio: "4 / 3",
-    slot: "قصة نجاح — 1600×1600 بكسل، تُقص حول نقطة التركيز في البطاقة",
+    slot: "صورة منجز — تُعرض كاملة داخل الإطار",
   },
   {
-    id: "story-village-projects",
-    src: null,
-    alt: "صورة لقصة تمويل خمسة مشاريع في القرى التنموية",
-    fit: "cover",
-    focus: "50% 50%",
+    id: "story-sixty-foundations",
+    src: "/images/final/stories/sixty-foundations.webp",
+    alt: "صفحات من مخرجات مشروع 60 مؤسسة أهلية",
+    fit: "contain", // صورة المنجز من ملف «قصص النجاح وصورها»: تُعرض كاملة دون قص
     ratio: "4 / 3",
-    slot: "قصة نجاح — 1600×1600 بكسل، تُقص حول نقطة التركيز في البطاقة",
+    slot: "صورة منجز — تُعرض كاملة داخل الإطار",
   },
   {
-    id: "story-jadara-incubator",
-    src: null,
-    alt: "صورة لقصة إتاحة التعريف بحاضنة جدارة",
-    fit: "cover",
-    focus: "50% 50%",
+    id: "story-power-bi",
+    src: "/images/final/stories/power-bi.webp",
+    alt: "لوحة تقارير تشغيلية على Power BI",
+    fit: "contain", // صورة المنجز من ملف «قصص النجاح وصورها»: تُعرض كاملة دون قص
     ratio: "4 / 3",
-    slot: "قصة نجاح — 1600×1600 بكسل، تُقص حول نقطة التركيز في البطاقة",
+    slot: "صورة منجز — تُعرض كاملة داخل الإطار",
   },
   {
-    id: "story-faster-approvals",
-    src: null,
-    alt: "صورة لقصة تسريع الموافقة على البرامج والأنشطة",
-    fit: "cover",
-    focus: "50% 50%",
+    id: "story-license-renewal",
+    src: "/images/final/stories/license-renewal.webp",
+    alt: "المادة 113 من اللائحة التنفيذية لنظام الجمعيات والمؤسسات الأهلية",
+    fit: "contain", // صورة المنجز من ملف «قصص النجاح وصورها»: تُعرض كاملة دون قص
     ratio: "4 / 3",
-    slot: "قصة نجاح — 1600×1600 بكسل، تُقص حول نقطة التركيز في البطاقة",
+    slot: "صورة منجز — تُعرض كاملة داخل الإطار",
   },
   {
-    id: "story-new-supervisory-unit",
-    src: null,
-    alt: "صورة لقصة توسيع نطاق الإشراف الفني",
-    fit: "cover",
-    focus: "50% 50%",
+    id: "story-innovation-challenge",
+    src: "/images/final/stories/innovation-challenge.webp",
+    alt: "غلاف دراسة التحدي رقم 8: ضعف الابتكار في الخدمات والمنتجات المقدمة من القطاع غير الربحي",
+    fit: "contain", // صورة المنجز من ملف «قصص النجاح وصورها»: تُعرض كاملة دون قص
     ratio: "4 / 3",
-    slot: "قصة نجاح — 1600×1600 بكسل، تُقص حول نقطة التركيز في البطاقة",
+    slot: "صورة منجز — تُعرض كاملة داخل الإطار",
+  },
+  {
+    id: "story-spa-coverage",
+    src: "/images/final/stories/spa-coverage.webp",
+    alt: "شعار وكالة الأنباء السعودية (واس)",
+    fit: "contain", // صورة المنجز من ملف «قصص النجاح وصورها»: تُعرض كاملة دون قص
+    ratio: "4 / 3",
+    slot: "صورة منجز — تُعرض كاملة داخل الإطار",
   },
   {
     id: "story-technical-assessment",
-    src: null,
-    alt: "صورة لقصة إطلاق خدمة التقييم الفني",
-    fit: "cover",
-    focus: "50% 50%",
+    src: "/images/final/stories/technical-assessment.webp",
+    alt: "خدمة قياس الأداء الفني للمنظمات غير الربحية على منصة نوى",
+    fit: "contain", // صورة المنجز من ملف «قصص النجاح وصورها»: تُعرض كاملة دون قص
     ratio: "4 / 3",
-    slot: "قصة نجاح — 1600×1600 بكسل، تُقص حول نقطة التركيز في البطاقة",
+    slot: "صورة منجز — تُعرض كاملة داخل الإطار",
   },
   {
-    id: "story-key-clients-service",
-    src: null,
-    alt: "صورة لقصة تطوير خدمة كبار العملاء",
-    fit: "cover",
-    focus: "50% 50%",
+    id: "story-village-funding",
+    src: "/images/final/stories/village-funding.webp",
+    alt: "مبادرة القرى التنموية غير الربحية: تمويل 5 إلى 6 ملايين ريال",
+    fit: "contain", // صورة المنجز من ملف «قصص النجاح وصورها»: تُعرض كاملة دون قص
     ratio: "4 / 3",
-    slot: "قصة نجاح — 1600×1600 بكسل، تُقص حول نقطة التركيز في البطاقة",
+    slot: "صورة منجز — تُعرض كاملة داخل الإطار",
+  },
+  {
+    id: "story-operating-model",
+    src: "/images/final/stories/operating-model.webp",
+    alt: "غلاف نموذج العمل للإدارة العامة لتمكين القطاع غير الربحي والخاص",
+    fit: "contain", // صورة المنجز من ملف «قصص النجاح وصورها»: تُعرض كاملة دون قص
+    ratio: "4 / 3",
+    slot: "صورة منجز — تُعرض كاملة داخل الإطار",
+  },
+  {
+    id: "story-supervisory-unit",
+    src: "/images/final/stories/supervisory-unit.webp",
+    alt: "شعار رئاسة الشؤون الدينية بالمسجد الحرام والمسجد النبوي",
+    fit: "contain", // صورة المنجز من ملف «قصص النجاح وصورها»: تُعرض كاملة دون قص
+    ratio: "4 / 3",
+    slot: "صورة منجز — تُعرض كاملة داخل الإطار",
+  },
+  {
+    id: "story-adaa-targets",
+    src: "/images/final/stories/adaa-targets.webp",
+    alt: "تقرير أداء للمركز الوطني لتنمية القطاع غير الربحي، الربع الثاني 2026",
+    fit: "contain", // صورة المنجز من ملف «قصص النجاح وصورها»: تُعرض كاملة دون قص
+    ratio: "4 / 3",
+    slot: "صورة منجز — تُعرض كاملة داخل الإطار",
+  },
+  {
+    id: "story-key-clients-method",
+    src: "/images/final/stories/key-clients-method.webp",
+    alt: "غلاف منهجية تصنيف كبار العملاء",
+    fit: "contain", // صورة المنجز من ملف «قصص النجاح وصورها»: تُعرض كاملة دون قص
+    ratio: "4 / 3",
+    slot: "صورة منجز — تُعرض كاملة داخل الإطار",
+  },
+  {
+    id: "story-faster-permits",
+    src: "/images/final/stories/faster-permits.webp",
+    alt: "خدمة الموافقة على تنفيذ النشاط",
+    fit: "contain", // صورة المنجز من ملف «قصص النجاح وصورها»: تُعرض كاملة دون قص
+    ratio: "4 / 3",
+    slot: "صورة منجز — تُعرض كاملة داخل الإطار",
+  },
+  {
+    id: "story-enablers-page",
+    src: null,
+    alt: "صورة منجز إثراء صفحة خدمات ممكني القطاع",
+    fit: "contain", // صورة المنجز من ملف «قصص النجاح وصورها»: تُعرض كاملة دون قص
+    ratio: "4 / 3",
+    slot: "صورة منجز — تُعرض كاملة داخل الإطار",
+  },
+  {
+    id: "story-charity-compliance",
+    src: "/images/final/stories/charity-compliance.webp",
+    alt: "شرائح من تقرير التزام منظمات دعم العمل الخيري بالمعايير الفنية",
+    fit: "contain", // صورة المنجز من ملف «قصص النجاح وصورها»: تُعرض كاملة دون قص
+    ratio: "4 / 3",
+    slot: "صورة منجز — تُعرض كاملة داخل الإطار",
+  },
+  {
+    id: "story-key-clients-satisfaction",
+    src: "/images/final/stories/key-clients-satisfaction.webp",
+    alt: "رضا كبار العملاء 90%",
+    fit: "contain", // صورة المنجز من ملف «قصص النجاح وصورها»: تُعرض كاملة دون قص
+    ratio: "4 / 3",
+    slot: "صورة منجز — تُعرض كاملة داخل الإطار",
+  },
+  {
+    id: "story-riyadh-emirate-files",
+    src: "/images/final/stories/riyadh-emirate-files.webp",
+    alt: "شعار إمارة منطقة الرياض",
+    fit: "contain", // صورة المنجز من ملف «قصص النجاح وصورها»: تُعرض كاملة دون قص
+    ratio: "4 / 3",
+    slot: "صورة منجز — تُعرض كاملة داخل الإطار",
+  },
+  {
+    id: "story-royal-court",
+    src: "/images/final/stories/royal-court.webp",
+    alt: "شعار الديوان الملكي",
+    fit: "contain", // صورة المنجز من ملف «قصص النجاح وصورها»: تُعرض كاملة دون قص
+    ratio: "4 / 3",
+    slot: "صورة منجز — تُعرض كاملة داخل الإطار",
   },
   {
     id: "story-beneficiary-rank",
-    src: null,
-    alt: "صورة لقصة المركز الرابع في منظور رضا المستفيد",
-    fit: "cover",
-    focus: "50% 50%",
+    src: "/images/final/stories/beneficiary-rank.webp",
+    alt: "جدول ترتيب الجهات الحكومية في منظور رضا المستفيد",
+    fit: "contain", // صورة المنجز من ملف «قصص النجاح وصورها»: تُعرض كاملة دون قص
     ratio: "4 / 3",
-    slot: "قصة نجاح — 1600×1600 بكسل، تُقص حول نقطة التركيز في البطاقة",
+    slot: "صورة منجز — تُعرض كاملة داخل الإطار",
   },
   {
     id: "story-satisfaction-automation",
-    src: null,
-    alt: "صورة لقصة أتمتة قياس رضا المستفيدين",
-    fit: "cover",
-    focus: "50% 50%",
+    src: "/images/final/stories/satisfaction-automation.webp",
+    alt: "موظف في مركز الاتصال ولوحة قياس رضا المستفيدين",
+    fit: "contain", // صورة المنجز من ملف «قصص النجاح وصورها»: تُعرض كاملة دون قص
     ratio: "4 / 3",
-    slot: "قصة نجاح — 1600×1600 بكسل، تُقص حول نقطة التركيز في البطاقة",
+    slot: "صورة منجز — تُعرض كاملة داخل الإطار",
   },
   {
     id: "story-ai-complaints",
-    src: null,
-    alt: "صورة لقصة تحليل الشكاوى والاستفسارات بالذكاء الاصطناعي",
-    fit: "cover",
-    focus: "50% 50%",
+    src: "/images/final/stories/ai-complaints.webp",
+    alt: "لوحات تحليل الشكاوى والاستفسارات",
+    fit: "contain", // صورة المنجز من ملف «قصص النجاح وصورها»: تُعرض كاملة دون قص
     ratio: "4 / 3",
-    slot: "قصة نجاح — 1600×1600 بكسل، تُقص حول نقطة التركيز في البطاقة",
+    slot: "صورة منجز — تُعرض كاملة داخل الإطار",
   },
   {
-    id: "story-fewer-visits",
-    src: null,
-    alt: "صورة لقصة خفض الزيارات الحضورية",
-    fit: "cover",
-    focus: "50% 50%",
+    id: "story-remote-service",
+    src: "/images/final/stories/remote-service.webp",
+    alt: "لوحة متابعة خدمة المتعاملين عن بعد",
+    fit: "contain", // صورة المنجز من ملف «قصص النجاح وصورها»: تُعرض كاملة دون قص
     ratio: "4 / 3",
-    slot: "قصة نجاح — 1600×1600 بكسل، تُقص حول نقطة التركيز في البطاقة",
+    slot: "صورة منجز — تُعرض كاملة داخل الإطار",
   },
   {
     id: "story-first-contact",
-    src: null,
-    alt: "صورة لقصة رفع نسبة الحل من أول تواصل",
-    fit: "cover",
-    focus: "50% 50%",
+    src: "/images/final/stories/first-contact.webp",
+    alt: "نسبة الحل من أول تواصل",
+    fit: "contain", // صورة المنجز من ملف «قصص النجاح وصورها»: تُعرض كاملة دون قص
     ratio: "4 / 3",
-    slot: "قصة نجاح — 1600×1600 بكسل، تُقص حول نقطة التركيز في البطاقة",
+    slot: "صورة منجز — تُعرض كاملة داخل الإطار",
   },
   {
-    id: "story-license-term",
-    src: null,
-    alt: "صورة لقصة تمديد مدة الترخيص وتيسير فتح المكاتب",
-    fit: "cover",
-    focus: "50% 50%",
+    id: "story-rejected-requests",
+    src: "/images/final/stories/rejected-requests.webp",
+    alt: "جدول تحليل الطلبات الإلكترونية المرفوضة",
+    fit: "contain", // صورة المنجز من ملف «قصص النجاح وصورها»: تُعرض كاملة دون قص
     ratio: "4 / 3",
-    slot: "قصة نجاح — 1600×1600 بكسل، تُقص حول نقطة التركيز في البطاقة",
+    slot: "صورة منجز — تُعرض كاملة داخل الإطار",
   },
   ...Object.entries(regionNames).map(
     ([iso, name]): MediaItem => ({
@@ -266,13 +340,26 @@ export const allMedia = items;
 /**
  * صور المساهمين في قصص النجاح، بالاسم كما ورد في القصة.
  * ضع الصورة (مربعة، 400×400 بكسل على الأقل) في public/images/final/people/ ثم أضف السطر هنا، مثل:
- * "عبدالعزيز الشمري": "/images/final/people/abdulaziz-alshammari.jpg",
+ * "الاسم": "/images/final/people/name.jpg",
  * الاسم بلا صورة يظهر بأيقونة شخص في مكان الصورة.
  */
 const peoplePhotos: Record<string, string> = {
-  "عبدالعزيز الشمري": "/images/final/people/abdulaziz-alshammari.jpg",
   "تركي المطيري": "/images/final/people/turki-almutairi.jpg",
   "بدر المقحم": "/images/final/people/badr-almuqhim.jpg",
+  "حمد العقيلي": "/images/final/people/hamad-alaqili.jpg",
+  "ممدوح الشمري": "/images/final/people/mamdouh-alshammari.jpg",
+  "مشاري المزروع": "/images/final/people/mishari-almazrou.jpg",
+  "مطلق المفرجي": "/images/final/people/mutlaq-almufriji.jpg",
+  "بدر الوقيت": "/images/final/people/badr-alwuqait.jpg",
+  "مهنا المهنا": "/images/final/people/muhanna-almuhanna.jpg",
+  "عبدالرحمن بن سعيد": "/images/final/people/abdulrahman-binsaeed.jpg",
+  "عبدالله السعيد": "/images/final/people/abdullah-alsaeed.jpg",
+  "محمد ال عامر": "/images/final/people/mohammed-alamer.jpg",
+  "عبدالرحمن اليحيى": "/images/final/people/abdulrahman-alyahya.jpg",
+  "فهد الجريسي": "/images/final/people/fahad-aljuraisi.jpg",
+  "عابد الطلحي": "/images/final/people/abed-altalhi.jpg",
+  "محمد بن محمود": "/images/final/people/mohammed-binmahmoud.jpg",
+  "سلطان المقرن": "/images/final/people/sultan-almuqrin.jpg",
 };
 
 export function personPhoto(name: string): string | null {

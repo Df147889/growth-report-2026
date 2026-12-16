@@ -75,7 +75,7 @@ export interface Story {
   title: string;
   whatWasDone: string;
   result: string;
-  department: string;
+  department?: string;
   /** المساهمون في هذا النجاح (أسماء مؤقتة حتى تصل الأسماء الفعلية). */
   contributors?: string[];
   /** صورة القصة. بدونها يظهر الرقم أو العنوان العريض (figure) مكانها. */
@@ -92,7 +92,7 @@ export interface Achievement {
   title: string;
   whatWasDone: string;
   result: string;
-  department: string;
+  department?: string;
   /** المساهمون في هذا النجاح (أسماء مؤقتة حتى تصل الأسماء الفعلية). */
   contributors?: string[];
   media?: MediaId;
