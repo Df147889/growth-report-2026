@@ -5224,8 +5224,3 @@ a.sarrows__btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
 @media (min-width:1100px) and (min-height:620px){
   .indicators__grid:has(.kpis>:nth-child(3):last-child){grid-template-columns:minmax(0,1.12fr) minmax(0,2.2fr)}
 }
-/* الخانة الضيقة: شارة النسبة تنزل تحت «المحقق» بدل أن تخرج من الإطار */
-@container (max-width:170px){.indicators .kpi__cell--actual .kpi__tag{flex-wrap:wrap;row-gap:4px}}
-@media (min-width:1100px) and (min-height:620px){
-  .indicators__grid:has(.kpis>:nth-child(3):last-child) .kpi__num{margin-block:auto 0}
-}
