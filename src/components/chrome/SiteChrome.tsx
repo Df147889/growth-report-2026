@@ -1,5 +1,6 @@
 "use client";
 
+import { sectionScrollY } from "@/lib/sectionTarget";
 import { asset } from "@/lib/asset";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
@@ -157,9 +158,8 @@ export function SiteChrome() {
       if (folder && !folder.classList.contains("is-open")) {
         window.dispatchEvent(new CustomEvent("folder-open", { detail: folder.dataset.pillar }));
       }
-      const pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
       const target = () =>
-        Math.max(0, Math.min(el.getBoundingClientRect().top + window.scrollY - pad, document.documentElement.scrollHeight - window.innerHeight));
+        Math.max(0, Math.min(sectionScrollY(el), document.documentElement.scrollHeight - window.innerHeight));
       // فتح ملف أو إغلاق آخر يغيّر طول الصفحة لنحو ثانية: يبقى الهدف متتبَّعًا حتى تنتهي الحركة
       const settleUntil = performance.now() + (folder ? 1000 : 0);
       const finish = () => {

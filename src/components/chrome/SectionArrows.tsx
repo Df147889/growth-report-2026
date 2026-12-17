@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { navItems } from "@/content/navigation";
+import { sectionScrollY } from "@/lib/sectionTarget";
 import { IconArrowDown, IconArrowUp } from "../Icons";
 
 /**
@@ -18,7 +19,7 @@ function readStops(): { prev: string | null; next: string | null } {
   const pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
   const tops = STOPS.map((id) => {
     const el = document.getElementById(id);
-    return el && isShown(el) ? el.getBoundingClientRect().top - pad : null;
+    return el && isShown(el) ? sectionScrollY(el) - window.scrollY : null;
   });
   const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
   // القسم الحالي: آخر قسم ظاهر بلغ أعلى الشاشة أو قاربه (فتح ملف قد يوقفه أدنى قليلًا)،

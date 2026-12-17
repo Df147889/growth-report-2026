@@ -5181,3 +5181,9 @@ a.sarrows__btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .scard__avatar.is-woman{background:var(--navy);color:var(--blue)}
 .scard__avatar.is-woman svg.scard__woman{width:86%;height:86%;margin-block-start:26%}
 .scard__people-list--many .scard__avatar.is-woman svg.scard__woman{width:86%;height:86%;margin-block-start:26%}
+/* قصص النجاح تتسع للشاشة كاملة عند الانتقال إليها: مسافات أقل أعلى القسم وأسفله */
+@media (min-width:1100px) and (min-height:620px){
+  .folder .scene.stories{padding-block:14px}
+  .folder .stories .shead{margin-block-start:0}
+  .folder .stories .stories__layout{margin-block-start:-28px}
+}
