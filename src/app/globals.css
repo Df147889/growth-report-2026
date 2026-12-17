@@ -5150,3 +5150,6 @@ a.sarrows__btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .stack__deck .scard__text{display:flex;flex-direction:column;align-items:stretch;padding-block-end:24px}
 .stack__deck .scard__text>*{flex:none}
 .stack__deck .scard__people{margin-block-start:auto}
+
+/* رايات المجالات ذات الأولوية بالذهبي في كل التقرير (نفس لون النجمة السابقة) */
+.catcard__flag,.catcard.is-key .catcard__flag,.catcards__legend .catcard__flag--key{color:#F2B01E}
