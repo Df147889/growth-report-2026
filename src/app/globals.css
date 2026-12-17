@@ -5212,3 +5212,5 @@ a.sarrows__btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
 /* مسافة أكبر بين بطاقات الشركاء وملاحظة التمرير حتى لا تختفي خلفها */
 @media (min-width:760px){.dmap{margin-block-end:84px}}
 @media (min-width:1100px) and (min-height:620px){.dmap{margin-block-end:76px}}
+/* مفاتيح المؤشرات بعد البوكسات مباشرة حتى لو كان المربع اليمين أطول */
+@media (min-width:1100px) and (min-height:620px){.indicators .kpis-wrap{align-self:start}}
