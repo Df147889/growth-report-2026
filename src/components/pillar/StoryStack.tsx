@@ -140,7 +140,7 @@ export function StoryStack({
               <li key={s.id}>
                 <button type="button" aria-current={i === index} onClick={() => go(i)}>
                   <span className="stories__idx num">{String(i + 1).padStart(2, "0")}</span>
-                  <span className="stories__idx-title">{s.kicker}</span>
+                  <span className="stories__idx-title">{s.indexLabel ?? s.kicker}</span>
                   <span className="stories__idx-bar" aria-hidden="true" />
                 </button>
               </li>

@@ -72,6 +72,8 @@ export interface Story {
   id: string;
   /** العنوان العريض كما في الشريحة (مثل «مقر إقليمي»). */
   kicker: string;
+  /** عنوان مختصر يظهر في قائمة القصص الجانبية بدل العنوان الكامل. */
+  indexLabel?: string;
   /** إضافة صغيرة بجانب العنوان العريض (مثل «في الرياض»). */
   kickerSuffix?: string;
   title: string;
