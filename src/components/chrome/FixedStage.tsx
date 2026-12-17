@@ -14,12 +14,17 @@ const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 export function FixedStage() {
   const frame = useRef<HTMLIFrameElement>(null);
   const [scale, setScale] = useState(0);
+  // الجوال بالطول: التقرير بعرض الشاشة كاملًا (تصميمه المتجاوب) بدل تصغير الصفحة الثابتة
+  const [mobile, setMobile] = useState(false);
   // رابط قسم معيّن (#...) يُمرَّر إلى التقرير داخل الإطار
   const [src, setSrc] = useState<string>();
   useEffect(() => setSrc(`${BASE}/report/?v=${process.env.NEXT_PUBLIC_BUILD_ID ?? ""}${window.location.hash}`), []);
 
   useEffect(() => {
-    const fit = () => setScale(Math.min(window.innerWidth / W, window.innerHeight / H));
+    const fit = () => {
+      setScale(Math.min(window.innerWidth / W, window.innerHeight / H));
+      setMobile(window.innerWidth < 760 && window.innerHeight > window.innerWidth);
+    };
     fit();
     window.addEventListener("resize", fit);
     return () => window.removeEventListener("resize", fit);
@@ -61,14 +66,14 @@ export function FixedStage() {
         placeItems: "center",
       }}
     >
-      <div style={{ width: W * scale, height: H * scale, position: "relative", visibility: scale ? "visible" : "hidden" }}>
+      <div style={mobile ? { position: "absolute", inset: 0 } : { width: W * scale, height: H * scale, position: "relative", visibility: scale ? "visible" : "hidden" }}>
         {src ? (
         <iframe
           ref={frame}
           src={src}
           title="التقرير السنوي لقطاع النمو 2026"
           onLoad={onLoad}
-          style={{
+          style={mobile ? { position: "absolute", inset: 0, width: "100%", height: "100%", border: 0, background: "#fff" } : {
             position: "absolute",
             top: 0,
             right: 0,

@@ -5220,3 +5220,5 @@ a.sarrows__btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
 /* طبقة لونية أغمق فوق صورة الركائز */
 .prail .ptile .ptile__shade,.prail .prail__item.is-active .ptile .ptile__shade{
   background:linear-gradient(to top,rgb(var(--pc) / .98) 0%,rgb(var(--pc) / .92) 40%,rgb(var(--pc) / .82) 75%,rgb(var(--pc) / .76) 100%)}
+/* عنوان الدائرة الوسطى: الصندوق بعرض النص نفسه حتى لا يفيض النص إلى اليسار ويخرج عن المنتصف */
+.dmap .dmap__core > .dmap__core-text:has(> .dmap__core-title){width:max-content;max-width:none}
