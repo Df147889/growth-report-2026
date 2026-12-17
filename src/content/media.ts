@@ -152,6 +152,15 @@ const items: MediaItem[] = [
     slot: "صورة منجز — تُعرض كاملة داخل الإطار",
   },
   {
+    id: "story-security-screening",
+    src: "/images/final/stories/security-screening.webp",
+    alt: "درع رقمي مضيء بعلامة تحقق",
+    fit: "cover",
+    focus: "50% 50%",
+    ratio: "4 / 3",
+    slot: "صورة منجز — 1600×1600 بكسل",
+  },
+  {
     id: "story-power-bi",
     src: "/images/final/stories/power-bi.webp",
     alt: "لوحة تقارير تشغيلية على Power BI",
