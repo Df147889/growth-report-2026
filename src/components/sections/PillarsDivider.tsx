@@ -1,8 +1,10 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { pillars, pillarsIntro } from "@/content/report";
+import { getMedia } from "@/content/media";
+import { asset } from "@/lib/asset";
 import { IconArrowLeft } from "../Icons";
-import { Media } from "../Media";
 import { Reveal } from "../motion";
 import { SectionHead } from "../SectionHead";
 
@@ -10,19 +12,44 @@ import { SectionHead } from "../SectionHead";
  * فاصل الركائز: ثلاث بطاقات مفتوحة بالحجم نفسه، تعرض كل منها تعريفها وصورتها.
  * الركيزة المنشورة رابط لفصلها؛ البقية تعريف فقط في هذه المرحلة.
  */
+const coverSrc = asset(getMedia("cover").src ?? "")!;
+
 export function PillarsDivider() {
+  const railRef = useRef<HTMLOListElement>(null);
+  // كل بطاقة تعرض جزءها من صورة واحدة بمقاس الشريط كاملًا
+  useEffect(() => {
+    const rail = railRef.current;
+    if (!rail) return;
+    const place = () => {
+      rail.querySelectorAll<HTMLElement>(".prail__item").forEach((li) => {
+        const img = li.querySelector<HTMLElement>(".ptile__cover");
+        if (!img) return;
+        img.style.width = `${rail.clientWidth}px`;
+        img.style.height = `${rail.clientHeight}px`;
+        img.style.left = `${-li.offsetLeft}px`;
+        img.style.top = `${-li.offsetTop}px`;
+      });
+    };
+    place();
+    const ro = new ResizeObserver(place);
+    ro.observe(rail);
+    rail.querySelectorAll(".prail__item").forEach((li) => ro.observe(li));
+    return () => ro.disconnect();
+  }, []);
   return (
     <section id="pillars" className="scene scene--light pillars" data-nav-section="pillars" aria-labelledby="pillars-title">
       <div className="container">
         <SectionHead id="pillars-title" title={pillarsIntro.heading} lead={pillarsIntro.intro} />
 
-        <ol className="prail">
+        <ol ref={railRef} className="prail">
           {pillars.map((p, i) => {
             const body = (
               <>
                 {/* الصورة ممتدة على البطاقة كاملة */}
                 <div className="ptile__bg" aria-hidden="true">
-                  <Media id={p.media} sizes="(min-width: 900px) 60vw, 100vw" tone="dark" />
+                  {/* صورة الغلاف نفسها ممتدة على البطاقات الثلاث كأنها خلفية واحدة */}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img className="ptile__cover" src={coverSrc} alt="" loading="lazy" decoding="async" />
                 </div>
                 <div className="ptile__shade" aria-hidden="true" />
                 <div className="ptile__text">

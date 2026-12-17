@@ -5214,3 +5214,7 @@ a.sarrows__btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
 @media (min-width:1100px) and (min-height:620px){.dmap{margin-block-end:76px}}
 /* مفاتيح المؤشرات بعد البوكسات مباشرة حتى لو كان المربع اليمين أطول */
 @media (min-width:1100px) and (min-height:620px){.indicators .kpis-wrap{align-self:start}}
+/* الركائز: صورة الغلاف خلفية واحدة ممتدة على البطاقات الثلاث، بتكبير الغلاف نفسه */
+.prail{position:relative}
+.ptile__bg .ptile__cover{position:absolute;max-width:none;object-fit:cover;transform:scale(1.32);transform-origin:50% 58%;display:block}
+@media (max-width:759px){.ptile__bg .ptile__cover{transform:scale(1.15)}}
