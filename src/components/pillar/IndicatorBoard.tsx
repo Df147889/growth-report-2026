@@ -95,6 +95,26 @@ function IndicatorCard({ ind, delay, index }: { ind: Indicator; delay: number; i
 
 export function IndicatorBoard({ pillar, sectionId, opensChapter = false }: { pillar: Pillar; sectionId: string; opensChapter?: boolean }) {
   const { indicators } = pillar;
+  // صف مؤشرات واحد: أصحاب المصلحة تحت المؤشرات بدل عمود الوصف
+  const metaInMain = indicators.items.length <= 3;
+  const meta = (
+    <div className="ibrief__meta">
+      <div>
+        <span className="ibrief__meta-title">أصحاب المصلحة الرئيسيون</span>
+        <div className="chips">
+          {indicators.stakeholders.map((s) => {
+            const detail = about.audiences.find((a) => a.name === s)?.detail;
+            return (
+              <span key={s} className="chip chip--aud">
+                <span className="chip__name">{s}</span>
+                {detail && <span className="chip__detail">{detail}</span>}
+              </span>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
   const titleId = opensChapter ? `${pillar.id}-title` : `${sectionId}-title`;
   return (
     <section id={sectionId} className={`scene scene--light indicators ${opensChapter ? "indicators--opens" : ""}`} aria-labelledby={titleId}>
@@ -128,22 +148,7 @@ export function IndicatorBoard({ pillar, sectionId, opensChapter = false }: { pi
                 </li>
               ))}
             </ol>
-            <div className="ibrief__meta">
-              <div>
-                <span className="ibrief__meta-title">أصحاب المصلحة الرئيسيون</span>
-                <div className="chips">
-                  {indicators.stakeholders.map((s) => {
-                    const detail = about.audiences.find((a) => a.name === s)?.detail;
-                    return (
-                      <span key={s} className="chip chip--aud">
-                        <span className="chip__name">{s}</span>
-                        {detail && <span className="chip__detail">{detail}</span>}
-                      </span>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
+            {metaInMain ? null : meta}
           </Reveal>
 
           <div className="kpis-wrap">
@@ -153,6 +158,7 @@ export function IndicatorBoard({ pillar, sectionId, opensChapter = false }: { pi
               ))}
             </ul>
             <DiffLegend />
+            {metaInMain ? meta : null}
           </div>
         </div>
       </div>
