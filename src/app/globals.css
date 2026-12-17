@@ -5177,3 +5177,7 @@ a.sarrows__btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
 /* ملاحظة أسفل البطاقة دائمًا (تلميح الخريطة ومفتاح المجالات وغيرهما) */
 .gcard > .hint-note,.gcard > .catcards__legend{margin-block-start:auto}
 .gcard > .hint-note{margin-block-end:0}
+/* أيقونة المرأة: مكبّرة، وخلفية كحلية وأيقونة زرقاء مثل أيقونات التقرير */
+.scard__avatar.is-woman{background:#202B45;color:#4A8FD6}
+.scard__avatar.is-woman svg.scard__woman{width:86%;height:86%;margin-block-start:26%}
+.scard__people-list--many .scard__avatar.is-woman svg.scard__woman{width:86%;height:86%;margin-block-start:26%}

@@ -242,7 +242,7 @@ export function StoryCardBody({ s, priority = false }: { s: Card; priority?: boo
               const photo = personPhoto(c);
               return (
                 <li key={c} className="scard__person">
-                  <span className={`scard__avatar ${photo ? "has-photo" : ""}`} aria-hidden="true">
+                  <span className={`scard__avatar ${photo ? "has-photo" : isWoman(c) ? "is-woman" : ""}`} aria-hidden="true">
                     {photo ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={photo} alt="" width={160} height={160} loading={priority ? "eager" : "lazy"} />
