@@ -276,7 +276,6 @@ export const growthPillar: Pillar = {
       years: ["2025", "2026"],
       highlight: ["الصحة", "التعليم والأبحاث", "الثقافة والترفيه", "البيئة"],
       // الصناديق ليست تصنيفًا: تُعرض في شريط مستقل أسفل البطاقات ليكتمل المجموع 8,410
-      extra: { name: "الصناديق", counts: { "2025": 340, "2026": 352 }, total: 1321, growth: "36.3" },
       items: [
         { name: "الثقافة والترفيه", counts: { "2025": 100, "2026": 88 }, total: 425, growth: "26.1" },
         { name: "التعليم والأبحاث", counts: { "2025": 148, "2026": 90 }, total: 462, growth: "24.2" },
@@ -334,11 +333,11 @@ export const growthPillar: Pillar = {
       {
         id: "gdp-share",
         label: "نسبة مساهمة القطاع غير الربحي في الناتج المحلي الإجمالي",
-        value: 2,
-        display: "2%",
+        value: 0,
+        display: "00",
         unit: "percent",
-        // المستهدف ونسبة الاختلاف كما وردت في التقرير «00» حتى تُستكمل
-        target: { value: 0, display: "00" },
+        // المحقق ونسبة الاختلاف «00» حتى يُستكمل الرقم
+        target: { value: 2, display: "2%" },
         deviationDisplay: { text: "00%", dir: "up" },
         period: { kind: "period", label: "2026" },
         source: { slide: 9 },

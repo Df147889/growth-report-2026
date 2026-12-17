@@ -34,8 +34,13 @@ export function SnapshotScene({ pillar, sectionId }: { pillar: Pillar; sectionId
           </div>
 
           <div className={`gsnap__pair gsnap__trio${snapshot.entityTypes || snapshot.trend ? "" : " gsnap__trio--duo"}`}>
+            {snapshot.entityTypes ? (
+              <Reveal className="gsnap__types">
+                <EntityTypeChart data={snapshot.entityTypes} id={`${sectionId}-types`} />
+              </Reveal>
+            ) : null}
             {snapshot.regionGrowth ? (
-              <Reveal className="gsnap__map">
+              <Reveal className="gsnap__map" delay={0.08}>
                 <MapExplorer
                   data={snapshot.regionGrowth}
                   id={`${sectionId}-map`}
@@ -55,18 +60,13 @@ export function SnapshotScene({ pillar, sectionId }: { pillar: Pillar; sectionId
                 />
               </Reveal>
             ) : null}
-            {snapshot.entityTypes ? (
-              <Reveal delay={0.08}>
-                <EntityTypeChart data={snapshot.entityTypes} id={`${sectionId}-types`} />
-              </Reveal>
-            ) : null}
             {snapshot.trend ? (
               <Reveal delay={0.08}>
                 <QuarterTrendChart data={snapshot.trend} id={`${sectionId}-trend`} />
               </Reveal>
             ) : null}
             {snapshot.categories ? (
-              <Reveal delay={0.16}>
+              <Reveal className="gsnap__cats" delay={0.16}>
                 <CategoryChart data={snapshot.categories} id={`${sectionId}-cats`} />
               </Reveal>
             ) : null}

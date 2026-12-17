@@ -8,6 +8,13 @@ import { ChartHead } from "./ChartTip";
 type P = SVGProps<SVGSVGElement>;
 const base = { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.7, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true, focusable: false };
 
+/** علامة المجال ذي الأولوية: راية صغيرة في الزاوية العلوية اليسرى من البطاقة وفي المفتاح تحتها. */
+const PriorityFlag = ({ className = "catcard__flag" }: { className?: string }) => (
+  <svg className={className} viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false">
+    <path d="M5 21V4.2c0-.4.3-.7.7-.7h11.6c.6 0 .9.7.5 1.1L15.2 8l2.6 3.4c.4.5 0 1.1-.5 1.1H7V21z" />
+  </svg>
+);
+
 const IconHeartHand = (p: P) => (
   <svg {...base} {...p}>
     <path d="M12 10.5c-1.2-2.4-5-2.2-5 .6 0 2 2.6 3.6 5 5.4 2.4-1.8 5-3.4 5-5.4 0-2.8-3.8-3-5-.6z" />
@@ -141,12 +148,12 @@ export function CategoryChart({ data, id }: { data: CategoryShares; id: string }
           return (
             <li key={d.name} className={`catcard ${key ? "is-priority" : ""}`}>
               <div className="catcard__hit" aria-label={`${label(d, year)}${key ? "، مجال ذو أولوية" : ""}`}>
+                {key ? <PriorityFlag /> : null}
                 <span className="catcard__icon" aria-hidden="true">
                   <Icon width={22} height={22} />
                 </span>
                 <span className="catcard__count num">
                   {d.display ?? fmt.format(d.total)}
-                  {key ? <span className="catcard__star" aria-hidden="true">★</span> : null}
                 </span>
                 <span className="catcard__name" title={d.name}>{d.name}</span>
                 {d.display ? null : <Meta d={d} year={year} />}
@@ -167,7 +174,7 @@ export function CategoryChart({ data, id }: { data: CategoryShares; id: string }
       ) : null}
       {data.highlight?.length ? (
         <p className="catcards__legend">
-          <span className="catcard__star" aria-hidden="true">★</span>
+          <PriorityFlag className="catcard__flag catcard__flag--key" />
           مجالات ذات أولوية
         </p>
       ) : null}
