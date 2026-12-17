@@ -18,6 +18,7 @@ export type Card = {
   id: string;
   kicker: string;
   kickerSuffix?: string;
+  indexLabel?: string;
   title: string;
   whatWasDone: string;
   result: string;
