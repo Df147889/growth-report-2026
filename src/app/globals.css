@@ -5220,7 +5220,3 @@ a.sarrows__btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
 /* طبقة لونية أغمق فوق صورة الركائز */
 .prail .ptile .ptile__shade,.prail .prail__item.is-active .ptile .ptile__shade{
   background:linear-gradient(to top,rgb(var(--pc) / .98) 0%,rgb(var(--pc) / .92) 40%,rgb(var(--pc) / .82) 75%,rgb(var(--pc) / .76) 100%)}
-/* ركيزة بصف مؤشرات واحد: عمود التعريف أعرض حتى يقصر ويظهر القسم كاملًا */
-@media (min-width:1100px) and (min-height:620px){
-  .indicators__grid:has(.kpis>:nth-child(3):last-child){grid-template-columns:minmax(0,1.12fr) minmax(0,2.2fr)}
-}
