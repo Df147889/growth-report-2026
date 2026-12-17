@@ -121,8 +121,8 @@ const items: MediaItem[] = [
   },
   {
     id: "story-fund-models",
-    src: "/images/final/stories/fund-models-booklets.webp",
-    alt: "أدلة النماذج الثلاثة: صندوق حي، وصندوق قرية، وصندوق جهة حكومية",
+    src: "/images/final/stories/fund-models-booklets-v2.webp",
+    alt: "أدلة الصناديق الثلاثة: صندوق أمانة منطقة الرياض، وصندوق حي الملقا، وصندوق مدرار",
     fit: "contain", // صورة المنجز من ملف «قصص النجاح وصورها»: تُعرض كاملة دون قص
     ratio: "4 / 3",
     slot: "صورة منجز — تُعرض كاملة داخل الإطار",
