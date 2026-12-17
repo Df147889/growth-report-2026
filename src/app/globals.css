@@ -5174,3 +5174,6 @@ a.sarrows__btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .sup__item{position:relative;overflow:hidden}
 .sup__item img{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);max-width:none;max-height:none;object-fit:contain}
 @media (min-width:1100px) and (min-height:620px){.gsnap__trio .sup__item img{inset:5px;width:calc(100% - 10px);height:calc(100% - 10px)}}
+/* ملاحظة أسفل البطاقة دائمًا (تلميح الخريطة ومفتاح المجالات وغيرهما) */
+.gcard > .hint-note,.gcard > .catcards__legend{margin-block-start:auto}
+.gcard > .hint-note{margin-block-end:0}
