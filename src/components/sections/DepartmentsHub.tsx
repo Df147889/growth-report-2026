@@ -127,9 +127,6 @@ export function DepartmentsHub() {
                   ) : (
                     <>
                       <span className="dmap__core-title">قطاع النمو</span>
-                      <span className="dmap__core-count">
-                        <span className="num">{departments.length}</span> إدارات
-                      </span>
                     </>
                   )}
                 </motion.div>
