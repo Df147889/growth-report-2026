@@ -3,7 +3,6 @@
 import { useEffect, useRef } from "react";
 import { pillars, pillarsIntro } from "@/content/report";
 import { getMedia } from "@/content/media";
-import { asset } from "@/lib/asset";
 import { IconArrowLeft } from "../Icons";
 import { Reveal } from "../motion";
 import { SectionHead } from "../SectionHead";
@@ -12,7 +11,8 @@ import { SectionHead } from "../SectionHead";
  * فاصل الركائز: ثلاث بطاقات مفتوحة بالحجم نفسه، تعرض كل منها تعريفها وصورتها.
  * الركيزة المنشورة رابط لفصلها؛ البقية تعريف فقط في هذه المرحلة.
  */
-const coverSrc = asset(getMedia("cover").src ?? "")!;
+// getMedia يضيف مسار الموقع (basePath) بنفسه
+const coverSrc = getMedia("cover").src ?? "";
 
 export function PillarsDivider() {
   const railRef = useRef<HTMLOListElement>(null);
