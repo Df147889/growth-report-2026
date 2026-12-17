@@ -5222,3 +5222,12 @@ a.sarrows__btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
   background:linear-gradient(to top,rgb(var(--pc) / .98) 0%,rgb(var(--pc) / .92) 40%,rgb(var(--pc) / .82) 75%,rgb(var(--pc) / .76) 100%)}
 /* عنوان الدائرة الوسطى: الصندوق بعرض النص نفسه حتى لا يفيض النص إلى اليسار ويخرج عن المنتصف */
 .dmap .dmap__core > .dmap__core-text:has(> .dmap__core-title){width:max-content;max-width:none}
+
+/* ===== وضع تصدير PDF (‎/report/?pdf‎): صفحة واحدة متصلة، والقصص تحت بعضها ===== */
+html.pdf-flow{--vh:8.1px;scroll-behavior:auto}
+html.pdf-flow .rail,html.pdf-flow .sarrows,html.pdf-flow .topbar{display:none!important}
+html.pdf-flow .stories__flow{display:grid;gap:28px;margin-block-start:var(--s-4)}
+html.pdf-flow .stories__flow .scard{position:relative;inset:auto;width:100%;height:auto;transform:none;will-change:auto;box-shadow:0 18px 40px -18px rgba(0,0,0,.4);break-inside:avoid}
+html.pdf-flow .stories__flow .scard__text{display:flex;flex-direction:column;padding-block-end:24px}
+html.pdf-flow .stories__flow .scard__people{margin-block-start:auto}
+html.pdf-flow .folder .scene.stories{padding-block:40px 56px;height:auto}

@@ -7,6 +7,7 @@ import { IconArrowLeft, IconArrowRight } from "../Icons";
 import { isWoman, personPhoto } from "@/content/media";
 import { Media } from "../Media";
 import { SectionHead } from "../SectionHead";
+import { usePdfFlow } from "@/lib/pdfFlow";
 
 const SWIPE = 70;
 
@@ -50,6 +51,7 @@ export function StoryStack({
   const deckRef = useRef<HTMLDivElement>(null);
   const indexRef = useRef<HTMLOListElement>(null);
   const reduce = useReducedMotion();
+  const flow = usePdfFlow(); // تصدير PDF: كل البطاقات تحت بعضها
   const n = stories.length;
 
   const go = useCallback(
@@ -121,7 +123,7 @@ export function StoryStack({
           kicker={pillarName}
           title="قصص النجاح"
           aside={
-            <div className="stories__controls">
+            flow ? undefined : <div className="stories__controls">
               <button type="button" className="arrow-btn arrow-btn--glass" onClick={() => go(index - 1)} disabled={index === 0} aria-label="القصة السابقة">
                 <IconArrowRight width={20} height={20} />
               </button>
@@ -135,6 +137,15 @@ export function StoryStack({
           }
         />
 
+        {flow ? (
+          <div className="stories__flow">
+            {stories.map((s) => (
+              <article key={s.id} className="scard scard--flow" data-front="true">
+                <StoryCardBody s={s} />
+              </article>
+            ))}
+          </div>
+        ) : (
         <div className="stories__layout">
           <ol className="stories__index" aria-label="قائمة القصص" ref={indexRef}>
             {stories.map((s, i) => (
@@ -196,6 +207,7 @@ export function StoryStack({
             <p className="stack__hint">اسحب البطاقة أو استخدم الأسهم للتنقل بين القصص</p>
           </div>
         </div>
+        )}
       </div>
 
     </section>

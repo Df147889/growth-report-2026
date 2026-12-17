@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { usePdfFlow } from "@/lib/pdfFlow";
 import { pillars } from "@/content/report";
 
 /** ألوان الملفات: تدرج من كحلي الركيزة الأولى نحو أزرق المنصة، والنص أبيض في الثلاثة. */
@@ -17,6 +18,7 @@ export const FOLDER_COLORS = [
  */
 export function PillarFolders({ chapters }: { chapters: Record<string, ReactNode> }) {
   const [openId, setOpenId] = useState<string | null>(null);
+  const flow = usePdfFlow(); // تصدير PDF: كل الركائز مفتوحة
   const [settled, setSettled] = useState<string | null>(null); // اكتمل الفتح: يُرفع القص ليعمل التثبيت داخل الفصل
   const autoDone = useRef(false);
   const rootRef = useRef<HTMLElement>(null);
@@ -104,7 +106,7 @@ export function PillarFolders({ chapters }: { chapters: Record<string, ReactNode
       {pillars.map((p, i) => {
         const c = FOLDER_COLORS[i % FOLDER_COLORS.length];
         const content = chapters[p.id];
-        const isOpen = openId === p.id;
+        const isOpen = flow || openId === p.id;
         const style = {
           "--fc": c.bg,
           "--fc-ink": c.ink,
@@ -123,7 +125,7 @@ export function PillarFolders({ chapters }: { chapters: Record<string, ReactNode
           <div
             key={p.id}
             data-pillar={p.id}
-            className={`folder ${isOpen ? "is-open" : ""} ${settled === p.id && isOpen ? "is-settled" : ""} ${content ? "is-openable" : ""}`}
+            className={`folder ${isOpen ? "is-open" : ""} ${(flow || settled === p.id) && isOpen ? "is-settled" : ""} ${content ? "is-openable" : ""}`}
             style={style}
           >
             {content ? (
