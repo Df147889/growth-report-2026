@@ -4540,12 +4540,12 @@ a.sarrows__btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
   .dmap__aud{max-width:none;align-items:flex-start}
   .dmap__aud-detail{display:block}
 }
+/* التعريف ظاهر دائمًا تحت اسم الشريك بخط صغير (دون تمرير) */
 @media (min-width:760px){
-  .dmap__aud-detail{display:block;position:absolute;bottom:calc(100% + 12px);left:50%;width:260px;padding:12px 14px;border-radius:14px;background:#fff;color:var(--navy);font-size:.8rem;line-height:1.65;text-align:start;box-shadow:0 18px 40px rgba(0,0,0,.35);opacity:0;visibility:hidden;transform:translate(-50%,6px);transition:opacity .2s,transform .2s,visibility .2s;pointer-events:none;z-index:5}
-  .dmap__aud:first-child .dmap__aud-detail{left:auto;right:0;transform:translateY(6px)}
-  .dmap__aud:last-child .dmap__aud-detail{left:0;transform:translateY(6px)}
-  .dmap__aud:hover .dmap__aud-detail,.dmap__aud.is-active .dmap__aud-detail,.dmap__aud:focus-visible .dmap__aud-detail{opacity:1;visibility:visible;transform:translate(-50%,0)}
-  .dmap__aud:first-child:hover .dmap__aud-detail,.dmap__aud:first-child.is-active .dmap__aud-detail,.dmap__aud:last-child:hover .dmap__aud-detail,.dmap__aud:last-child.is-active .dmap__aud-detail{transform:none}
+  /* الأيقونة والاسم في سطر، والتعريف تحتهما بعرض البطاقة؛ عرض ثابت حتى لا تتداخل البطاقات الثلاث */
+  .dmap__aud{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:8px;row-gap:6px;width:31.5%;max-width:192px;padding:10px 12px;border-radius:16px}
+  .dmap__aud-text{display:contents}
+  .dmap__aud-detail{display:block;grid-column:1 / -1;font-size:.7rem;line-height:1.55}
   .dmap__aud.is-active,.dmap__aud:hover{z-index:4}
 }
 .media--contain .media__doc{inset:4% 3%}
@@ -5187,3 +5187,12 @@ a.sarrows__btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
   .folder .stories .shead{margin-block-start:0}
   .folder .stories .stories__layout{margin-block-start:-28px}
 }
+
+/* أصحاب المصلحة في المؤشرات: الاسم وتحته التعريف بخط صغير */
+.ibrief .ibrief__meta .chip.chip--aud{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:0;padding:8px 14px;border-radius:12px;text-align:start;white-space:normal}
+.chip--aud .chip__name{font-weight:700;line-height:1.35}
+.chip--aud .chip__detail{font-size:.72rem;font-weight:500;line-height:1.5;color:var(--ink-soft)}
+@media (min-width:760px) and (max-width:1099px){.dmap{margin-block-end:16px}}
+/* الأسهم مخفية على الغلاف */
+.sarrows{transition:opacity .3s,visibility .3s}
+.sarrows.is-hidden{opacity:0;visibility:hidden;pointer-events:none}

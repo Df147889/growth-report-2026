@@ -32,9 +32,9 @@ export const about = {
   departmentsHeading: "إدارات القطاع",
   audienceHeading: "لمن نصنع القيمة؟",
   audiences: [
-    { id: "gov", name: "شركاء التمكين", detail: "الجهات الحكومية", icon: "bank" },
-    { id: "interested", name: "شركاء النمو", detail: "المؤسسون المحتملون", icon: "team" },
-    { id: "clients", name: "شركاء التجربة", detail: "المتعاملون مع المركز", icon: "handshake" },
+    { id: "gov", name: "شركاء التمكين", detail: "الإدارات المعنية بالقطاع غير الربحي في الجهات الحكومية.", icon: "bank" },
+    { id: "interested", name: "شركاء النمو", detail: "المؤسسون المحتملون من الأفراد والقطاع الخاص.", icon: "team" },
+    { id: "clients", name: "شركاء التجربة", detail: "متعاملو المركز والمتواصلون معه عبر مختلف قنواته", icon: "handshake" },
   ] as const,
   source: { slide: 3 },
 };

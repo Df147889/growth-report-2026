@@ -1,4 +1,5 @@
 import type { ComponentType, SVGProps } from "react";
+import { about } from "@/content/report";
 import type { Indicator, Pillar } from "@/content/types";
 import { IconBank, IconCoins, IconGrowth, IconHandshake, IconLicense, IconTarget, IconTeam } from "../Icons";
 import { Reveal } from "../motion";
@@ -131,11 +132,15 @@ export function IndicatorBoard({ pillar, sectionId, opensChapter = false }: { pi
               <div>
                 <span className="ibrief__meta-title">أصحاب المصلحة الرئيسيون</span>
                 <div className="chips">
-                  {indicators.stakeholders.map((s) => (
-                    <span key={s} className="chip">
-                      {s}
-                    </span>
-                  ))}
+                  {indicators.stakeholders.map((s) => {
+                    const detail = about.audiences.find((a) => a.name === s)?.detail;
+                    return (
+                      <span key={s} className="chip chip--aud">
+                        <span className="chip__name">{s}</span>
+                        {detail && <span className="chip__detail">{detail}</span>}
+                      </span>
+                    );
+                  })}
                 </div>
               </div>
             </div>
