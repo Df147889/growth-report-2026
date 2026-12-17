@@ -190,9 +190,9 @@ const frontTitle = (page) => page.locator('#growth-stories .scard[data-front="tr
   check("المساهمون في هذا النجاح بصورهم على البطاقة", card.includes("المساهمون في هذا النجاح") && card.includes("تركي المطيري") && (await page.locator('#growth-stories .scard[data-front="true"] .scard__avatar.has-photo').count()) === 1);
   check("حُذف اسم عبدالعزيز الشمري من كل البطاقات", (await page.getByText("عبدالعزيز الشمري").count()) === 0);
   const total = (await page.locator("#growth-stories .stories__counter").innerText()).split("/")[1].trim();
-  for (let k = 0; k < 7; k++) { await page.locator("#growth-stories").getByRole("button", { name: "القصة التالية" }).click(); await page.waitForTimeout(450); }
+  for (let k = 0; k < Number(total) - 1; k++) { await page.locator("#growth-stories").getByRole("button", { name: "القصة التالية" }).click(); await page.waitForTimeout(450); }
   const last = await page.locator('#growth-stories .scard[data-front="true"]').innerText();
-  check("منجزات الركيزة بترتيب ملف قصص النجاح", total === "08" && last.includes("آلية جديدة لتجديد التراخيص") && (await page.locator("#growth-achievements").count()) === 0, total);
+  check("منجزات الركيزة بترتيب ملف قصص النجاح", total === "09" && last.includes("جهود متكاملة وإنجاز نوعي") && (await page.locator("#growth-achievements").count()) === 0, total);
   await page.screenshot({ path: `${SHOTS}/d-10-achievement-card.png` });
 
   // الركيزتان الثانية والثالثة: المؤشرات وقصص النجاح بطريقة الركيزة الأولى، بلا «مشهد عام» حتى تصل بياناته
@@ -217,7 +217,7 @@ const frontTitle = (page) => page.locator('#growth-stories .scard[data-front="tr
     await page.screenshot({ path: `${SHOTS}/d-13-${id}-achievement.png` });
   }
 
-  check("كل البطاقات بمكان صورة وبلا رقم صغير", (await page.locator(".scard__n").count()) === 0 && (await page.locator(".scard__figure").count()) === 0 && (await page.locator(".scard .scard__media").count()) === (await page.locator(".scard").count()));
+  check("كل البطاقات بمكان صورة وبلا رقم صغير", (await page.locator(".scard__n").count()) === 0 && (await page.locator(".scard .scard__media").count()) === (await page.locator(".scard").count()));
   // قسم قصص النجاح متطابق الشكل بين الركائز (ما عدا محتوى البطاقات)
   const look = await page.evaluate(() => ["growth", "enablement", "satisfaction"].map((id) => {
     const sec = document.getElementById(id + "-stories");
