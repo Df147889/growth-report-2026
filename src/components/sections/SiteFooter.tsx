@@ -7,7 +7,7 @@ const PDF_FILE = "/growth-report-2026.pdf";
 
 export function SiteFooter() {
   return (
-    <footer className="site-footer">
+    <footer id="footer" className="site-footer">
       <div className="container site-footer__row">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={asset("/brand/logo-white.svg")!} alt={meta.org} width={150} height={74} />

@@ -28,9 +28,11 @@ await page.waitForTimeout(1200);
 
 const height = await page.evaluate(() => Math.ceil(document.documentElement.scrollHeight));
 const TILE = 1600;
+const OVERLAP = 6;
 const tiles = [];
 for (let y = 0, i = 0; y < height; y += TILE, i++) {
-  const h = Math.min(TILE, height - y);
+  // كل قطعة تتداخل مع التالية ببضع بكسلات حتى لا يظهر خط فاصل بينها في قارئ PDF
+  const h = Math.min(TILE + OVERLAP, height - y);
   await page.evaluate((v) => window.scrollTo(0, v), y);
   await page.waitForTimeout(250);
   const file = join(dir, `t${String(i).padStart(3, "0")}.jpg`);

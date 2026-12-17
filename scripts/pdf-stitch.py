@@ -16,8 +16,9 @@ W, H = info["width"], info["height"]
 k = min(0.75, 14000 / H)  # نقطة لكل بكسل
 doc = pymupdf.open()
 page = doc.new_page(width=W * k, height=H * k)
+# القطع مرتبة من الأعلى؛ كل قطعة أطول قليلًا من مسافتها فتغطي حد التي تليها (لا خطوط فاصلة)
 for t in info["tiles"]:
     rect = pymupdf.Rect(0, t["y"] * k, W * k, (t["y"] + t["h"]) * k)
-    page.insert_image(rect, filename=str(Path(t["file"])))
+    page.insert_image(rect, filename=str(Path(t["file"])), keep_proportion=False)
 doc.save(out, deflate=True, garbage=3)
 print(f"PDF: {out}  page {W * k:.0f} x {H * k:.0f} pt, {len(info['tiles'])} tiles")

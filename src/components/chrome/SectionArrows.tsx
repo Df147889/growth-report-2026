@@ -8,9 +8,12 @@ import { IconArrowDown, IconArrowUp } from "../Icons";
 /**
  * محطات التنقل بترتيب التقرير: الأقسام الرئيسية، ثم أقسام كل ركيزة (الركيزة تبدأ بأول أقسامها).
  * الترتيب ثابت: السهم ينتقل إلى القسم التالي أو السابق حتى لو كان في ركيزة مغلقة،
- * فيفتحها الرابط (SiteChrome) ويمرّر إليه.
+ * فيفتحها الرابط (SiteChrome) ويمرّر إليه. وآخر محطة التذييل.
  */
-const STOPS = navItems.flatMap((n) => (n.children?.length ? n.children.map((c) => c.id) : [n.id]));
+const STOPS = [
+  ...navItems.flatMap((n) => (n.children?.length ? n.children.map((c) => c.id) : [n.id])),
+  "footer", // آخر محطة: بعد قصص نجاح آخر ركيزة ينزل السهم إلى التذييل
+];
 
 /** العنصر ظاهر إن لم يكن داخل ملف ركيزة مغلق. */
 const isShown = (el: HTMLElement) => !el.closest(".folder:not(.is-open) .folder__content");
