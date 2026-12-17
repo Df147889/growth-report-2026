@@ -524,12 +524,13 @@ export const enablementPillar: Pillar = {
       label: "برنامجًا ونشاطًا، نفّذتها 3,544 منظمة غير ربحية في 2026",
       period: { kind: "period", label: "2026" },
     },
-    // من صفحة «الشركاء» في موقع المركز ncnp.gov.sa/ar/partners (الصفحات 1–3)، دون المركز نفسه
+    // من صفحة «الشركاء» في موقع المركز ncnp.gov.sa/ar/partners (الصفحات 1–3)، والمركز أولها
     supervisors: {
-      title: "الجهات المشرفة",
+      title: "الوحدات الإشرافية",
       source: "المصدر: موقع المركز الوطني لتنمية القطاع غير الربحي", // نص واجهة
       items: [
-        { name: "رئاسة الشؤون الدينية بالمسجد الحرام والمسجد النبوي", logo: "/images/supervisory/01.webp" },
+        { name: "المركز الوطني لتنمية القطاع غير الربحي", logo: "/images/supervisory/00.webp" },
+      { name: "رئاسة الشؤون الدينية بالمسجد الحرام والمسجد النبوي", logo: "/images/supervisory/01.webp" },
         { name: "وزارة الموارد البشرية والتنمية الاجتماعية", logo: "/images/supervisory/02.webp" },
         { name: "وزارة الشؤون الإسلامية والدعوة والإرشاد", logo: "/images/supervisory/03.webp" },
         { name: "وزارة البلديات والإسكان", logo: "/images/supervisory/04.webp" },
