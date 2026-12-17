@@ -5098,3 +5098,18 @@ a.sarrows__btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
 
 /* إخفاء عنوان «إدارات القطاع» بصريًا لأنه مكرر في وسط الانفوجرافيك (يبقى لقارئات الشاشة) */
 .sector__viz .sector__viz-title{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important}
+
+/* الأثر: نص واحد يجمع ما الذي تم والنتيجة، والنتيجة بارزة */
+.scard__impact{color:var(--navy);font-weight:700}
+/* المساهمون في هذا النجاح: مساحة أكبر وصورة أوضح */
+.scard__people{gap:12px}
+.scard__people-list{gap:14px}
+.scard__person{width:160px;gap:10px;padding:16px 10px}
+.scard__avatar{width:84px;height:84px}
+.scard__avatar svg{margin-block-start:18px;width:60px;height:60px}
+.scard__person-name{font-size:.9rem}
+.scard__people-list--many{gap:10px}
+.scard__people-list--many .scard__person{max-width:150px;padding:12px 6px;gap:8px}
+.scard__people-list--many .scard__avatar{width:68px;height:68px}
+.scard__people-list--many .scard__avatar svg{margin-block-start:14px;width:48px;height:48px}
+.scard__people-list--many .scard__person-name{font-size:.8rem}

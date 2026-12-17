@@ -201,14 +201,12 @@ export function StoryCardBody({ s, priority = false }: { s: Card; priority?: boo
         {s.kickerSuffix ? <small> {s.kickerSuffix}</small> : null}
       </p>
       <h3 className="scard__title">{s.title}</h3>
-      {/* القصة كاملة على البطاقة: ما الذي تم، والنتيجة */}
-      <div className="scard__block">
-        <h4 className="scard__h">ما الذي تم</h4>
-        <p className="scard__p">{s.whatWasDone}</p>
-      </div>
-      <div className="scard__block scard__block--result">
-        <h4 className="scard__h">النتيجة</h4>
-        <p className="scard__p">{s.result}</p>
+      {/* ما الذي تم والنتيجة في نص واحد بعنوان «الأثر»، والنتيجة بارزة */}
+      <div className="scard__block scard__block--impact">
+        <h4 className="scard__h">الأثر</h4>
+        <p className="scard__p">
+          {s.whatWasDone} <strong className="scard__impact">{s.result}</strong>
+        </p>
       </div>
       {s.contributors?.length ? (
         <div className="scard__people">
@@ -221,7 +219,7 @@ export function StoryCardBody({ s, priority = false }: { s: Card; priority?: boo
                   <span className={`scard__avatar ${photo ? "has-photo" : ""}`} aria-hidden="true">
                     {photo ? (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img src={photo} alt="" width={48} height={48} loading={priority ? "eager" : "lazy"} />
+                      <img src={photo} alt="" width={160} height={160} loading={priority ? "eager" : "lazy"} />
                     ) : (
                       <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
                         <circle cx="12" cy="8.5" r="4" />

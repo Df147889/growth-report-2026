@@ -182,7 +182,7 @@ const frontTitle = (page) => page.locator('#growth-stories .scard[data-front="tr
 
   // القصة كاملة على البطاقة بلا نافذة إضافية
   const card = await page.locator('#growth-stories .scard[data-front="true"]').innerText();
-  check("البطاقة تعرض «ما الذي تم» و«النتيجة» بلا اسم الإدارة", card.includes("ما الذي تم") && card.includes("النتيجة") && !card.includes("الإدارة"));
+  check("البطاقة تعرض «الأثر» في نص واحد بلا اسم الإدارة", card.includes("الأثر") && !card.includes("ما الذي تم") && !card.includes("الإدارة"));
   check("حُذف زر «اقرأ القصة» والقارئ", (await page.getByText("اقرأ القصة").count()) === 0 && (await page.locator(".reader").count()) === 0);
   await page.screenshot({ path: `${SHOTS}/d-09-story.png` });
 

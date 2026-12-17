@@ -70,7 +70,7 @@ const items: MediaItem[] = [
     src: "/images/temp/cover-ncnp-building.png", // تجريبية
     temporary: true,
     focus: "45% 40%",
-    alt: "صورة ركيزة التمكين والتطوير",
+    alt: "صورة ركيزة تمكين فاعل",
     fit: "cover",
     ratio: "1 / 1",
     slot: "بطاقة الركيزة في فاصل الركائز — 1200×1200 بكسل",

@@ -24,7 +24,7 @@ export const navItems: NavItem[] = [
   },
   {
     id: "enablement",
-    label: "التمكين والتطوير",
+    label: "تمكين فاعل",
     icon: "enable",
     children: [
       { id: "enablement-snapshot", label: "المشهد العام", icon: "map" },
