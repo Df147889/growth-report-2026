@@ -81,7 +81,7 @@ type Region = RegionGrowth["items"][number];
 /** قيمة التلوين والترتيب: نسبة النمو، أو العدد عند غيابها. */
 const valueOf = (r: Region) => r.growth?.value ?? r.total ?? 0;
 
-/** خريطة نمو الكيانات حسب المنطقة: الاسم والعدد على كل منطقة، والتلوين بنسبة النمو. */
+/** خريطة نمو المنظمات حسب المنطقة: الاسم والعدد على كل منطقة، والتلوين بنسبة النمو. */
 export function MapExplorer({ data, id, lead }: { data: RegionGrowth; id: string; lead?: React.ReactNode }) {
   const [geo, setGeo] = useState<GeoData | null>(null);
   const [hover, setHover] = useState<string | null>(null);
@@ -249,7 +249,7 @@ export function MapExplorer({ data, id, lead }: { data: RegionGrowth; id: string
           <div className="gmap__svg gmap__svg--loading" aria-hidden="true" />
         )}
 
-        {/* اسم المنطقة وعدد الكيانات في 2026 */}
+        {/* اسم المنطقة وعدد المنظمات في 2026 */}
         {geo ? (
           <div className="gmap__labels" aria-hidden="true">
             {geo.regions.map((g) => {

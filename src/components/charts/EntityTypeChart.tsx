@@ -8,14 +8,14 @@ import { pctText } from "./CategoryChart";
 import { ChartHead, ChartTip, useChartTip, YEAR_COLORS } from "./ChartTip";
 
 const fmt = new Intl.NumberFormat("en-US");
-/** ألوان أنواع الكيانات: من الكحلي إلى الأزرق الفاتح (ثابتة لكل نوع في الدائرتين). */
+/** ألوان أنواع المنظمات: من الكحلي إلى الأزرق الفاتح (ثابتة لكل نوع في الدائرتين). */
 const TYPE_COLORS = ["#202B45", "#6F93B8", "#B8D0E3", "#69B2B0"];
 /** الأعداد خارج الحلقة بجانب شرائحها، حتى تُقرأ كلها بوضوح مهما صغرت الشريحة. */
 const LABEL_R = 66;
 
 type Item = EntityTypeGrowth["items"][number];
 
-/** الرسم الأول: دائرة 2026 لتوزيع الكيانات حسب النوع، وعدد كل نوع على شريحته، والمجموع في الوسط، ومفتاح الألوان تحتها. */
+/** الرسم الأول: دائرة 2026 لتوزيع المنظمات حسب النوع، وعدد كل نوع على شريحته، والمجموع في الوسط، ومفتاح الألوان تحتها. */
 /** detailed: نسخة الطباعة، يصبح مفتاح الألوان جدولًا فيه بيانات كل نوع بدل التمرير. */
 export function EntityTypeChart({ data, id, detailed = false }: { data: EntityTypeGrowth; id: string; detailed?: boolean }) {
   const boxRef = useRef<HTMLDivElement>(null);

@@ -124,7 +124,7 @@ export interface RegionDataset {
   steps: { id: string; text: string; highlight: string[] }[];
 }
 
-/** قيمة معنونة تُعرض كما هي في التلميح أو البطاقة (مثل «عدد الكيانات: 886»). */
+/** قيمة معنونة تُعرض كما هي في التلميح أو البطاقة (مثل «عدد المنظمات: 886»). */
 export interface Stat {
   label: string;
   value: number;
@@ -138,7 +138,7 @@ export interface Percent {
   display: string;
 }
 
-/** الرسم الأول: أعداد الكيانات حسب النوع في كل سنة (دائرتان). */
+/** الرسم الأول: أعداد المنظمات حسب النوع في كل سنة (دائرتان). */
 export interface EntityTypeGrowth {
   title: string;
   description?: string;
@@ -158,7 +158,7 @@ export interface EntityTypeGrowth {
   items: { name: string; previous?: number; added?: number; current: number; yearly?: Record<string, number>; growth?: string; stats?: Stat[] }[];
 }
 
-/** الخريطة: نسبة نمو رصيد الكيانات في كل منطقة. */
+/** الخريطة: نسبة نمو رصيد المنظمات في كل منطقة. */
 export interface RegionGrowth {
   title: string;
   /** عنوان مفتاح الألوان. */
@@ -169,7 +169,7 @@ export interface RegionGrowth {
   pickLabel: string;
   previousYear: string;
   currentYear: string;
-  /** previous/current: عدد الكيانات في المنطقة لكل سنة. null = غير متوفر (لا يُعرض). */
+  /** previous/current: عدد المنظمات في المنطقة لكل سنة. null = غير متوفر (لا يُعرض). */
   /** total: عدد كل السنوات، ويظهر على المنطقة */
   /** stats = بيانات التلميح بدل الإجمالي وعدد السنة ونسبة النمو؛ ويُلوَّن بـ total عند غياب growth */
   items: { iso: string; name: string; growth?: Percent; previous: number | null; current: number | null; total?: number; stats?: Stat[] }[];
@@ -216,7 +216,7 @@ export interface PillarSnapshot {
   intro: string;
   headline?: { value: number; display: string; label: string; period: Period; source?: string };
   entityTypes?: EntityTypeGrowth;
-  /** يحل محل «التوزيع حسب نوع الكيان» في البطاقة الوسطى */
+  /** يحل محل «التوزيع حسب نوع المنظمة» في البطاقة الوسطى */
   trend?: QuarterTrend;
   regionGrowth?: RegionGrowth;
   categories?: CategoryShares;

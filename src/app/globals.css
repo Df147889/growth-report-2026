@@ -3814,7 +3814,7 @@ html[dir="rtl"] .folder__tab{clip-path:none}
 .hub-scene,.hub-scene.sector{margin-inline:var(--frame)!important;padding-inline:var(--gutter)!important}
 .hub-scene>.container{margin-inline:auto}
 
-/* ═════════ النمو والتوسع: مقدمة ← رقم رئيسي ← رسوم بيانية (بطاقات بيضاء على لون الملف) ═════════ */
+/* ═════════ نموّ موجّه: مقدمة ← رقم رئيسي ← رسوم بيانية (بطاقات بيضاء على لون الملف) ═════════ */
 .folder__content-inner .opener{padding-block:clamp(32px,5vh,56px) 0}
 .folder__content-inner .gsnap__scene{padding-block:var(--s-4) clamp(40px,6vh,72px)}
 .gsnap__inner{display:grid;gap:var(--s-5)}
@@ -3960,7 +3960,7 @@ html[dir="rtl"] .tchart__bar{border-radius:4px 0 0 4px}
 .gmap__preload .media{position:absolute;inset:0}
 @media (max-width:699px){.ctip__box--media{width:168px}}
 
-/* ═════════ النمو والتوسع (2): الخريطة يسار العنوان، والرسمان متجاوران ═════════ */
+/* ═════════ نموّ موجّه (2): الخريطة يسار العنوان، والرسمان متجاوران ═════════ */
 .folder__content-inner .gsnap__scene{padding-block:clamp(32px,5vh,56px) clamp(40px,6vh,72px)}
 .gsnap__inner{gap:var(--s-6)}
 .gsnap__top{display:grid;gap:var(--s-6)}
@@ -3987,7 +3987,7 @@ html[dir="rtl"] .tchart__bar{border-radius:4px 0 0 4px}
 .glabel--out{text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 2px #fff}
 @media (max-width:699px){.glabel__name{font-size:.5rem}.glabel__count{font-size:.6rem}}
 
-/* الدائرتان: توزيع الكيانات حسب النوع */
+/* الدائرتان: توزيع المنظمات حسب النوع */
 .pie__plot{position:relative;display:grid;gap:var(--s-5)}
 .pie__pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-4)}
 .pie__one{display:grid;justify-items:center;gap:var(--s-3)}
@@ -4365,7 +4365,7 @@ a.sarrows__btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
   .rail .toc__sublink{flex:none}
 }
 
-/* دائرة التوزيع حسب نوع الكيان أكبر تملأ البطاقة، والأعداد حولها أوضح */
+/* دائرة التوزيع حسب نوع المنظمة أكبر تملأ البطاقة، والأعداد حولها أوضح */
 .gsnap__trio .pie__pair .pie__one,.gsnap__trio .pie__one{width:100%}
 .gsnap__trio .pie__ring{width:min(340px,calc(100% - 130px));margin:48px auto 40px}
 .pie__seg-label,.gsnap__trio .pie__seg-label{font-size:6.4px;font-weight:800}
@@ -4570,7 +4570,7 @@ a.sarrows__btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
   .gmap .gsnap__hero-label{font-size:var(--step--1);white-space:normal}
   .gmap>.gmap__stage{flex:1 1 0;min-height:0;width:auto;max-width:100%;aspect-ratio:600/520;margin:4px auto 0;align-self:center}
   .gmap>.gmap__stage .gmap__svg{width:100%;height:100%}
-  /* نوع الكيان */
+  /* نوع المنظمة */
   .gsnap__trio .pie__plot{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:12px}
   .gsnap__trio .pie__pair{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
   .gsnap__trio .pie__pair .pie__one{height:100%;width:100%;display:flex;align-items:center;justify-content:center}
@@ -4927,7 +4927,7 @@ a.sarrows__btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .pdf .pdf-card .scard__media{height:250px}
 .pdf .pdf-stories{flex:1}
 .pdf .pdf-stories__grid{flex:1}
-/* بطاقات المجال بعدد الكيانات (ركيزة التمكين): العنوان في الشارة وفوق، والعدد تحته */
+/* بطاقات المجال بعدد المنظمات (ركيزة التمكين): العنوان في الشارة وفوق، والعدد تحته */
 .catcard__meta--stat .catcard__pct{background:none;box-shadow:none;padding:0;color:var(--navy);font-weight:800;font-size:.92rem}
 .catcard.is-key .catcard__meta--stat .catcard__pct{color:#fff}
 /* المجموع بخمس خانات أو أكثر (مثل 49,168): أصغر قليلًا حتى يبقى داخل الحلقة */
@@ -5052,7 +5052,7 @@ a.sarrows__btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .cover__media .media{transform:scale(1.32);transform-origin:50% 58%}
 @media (max-width:759px){.cover__media .media{transform:scale(1.15)}}
 
-/* عدد الكيانات المساهمة: شارة واحدة في الزاوية السفلية اليسرى من البطاقة */
+/* عدد المنظمات المساهمة: شارة واحدة في الزاوية السفلية اليسرى من البطاقة */
 .catcard__meta.catcard__meta--stat,.gsnap__trio .catcard .catcard__meta.catcard__meta--stat{position:static;inset:auto;grid-column:1 / -1;grid-row:auto;justify-self:end;align-self:end;display:inline-flex;flex-direction:row;margin:4px 0 0;white-space:nowrap}
 .gsnap__trio .catcard__hit:has(.catcard__meta--stat){padding-inline-end:12px;grid-template-rows:auto auto auto}
 .catcard__statpill{display:inline-flex;align-items:baseline;gap:4px;padding:3px 10px;border-radius:999px;background:#E6EFF6;color:var(--navy);font-size:.66rem;font-weight:700;line-height:1.5;white-space:nowrap}
@@ -5062,7 +5062,7 @@ a.sarrows__btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .catcard__statpill{max-width:100%}
 @media (max-width:699px){.catcard__meta.catcard__meta--stat,.catcard__statpill{white-space:normal}.catcard__statpill{display:inline-block;text-align:start;line-height:1.45;border-radius:12px;padding:3px 9px}}
 
-/* النمو والتوسع: عدد السنة ونسبة الزيادة في شارة واحدة بالزاوية السفلية اليسرى */
+/* نموّ موجّه: عدد السنة ونسبة الزيادة في شارة واحدة بالزاوية السفلية اليسرى */
 .catcard__statpill--growth{gap:10px}
 .catcard__statpart{display:inline-flex;align-items:baseline;gap:4px;white-space:nowrap}
 .catcard__statpct{color:var(--blue);font-weight:800;gap:3px}

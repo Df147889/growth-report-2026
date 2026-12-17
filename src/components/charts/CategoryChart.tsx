@@ -78,7 +78,7 @@ export const pctText = (v: number) => String(Number(v.toFixed(2)));
 
 /** عدد آخر سنة ونسبة الزيادة فيها: عددها مقارنةً بالرصيد قبلها (الكلي ناقص عددها). */
 function MetaParts({ d, year }: { d: Item; year: string }) {
-  // بيانات غير النمو (مثل عدد الكيانات): العنوان والقيمة
+  // بيانات غير النمو (مثل عدد المنظمات): العنوان والقيمة
   if (d.stats)
     return (
       <>
@@ -125,7 +125,7 @@ const label = (d: Item, year: string) => {
   return `${d.name}: ${fmt.format(d.total)}، ${year}: ${fmt.format(added)}${d.growth ? `، زيادة ${d.growth}%` : base > 0 ? `، زيادة ${pctText((added / base) * 100)}%` : ""}`;
 };
 
-/** التوزيع حسب تصنيف الكيان: بطاقة لكل تصنيف بأيقونته وعدد كل السنوات، وتحته عدد آخر سنة ونسبة الزيادة فيها ظاهرة دون تمرير. */
+/** التوزيع حسب تصنيف المنظمة: بطاقة لكل تصنيف بأيقونته وعدد كل السنوات، وتحته عدد آخر سنة ونسبة الزيادة فيها ظاهرة دون تمرير. */
 export function CategoryChart({ data, id }: { data: CategoryShares; id: string }) {
   const year = data.years[data.years.length - 1];
   // من الأكبر عددًا إلى الأصغر؛ التصنيفات المميّزة تحتفظ بلونها

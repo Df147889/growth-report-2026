@@ -67,7 +67,7 @@ function SnapshotSlide({ pillar }: { pillar: Pillar }) {
   );
 }
 
-/** شريحة التوزيع حسب تصنيف الكيان بعرض الصفحة، والأسماء كاملة. */
+/** شريحة التوزيع حسب تصنيف المنظمة بعرض الصفحة، والأسماء كاملة. */
 function CategoriesSlide({ pillar }: { pillar: Pillar }) {
   const cs = pillar.snapshot!.categories!;
   return (
