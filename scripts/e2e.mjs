@@ -187,7 +187,7 @@ const frontTitle = (page) => page.locator('#growth-stories .scard[data-front="tr
   await page.screenshot({ path: `${SHOTS}/d-09-story.png` });
 
   // المنجزات بعد القصص في المجموعة نفسها، ولكل بطاقة مساهمون
-  check("المساهمون في هذا النجاح بصورهم على البطاقة", card.includes("المساهمون في هذا النجاح") && card.includes("تركي المطيري") && (await page.locator('#growth-stories .scard[data-front="true"] .scard__avatar.has-photo').count()) === 1);
+  check("المساهمون في هذا النجاح بصورهم على البطاقة", card.includes("صنّاع النجاح") && card.includes("تركي المطيري") && (await page.locator('#growth-stories .scard[data-front="true"] .scard__avatar.has-photo').count()) === 1);
   check("حُذف اسم عبدالعزيز الشمري من كل البطاقات", (await page.getByText("عبدالعزيز الشمري").count()) === 0);
   const total = (await page.locator("#growth-stories .stories__counter").innerText()).split("/")[1].trim();
   for (let k = 0; k < Number(total) - 1; k++) { await page.locator("#growth-stories").getByRole("button", { name: "القصة التالية" }).click(); await page.waitForTimeout(450); }
@@ -213,7 +213,7 @@ const frontTitle = (page) => page.locator('#growth-stories .scard[data-front="tr
     await page.screenshot({ path: `${SHOTS}/d-12-${id}-story.png` });
     for (let k = 0; k < Number(tot) - 1; k++) { await sec.getByRole("button", { name: "القصة التالية" }).click(); await page.waitForTimeout(450); }
     const lastCard = await sec.locator('.scard[data-front="true"]').innerText();
-    check(`${id}: ${cards} بطاقات والمنجزات بعد القصص`, tot === cards && lastCard.includes(lastTitle) && lastCard.includes("المساهمون في هذا النجاح") && !lastCard.includes("الإدارة:"), tot);
+    check(`${id}: ${cards} بطاقات والمنجزات بعد القصص`, tot === cards && lastCard.includes(lastTitle) && lastCard.includes("صنّاع النجاح") && !lastCard.includes("الإدارة:"), tot);
     await page.screenshot({ path: `${SHOTS}/d-13-${id}-achievement.png` });
   }
 

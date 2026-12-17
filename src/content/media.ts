@@ -360,7 +360,29 @@ const peoplePhotos: Record<string, string> = {
   "محمد بن محمود": "/images/final/people/mohammed-binmahmoud.jpg",
   "سلطان المقرن": "/images/final/people/sultan-almuqrin.jpg",
   "ناصر الشعيل": "/images/final/people/nasser-alshuail.jpg",
+  "حمد الخريف": "/images/final/people/hamad-alkhuraif.jpg",
 };
+
+/** المساهمات بلا صورة: تظهر لهن أيقونة امرأة بحجاب بدل أيقونة الشخص. */
+const womenContributors = new Set([
+  "أثير الحوشان",
+  "أمجاد العتيبي",
+  "أميرة السكيري",
+  "إيمان العياضي",
+  "الهنوف القحطاني",
+  "روان الجريس",
+  "ساره آل فراج",
+  "شوق العصيمي",
+  "عبير العقيل",
+  "نوف الحبابي",
+  "نوف العتيبي",
+  "هدى الخطاف",
+  "هديل الضلعان",
+]);
+
+export function isWoman(name: string): boolean {
+  return womenContributors.has(name);
+}
 
 export function personPhoto(name: string): string | null {
   const src = peoplePhotos[name];

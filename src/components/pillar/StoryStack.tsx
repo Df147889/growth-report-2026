@@ -4,7 +4,7 @@ import { AnimatePresence, motion, useReducedMotion, type PanInfo } from "motion/
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Achievement, Story } from "@/content/types";
 import { IconArrowLeft, IconArrowRight } from "../Icons";
-import { personPhoto } from "@/content/media";
+import { isWoman, personPhoto } from "@/content/media";
 import { Media } from "../Media";
 import { SectionHead } from "../SectionHead";
 
@@ -210,7 +210,7 @@ export function StoryCardBody({ s, priority = false }: { s: Card; priority?: boo
       </div>
       {s.contributors?.length ? (
         <div className="scard__people">
-          <h4 className="scard__h">المساهمون في هذا النجاح</h4>
+          <h4 className="scard__h">صنّاع النجاح</h4>
           <ul className={`scard__people-list ${s.contributors.length > 2 ? "scard__people-list--many" : ""}`}>
             {s.contributors.map((c) => {
               const photo = personPhoto(c);
@@ -220,6 +220,12 @@ export function StoryCardBody({ s, priority = false }: { s: Card; priority?: boo
                     {photo ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={photo} alt="" width={160} height={160} loading={priority ? "eager" : "lazy"} />
+                    ) : isWoman(c) ? (
+                      // امرأة بحجاب: الحجاب يلف الوجه وينسدل على الكتفين، والوجه بلون فاتح من ألوان التقرير
+                      <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                        <path d="M12 2.6C7.9 2.6 5.4 5.8 5.4 9.6c0 2.4.4 3.9-.6 5.4C3.6 16.6 2.9 18.6 2.7 21h18.6c-.2-2.4-.9-4.4-2.1-6-1-1.5-.6-3-.6-5.4 0-3.8-2.5-7-6.6-7z" />
+                        <ellipse cx="12" cy="9.8" rx="3.4" ry="4" fill="#C9DDEB" />
+                      </svg>
                     ) : (
                       <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
                         <circle cx="12" cy="8.5" r="4" />
