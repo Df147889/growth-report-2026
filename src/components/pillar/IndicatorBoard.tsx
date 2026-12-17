@@ -111,7 +111,7 @@ export function IndicatorBoard({ pillar, sectionId, opensChapter = false }: { pi
             </Reveal>
           </div>
         ) : (
-          <SectionHead id={titleId} kicker={pillar.name} title="المؤشرات" lead={indicators.heading} />
+          <SectionHead id={titleId} kicker={pillar.name} title="أبرز المؤشرات" />
         )}
 
         <div className="indicators__grid">
