@@ -87,6 +87,7 @@ function IndicatorCard({ ind, delay, index }: { ind: Indicator; delay: number; i
           <dd className="kpi__num num" style={numDir(ind.display) ? { direction: "rtl" } : undefined}>{ind.display}</dd>
         </div>
       </dl>
+      {ind.note ? <p className="kpi__note">{ind.note}</p> : null}
     </Reveal>
   );
 }

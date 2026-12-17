@@ -62,6 +62,8 @@ export interface Indicator {
   reportedDeviation?: string;
   /** نسبة اختلاف تُعرض كما كُتبت (مثل "00%") حين لا يتوفر الرقم بعد، مع اتجاه السهم. */
   deviationDisplay?: { text: string; dir: "up" | "down" | "same" };
+  /** ملاحظة قصيرة تحت الأرقام (مثل الطلبات تحت الإجراء). */
+  note?: string;
   period: Period;
   source: Source;
 }

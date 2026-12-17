@@ -5113,3 +5113,9 @@ a.sarrows__btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .scard__people-list--many .scard__avatar{width:68px;height:68px}
 .scard__people-list--many .scard__avatar svg{margin-block-start:14px;width:48px;height:48px}
 .scard__people-list--many .scard__person-name{font-size:.8rem}
+
+/* ملاحظة المؤشر (مثل الصناديق تحت الإجراء) تحت الأرقام */
+.kpi__note{margin:8px 0 0;font-size:.74rem;line-height:1.5;color:var(--muted,#5B6578);font-weight:600}
+.kpi__note{line-height:18px;min-height:18px}
+/* مساحة مماثلة في البطاقات بلا ملاحظة حتى تبقى الأرقام على مستوى واحد */
+.indicators__grid:has(.kpi__note) .kpi:not(:has(.kpi__note))::after{content:"";display:block;height:26px;flex:none}
