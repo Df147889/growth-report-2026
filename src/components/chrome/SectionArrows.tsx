@@ -4,39 +4,38 @@ import { useEffect, useState } from "react";
 import { navItems } from "@/content/navigation";
 import { IconArrowDown, IconArrowUp } from "../Icons";
 
-/** محطات التنقل بترتيب التقرير: الأقسام الرئيسية ثم أقسام كل ركيزة. */
-const STOPS = navItems.flatMap((n) => [n.id, ...(n.children?.map((c) => c.id) ?? [])]);
+/**
+ * محطات التنقل بترتيب التقرير: الأقسام الرئيسية، ثم أقسام كل ركيزة (الركيزة تبدأ بأول أقسامها).
+ * الترتيب ثابت: السهم ينتقل إلى القسم التالي أو السابق حتى لو كان في ركيزة مغلقة،
+ * فيفتحها الرابط (SiteChrome) ويمرّر إليه.
+ */
+const STOPS = navItems.flatMap((n) => (n.children?.length ? n.children.map((c) => c.id) : [n.id]));
 
 /** العنصر ظاهر إن لم يكن داخل ملف ركيزة مغلق. */
 const isShown = (el: HTMLElement) => !el.closest(".folder:not(.is-open) .folder__content");
 
 function readStops(): { prev: string | null; next: string | null } {
   const pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
-  const items = STOPS.map((id) => ({ id, el: document.getElementById(id) })).filter(
-    (s): s is { id: string; el: HTMLElement } => !!s.el,
-  );
-  // أقسام الركائز المغلقة لا تُعدّ محطات، فلا يفتح السهم ركيزة أخرى ويقفز إليها
-  // وقسمان يبدآن من الموضع نفسه (الركيزة وأول أقسامها) يُعدّان محطة واحدة
-  const stops: { id: string; top: number }[] = [];
-  for (const s of items) {
-    if (!isShown(s.el)) continue;
-    const top = s.el.getBoundingClientRect().top - pad;
-    const last = stops[stops.length - 1];
-    if (last && Math.abs(top - last.top) < 12) continue;
-    stops.push({ id: s.id, top });
-  }
-  // القسم الحالي: آخر قسم بلغ أعلى الشاشة، أو ظهر قريبًا منه (فتح ملف قد يوقفه أدنى قليلًا)
-  const near = Math.min(160, window.innerHeight * 0.2);
-  let cur = -1;
-  stops.forEach((s, i) => {
-    if (s.top <= near) cur = i;
+  const tops = STOPS.map((id) => {
+    const el = document.getElementById(id);
+    return el && isShown(el) ? el.getBoundingClientRect().top - pad : null;
   });
   const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
-  const curTop = cur >= 0 ? stops[cur].top : 0;
-  const prevIndex = cur >= 0 && curTop < -12 ? cur : cur - 1;
+  // القسم الحالي: آخر قسم ظاهر بلغ أعلى الشاشة أو قاربه (فتح ملف قد يوقفه أدنى قليلًا)،
+  // وفي نهاية الصفحة آخر قسم ظاهر على الشاشة، إذ لا يمكن التمرير إليه أكثر
+  const near = Math.min(160, window.innerHeight * 0.2);
+  const limit = atEnd ? window.innerHeight - pad - 40 : near;
+  let cur = -1;
+  tops.forEach((t, i) => {
+    if (t != null && t <= limit) cur = i;
+  });
+  if (cur < 0) return { prev: null, next: STOPS[0] ?? null };
+  const curTop = tops[cur]!;
+  // داخل قسم طويل: السهم يرجع إلى بدايته أولًا (إلا في أعلى الصفحة)
+  const prevIndex = curTop < -12 && window.scrollY > 2 ? cur : cur - 1;
   return {
-    prev: prevIndex >= 0 ? stops[prevIndex].id : null,
-    next: !atEnd && cur + 1 < stops.length ? stops[cur + 1].id : null,
+    prev: prevIndex >= 0 ? STOPS[prevIndex] : null,
+    next: cur + 1 < STOPS.length ? STOPS[cur + 1] : null,
   };
 }
 
