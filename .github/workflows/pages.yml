@@ -29,6 +29,16 @@ jobs:
         env:
           PAGES_EXPORT: "1"
           NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
+      # ملف PDF من الموقع نفسه (صفحة واحدة متصلة بشكل الكمبيوتر) يُحدَّث مع كل نشر — زر التحميل في التذييل
+      - name: Build report PDF
+        continue-on-error: true
+        run: |
+          mkdir -p srv && ln -s "$PWD/out" "srv/${{ github.event.repository.name }}"
+          (python3 -m http.server 4173 -d srv >/dev/null 2>&1 &)
+          sleep 2
+          node scripts/pdf-flow.mjs "http://localhost:4173/${{ github.event.repository.name }}/report/" pdf-tiles
+          pip install --quiet pymupdf
+          python3 scripts/pdf-stitch.py pdf-tiles out/growth-report-2026.pdf
       - run: touch out/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:

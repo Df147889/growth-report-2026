@@ -5231,3 +5231,5 @@ html.pdf-flow .stories__flow .scard{position:relative;inset:auto;width:100%;heig
 html.pdf-flow .stories__flow .scard__text{display:flex;flex-direction:column;padding-block-end:24px}
 html.pdf-flow .stories__flow .scard__people{margin-block-start:auto}
 html.pdf-flow .folder .scene.stories{padding-block:40px 56px;height:auto}
+html.pdf-flow .cover__actions{visibility:hidden}
+html.pdf-flow .site-footer__pdf{visibility:hidden}
