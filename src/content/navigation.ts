@@ -34,7 +34,7 @@ export const navItems: NavItem[] = [
   },
   {
     id: "satisfaction",
-    label: "الرضا والحماية",
+    label: "تجربة متميزة",
     icon: "experience",
     children: [
       { id: "satisfaction-snapshot", label: "المشهد العام", icon: "map" },

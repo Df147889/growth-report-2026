@@ -80,7 +80,7 @@ const items: MediaItem[] = [
     src: "/images/temp/pillar-growth-riyadh.jpg", // تجريبية
     temporary: true,
     focus: "75% 60%",
-    alt: "صورة ركيزة الرضا والحماية",
+    alt: "صورة ركيزة تجربة متميزة",
     fit: "cover",
     ratio: "1 / 1",
     slot: "بطاقة الركيزة في فاصل الركائز — 1200×1200 بكسل",
