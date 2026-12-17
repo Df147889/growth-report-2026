@@ -5095,3 +5095,6 @@ a.sarrows__btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
 @media (min-width:1100px) and (min-height:620px){
   .indicators .kpi__label{font-size:.9rem;line-height:1.45}
 }
+
+/* إخفاء عنوان «إدارات القطاع» بصريًا لأنه مكرر في وسط الانفوجرافيك (يبقى لقارئات الشاشة) */
+.sector__viz .sector__viz-title{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important}
