@@ -5145,3 +5145,8 @@ a.sarrows__btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
 
 /* بطاقات قصص النجاح بارتفاع واحد في الركائز الثلاث (يُحسب من أطول بطاقة) */
 .stack__deck .scard{height:var(--scard-h,auto);box-sizing:border-box}
+
+/* «صنّاع النجاح» دائمًا أسفل البطاقة، والمسافة تحته مثل المسافة فوق العنوان */
+.stack__deck .scard__text{display:flex;flex-direction:column;align-items:stretch;padding-block-end:24px}
+.stack__deck .scard__text>*{flex:none}
+.stack__deck .scard__people{margin-block-start:auto}
