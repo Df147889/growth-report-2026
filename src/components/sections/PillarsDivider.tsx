@@ -14,7 +14,7 @@ export function PillarsDivider() {
   return (
     <section id="pillars" className="scene scene--light pillars" data-nav-section="pillars" aria-labelledby="pillars-title">
       <div className="container">
-        <SectionHead id="pillars-title" kicker={pillarsIntro.kicker} title={pillarsIntro.heading} lead={pillarsIntro.intro} />
+        <SectionHead id="pillars-title" title={pillarsIntro.heading} lead={pillarsIntro.intro} />
 
         <ol className="prail">
           {pillars.map((p, i) => {
