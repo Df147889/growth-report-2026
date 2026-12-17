@@ -4,6 +4,7 @@ import { EntityTypeChart } from "../charts/EntityTypeChart";
 import { QuarterTrendChart } from "../charts/QuarterTrendChart";
 import { CountUp, Reveal } from "../motion";
 import { MapExplorer } from "./MapExplorer";
+import { SupervisorLogos } from "./SupervisorLogos";
 
 /**
  * بداية فصل الركيزة و«المشهد العام» (اسمه في الفهرس الجانبي فقط):
@@ -33,10 +34,15 @@ export function SnapshotScene({ pillar, sectionId }: { pillar: Pillar; sectionId
             </div>
           </div>
 
-          <div className={`gsnap__pair gsnap__trio${snapshot.entityTypes || snapshot.trend ? "" : " gsnap__trio--duo"}`}>
+          <div className={`gsnap__pair gsnap__trio${snapshot.entityTypes || snapshot.supervisors || snapshot.trend ? "" : " gsnap__trio--duo"}`}>
             {snapshot.entityTypes ? (
               <Reveal className="gsnap__types">
                 <EntityTypeChart data={snapshot.entityTypes} id={`${sectionId}-types`} />
+              </Reveal>
+            ) : null}
+            {snapshot.supervisors ? (
+              <Reveal className="gsnap__types">
+                <SupervisorLogos data={snapshot.supervisors} id={`${sectionId}-supervisors`} />
               </Reveal>
             ) : null}
             {snapshot.regionGrowth ? (

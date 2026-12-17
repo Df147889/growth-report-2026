@@ -226,6 +226,8 @@ export interface PillarSnapshot {
   intro: string;
   headline?: { value: number; display: string; label: string; period: Period; source?: string };
   entityTypes?: EntityTypeGrowth;
+  /** الجهات المشرفة (شعارات فقط، والاسم نص بديل للشعار). */
+  supervisors?: { title: string; source?: string; items: { name: string; logo: string }[] };
   /** يحل محل «التوزيع حسب نوع المنظمة» في البطاقة الوسطى */
   trend?: QuarterTrend;
   regionGrowth?: RegionGrowth;

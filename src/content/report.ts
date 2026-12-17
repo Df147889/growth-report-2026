@@ -524,17 +524,43 @@ export const enablementPillar: Pillar = {
       label: "برنامجًا ونشاطًا، نفّذتها 3,544 منظمة غير ربحية في 2026",
       period: { kind: "period", label: "2026" },
     },
-    entityTypes: {
-      title: "التوزيع حسب نوع المنظمة",
-      source: "المصدر: ملف طلبات تنفيذ الأنشطة", // نص واجهة
-      previousYear: "2025",
-      currentYear: "2026",
-      totalLabel: "المجموع", // نص واجهة
-      addedLabel: "",
-      // current = عدد البرامج والأنشطة (على الدائرة)
+    // من صفحة «الشركاء» في موقع المركز ncnp.gov.sa/ar/partners (الصفحات 1–3)، دون المركز نفسه
+    supervisors: {
+      title: "الجهات المشرفة",
+      source: "المصدر: موقع المركز الوطني لتنمية القطاع غير الربحي", // نص واجهة
       items: [
-        { name: "جمعية أهلية", current: 31872, stats: [{ label: "عدد البرامج والأنشطة", value: 31872 }, { label: "عدد المنظمات المساهمة", value: 3472 }] },
-        { name: "مؤسسة أهلية", current: 435, stats: [{ label: "عدد البرامج والأنشطة", value: 435 }, { label: "عدد المنظمات المساهمة", value: 72 }] },
+        { name: "رئاسة الشؤون الدينية بالمسجد الحرام والمسجد النبوي", logo: "/images/supervisory/01.webp" },
+        { name: "وزارة الموارد البشرية والتنمية الاجتماعية", logo: "/images/supervisory/02.webp" },
+        { name: "وزارة الشؤون الإسلامية والدعوة والإرشاد", logo: "/images/supervisory/03.webp" },
+        { name: "وزارة البلديات والإسكان", logo: "/images/supervisory/04.webp" },
+        { name: "الهيئة السعودية للبيانات والذكاء الاصطناعي", logo: "/images/supervisory/05.webp" },
+        { name: "وزارة الثقافة", logo: "/images/supervisory/06.webp" },
+        { name: "وزارة التعليم", logo: "/images/supervisory/07.webp" },
+        { name: "وزارة الاعلام", logo: "/images/supervisory/08.webp" },
+        { name: "هيئة التخصصات الصحية", logo: "/images/supervisory/09.webp" },
+        { name: "وزارة الاتصالات وتقنية المعلومات", logo: "/images/supervisory/10.webp" },
+        { name: "مدينة الملك عبدالعزيز للعلوم والتقنية", logo: "/images/supervisory/11.webp" },
+        { name: "وزارة الداخلية", logo: "/images/supervisory/12.webp" },
+        { name: "الهيئة العامة للاوقاف", logo: "/images/supervisory/13.webp" },
+        { name: "وزارة التجارة", logo: "/images/supervisory/14.webp" },
+        { name: "الهيئة العامة للمعارض والمؤتمرات", logo: "/images/supervisory/15.webp" },
+        { name: "الهيئة العامة للترفيه", logo: "/images/supervisory/16.webp" },
+        { name: "وزارة النقل والخدمات اللوجستية", logo: "/images/supervisory/17.webp" },
+        { name: "وزارة الصناعة والثروة المعدنية", logo: "/images/supervisory/18.webp" },
+        { name: "الهيئة السعودية للملكية الفكرية", logo: "/images/supervisory/19.webp" },
+        { name: "وزارة الطاقة", logo: "/images/supervisory/20.webp" },
+        { name: "وزارة السياحة", logo: "/images/supervisory/21.webp" },
+        { name: "وزارة الرياضة", logo: "/images/supervisory/22.webp" },
+        { name: "برنامج جودة الحياة", logo: "/images/supervisory/23.webp" },
+        { name: "وزارة البيئة والمياه والزراعة", logo: "/images/supervisory/24.webp" },
+        { name: "وزارة الاقتصاد والتخطيط", logo: "/images/supervisory/25.webp" },
+        { name: "وزارة الحج والعمرة", logo: "/images/supervisory/26.webp" },
+        { name: "وزارة الصحة", logo: "/images/supervisory/27.webp" },
+        { name: "وزارة العدل", logo: "/images/supervisory/28.webp" },
+        { name: "هيئة تنمية البحث والتطوير والابتكار", logo: "/images/supervisory/29.webp" },
+        { name: "الهيئة الوطنية للأمن السيبراني", logo: "/images/supervisory/30.webp" },
+        { name: "وكالة الفضاء السعودية", logo: "/images/supervisory/31.webp" },
+        { name: "وزارة الإستثمار", logo: "/images/supervisory/32.webp" },
       ],
     },
     regionGrowth: {
