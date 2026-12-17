@@ -305,7 +305,7 @@ export const growthPillar: Pillar = {
         rest: " نحو المناطق والتخصصات ذات الأولوية التنموية، بما يلبي احتياجات المجتمع.",
       },
     ],
-    stakeholders: ["المهتمون بالتأسيس والمساهمة"],
+    stakeholders: ["شركاء النمو"],
     departments: ["التراخيص والتصاريح"],
     items: [
       {
@@ -371,8 +371,8 @@ export const growthPillar: Pillar = {
         value: 21,
         display: "21",
         unit: "count",
-        target: { value: 40, display: "40" },
-        reportedDeviation: "-47.50%",
+        target: { value: 20, display: "20" },
+        reportedDeviation: "5.00%",
         note: "علمًا بأن الصناديق الأهلية تحت الإجراء (11)",
         period: { kind: "period", label: "2026" },
         source: { slide: 9 },
@@ -578,7 +578,7 @@ export const enablementPillar: Pillar = {
       { lead: "تمكين الجهات المشرفة", rest: " من أداء دورها وتطوير أدوات الإشراف الفني." },
       { lead: "تطوير خدمات ومنتجات ونماذج أعمال", rest: " تدعم استدامة المنظمات." },
     ],
-    stakeholders: ["المتعاملون مع المركز", "الجهات الحكومية"],
+    stakeholders: ["شركاء التجربة", "شركاء التمكين"],
     departments: ["تمكين القطاع غير الربحي والخاص", "تمكين الوحدات الإشرافية"],
     items: [
       {
@@ -875,7 +875,7 @@ export const satisfactionPillar: Pillar = {
       { lead: "تطوير الخدمات وقنواتها", rest: " بناءً على نتائج قياس الرضا وملاحظات المتعاملين." },
       { lead: "متابعة معالجة الشكاوى والاستفسارات", rest: " وإغلاق تذاكرها ضمن المدد المعتمدة." },
     ],
-    stakeholders: ["الجهات الحكومية", "المهتمون بالتأسيس والمساهمة", "المتعاملون مع المركز"],
+    stakeholders: ["شركاء التمكين", "شركاء النمو", "شركاء التجربة"],
     departments: ["تجربة المتعاملين", "تمكين الوحدات الإشرافية"],
     items: [
       {

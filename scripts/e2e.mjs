@@ -100,9 +100,9 @@ const frontTitle = (page) => page.locator('#growth-stories .scard[data-front="tr
     const r = (s) => document.querySelector(s)?.getBoundingClientRect();
     const [lead, map, pie, cats] = [r(".gsnap__lead"), r(".gmap"), r(".pie"), r(".catcards")];
     const sec = r("#growth-snapshot");
-    return { row: pie.right < map.left + 4 && cats.right < pie.left + 4 && Math.abs(pie.top - map.top) < 4 && Math.abs(cats.top - map.top) < 4, level: Math.abs(pie.bottom - map.bottom) < 4 && Math.abs(cats.bottom - map.bottom) < 4, below: map.top > lead.bottom, fits: sec.height <= innerHeight - 64 + 40, heroInMap: !!document.querySelector(".gmap .gsnap__hero") };
+    return { row: map.right < pie.left + 4 && cats.right < map.left + 4 && Math.abs(pie.top - map.top) < 4 && Math.abs(cats.top - map.top) < 4, level: Math.abs(pie.bottom - map.bottom) < 4 && Math.abs(cats.bottom - map.bottom) < 4, below: pie.top > lead.bottom, fits: sec.height <= innerHeight - 64 + 40, heroInMap: !!document.querySelector(".gmap .gsnap__hero") };
   });
-  check("عرض الشريحة: النص ثم الخريطة والدائرة والتصنيفات متجاورة ومتساوية الارتفاع داخل الشاشة", lay.row && lay.level && lay.below && lay.fits && lay.heroInMap, JSON.stringify(lay));
+  check("عرض الشريحة: النص ثم نوع المنظمة والمنطقة والتصنيف متجاورة ومتساوية الارتفاع داخل الشاشة", lay.row && lay.level && lay.below && lay.fits && lay.heroInMap, JSON.stringify(lay));
 
   // الخريطة
   await scrollTo(page, ".gmap");
