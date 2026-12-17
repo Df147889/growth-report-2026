@@ -5209,3 +5209,6 @@ a.sarrows__btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
 /* بطاقات الشركاء الثلاث بارتفاع واحد (يتسع لأطول تعريف) */
 @media (min-width:760px){.dmap .dmap__aud{min-height:7.6rem;align-content:start}}
 @media (min-width:760px) and (max-width:1099px){.dmap .dmap__aud{min-height:8.8rem}}
+/* مسافة أكبر بين بطاقات الشركاء وملاحظة التمرير حتى لا تختفي خلفها */
+@media (min-width:760px){.dmap{margin-block-end:84px}}
+@media (min-width:1100px) and (min-height:620px){.dmap{margin-block-end:76px}}

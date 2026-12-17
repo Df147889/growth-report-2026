@@ -2,7 +2,7 @@
 
 import { asset } from "@/lib/asset";
 import { AnimatePresence, motion } from "motion/react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { about, departments } from "@/content/report";
 import { audienceIcons, departmentIcons } from "../Icons";
 import { Reveal } from "../motion";
@@ -67,6 +67,25 @@ export function DepartmentsHub() {
   // المركز يعرض الإدارة المختارة؛ تعريف الفئة المخدومة يظهر في بطاقة فوقها
   const focus = dep ? { id: dep.id, name: dep.name, text: dep.role } : null;
 
+  // بطاقات الشركاء تمتد أسفل المخطط: تُقاس حافتها السفلية وتُترك مسافة بقدرها، فلا تختفي الملاحظة تحتها
+  const mapRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    const fit = () => {
+      map.style.removeProperty("margin-block-end");
+      if (getComputedStyle(map.querySelector(".dmap__aud") ?? map).position !== "absolute") return;
+      const bottom = Math.max(...Array.from(map.querySelectorAll<HTMLElement>(".dmap__aud")).map((a) => a.getBoundingClientRect().bottom));
+      const over = bottom - map.getBoundingClientRect().bottom;
+      if (over > 0) map.style.marginBlockEnd = `${Math.ceil(over + 8)}px`;
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(map);
+    map.querySelectorAll(".dmap__aud").forEach((a) => ro.observe(a));
+    return () => ro.disconnect();
+  }, []);
+
   return (
     <div className="scene scene--dark hub-scene sector">
       <div className="container sector__grid">
@@ -85,7 +104,7 @@ export function DepartmentsHub() {
           <h3 id="departments-title" className="sector__viz-title">
             {about.departmentsHeading}
           </h3>
-          <div className={`dmap ${dep ? "has-active" : ""} ${aud ? "has-aud" : ""}`}
+          <div ref={mapRef} className={`dmap ${dep ? "has-active" : ""} ${aud ? "has-aud" : ""}`}
             onMouseLeave={() => {
               setActive(null);
               setAud(null);
