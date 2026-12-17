@@ -105,8 +105,8 @@ const items: MediaItem[] = [
   },
   {
     id: "story-fund-models",
-    src: "/images/final/stories/fund-models.webp",
-    alt: "خدمة تأسيس الصناديق الأهلية على منصة نوى",
+    src: "/images/final/stories/fund-models-booklets.webp",
+    alt: "أدلة النماذج الثلاثة: صندوق حي، وصندوق قرية، وصندوق جهة حكومية",
     fit: "contain", // صورة المنجز من ملف «قصص النجاح وصورها»: تُعرض كاملة دون قص
     ratio: "4 / 3",
     slot: "صورة منجز — تُعرض كاملة داخل الإطار",

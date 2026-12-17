@@ -5142,3 +5142,6 @@ a.sarrows__btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
 /* أيقونة السيدات (حجاب): بحجم أيقونة الشخص وقاعدتها عند حافة الدائرة */
 .scard__avatar svg.scard__woman{width:58px;height:58px;margin-block-start:22px}
 .scard__people-list--many .scard__avatar svg.scard__woman{width:47px;height:47px;margin-block-start:18px}
+
+/* بطاقات قصص النجاح بارتفاع واحد في الركائز الثلاث (يُحسب من أطول بطاقة) */
+.stack__deck .scard{height:var(--scard-h,auto);box-sizing:border-box}

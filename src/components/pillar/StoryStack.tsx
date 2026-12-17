@@ -64,10 +64,18 @@ export function StoryStack({
   useEffect(() => {
     const deck = deckRef.current;
     if (!deck) return;
+    // كل البطاقات في الركائز الثلاث بارتفاع واحد = أطول بطاقة (يُقاس الارتفاع الطبيعي أولًا ثم يُثبّت)
     const measure = () => {
-      const h = Math.max(...Array.from(deck.querySelectorAll<HTMLElement>(".scard")).map((c) => c.offsetHeight));
-      deck.style.setProperty("--stack-h", `${h}px`);
-      deck.closest<HTMLElement>(".stories__layout")?.style.setProperty("--stories-h", `${h}px`);
+      const root = document.documentElement;
+      root.style.removeProperty("--scard-h");
+      const cards = Array.from(document.querySelectorAll<HTMLElement>(".stack__deck .scard"));
+      const h = Math.max(0, ...cards.map((c) => c.offsetHeight));
+      if (!h) return;
+      root.style.setProperty("--scard-h", `${h}px`);
+      document.querySelectorAll<HTMLElement>(".stack__deck").forEach((d) => {
+        d.style.setProperty("--stack-h", `${h}px`);
+        d.closest<HTMLElement>(".stories__layout")?.style.setProperty("--stories-h", `${h}px`);
+      });
     };
     measure();
     const ro = new ResizeObserver(measure);
