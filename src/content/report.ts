@@ -332,12 +332,11 @@ export const growthPillar: Pillar = {
       {
         id: "gdp-share",
         label: "نسبة مساهمة القطاع غير الربحي في الناتج المحلي الإجمالي",
-        value: 0,
-        display: "00",
+        value: 1.86,
+        display: "1.86%",
         unit: "percent",
-        // المحقق ونسبة الاختلاف «00» حتى يُستكمل الرقم
-        target: { value: 2, display: "2%" },
-        deviationDisplay: { text: "00%", dir: "up" },
+        target: { value: 1.56, display: "1.56%" },
+        reportedDeviation: "19.23%", // (1.86 − 1.56) ÷ 1.56
         period: { kind: "period", label: "2026" },
         source: { slide: 9 },
       },
