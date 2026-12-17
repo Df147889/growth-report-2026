@@ -86,6 +86,22 @@ const items: MediaItem[] = [
     slot: "بطاقة الركيزة في فاصل الركائز — 1200×1200 بكسل",
   },
   {
+    id: "story-noa-special-registration",
+    src: "/images/final/stories/energy-institute-cert.webp",
+    alt: "شهادة ترخيص مؤسسة معهد الطاقة",
+    fit: "contain",
+    ratio: "4 / 3",
+    slot: "صورة منجز — تُعرض كاملة داخل الإطار",
+  },
+  {
+    id: "story-journalists-authority",
+    src: "/images/final/stories/journalists-authority-cert.webp",
+    alt: "شهادة تسجيل هيئة الصحفيين السعوديين",
+    fit: "contain",
+    ratio: "4 / 3",
+    slot: "صورة منجز — تُعرض كاملة داخل الإطار",
+  },
+  {
     id: "story-gates-office",
     src: "/images/final/story-gates-office.png",
     alt: "شهادة تسجيل مكتب مؤسسة غيتس الإقليمي في الرياض",
