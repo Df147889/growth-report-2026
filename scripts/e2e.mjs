@@ -83,7 +83,7 @@ const frontTitle = (page) => page.locator('#growth-stories .scard[data-front="tr
   await page.locator('.rail a[href="#growth"]').click();
   await page.waitForTimeout(1500);
   const growthTop = await page.evaluate(() => document.querySelector("#growth").getBoundingClientRect().top);
-  check("الفهرس ينقل إلى فصل «النمو والتوسع»", growthTop >= -5 && growthTop < 140, `top=${growthTop}`);
+  check("الفهرس ينقل إلى فصل «نموّ موجّه»", growthTop >= -5 && growthTop < 140, `top=${growthTop}`);
   const subs = await page.locator(".rail .toc__sublink").count();
   check("الفهرس يعرض أقسام الفصل الفرعية", subs === 3, `subs=${subs}`);
   const bar = await page.evaluate(() => { const r = document.querySelector(".rail").getBoundingClientRect(); const m = document.querySelector("main") || document.body; return { top: r.top, h: r.height, mid: Math.abs((r.left + r.right) / 2 - innerWidth / 2), pad: parseFloat(getComputedStyle(document.querySelector(".folders") || m).paddingInlineStart) }; });

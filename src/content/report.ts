@@ -32,15 +32,9 @@ export const about = {
   departmentsHeading: "إدارات القطاع",
   audienceHeading: "لمن نصنع القيمة؟",
   audiences: [
-    { id: "gov", name: "الجهات الحكومية", detail: "الوكالات والإدارات المعنية بالقطاع غير الربحي في الجهات الحكومية.", icon: "bank" },
-    {
-      id: "interested",
-      name: "المهتمون بالتأسيس والمساهمة",
-      detail:
-        "الأفراد والجهات الاعتبارية من القطاعين الحكومي والخاص التي يسعى المركز إلى استقطابها وتحفيزها للتأسيس والمساهمة في تنمية القطاع غير الربحي.",
-      icon: "team",
-    },
-    { id: "clients", name: "المتعاملون مع المركز", detail: "مختلف فئات الأفراد والجهات المستفيدة من خدمات المركز ومنتجاته.", icon: "handshake" },
+    { id: "gov", name: "شركاء التمكين", detail: "الجهات الحكومية", icon: "bank" },
+    { id: "interested", name: "شركاء النمو", detail: "المؤسسون المحتملون", icon: "team" },
+    { id: "clients", name: "شركاء التجربة", detail: "المتعاملون مع المركز", icon: "handshake" },
   ] as const,
   source: { slide: 3 },
 };
@@ -211,7 +205,7 @@ export const laterComparisons: Record<string, YearComparison[]> = {
 export const growthPillar: Pillar = {
   id: "growth",
   number: "01",
-  name: "النمو والتوسع",
+  name: "نموّ موجّه",
   question: "كيف وسّع قطاع النمو قاعدة المنظمات غير الربحية؟",
   definition:
     "نوسّع حضور المنظمات غير الربحية بتوجيه تأسيسها نحو المناطق والتخصصات ذات الأولوية، لتصل الخدمات إلى المجتمعات التي تحتاج إليها.",

@@ -14,7 +14,7 @@ export const navItems: NavItem[] = [
   { id: "pillars", label: "ركائز قطاع النمو", icon: "layers" },
   {
     id: "growth",
-    label: "النمو والتوسع",
+    label: "نموّ موجّه",
     icon: "growth",
     children: [
       { id: "growth-snapshot", label: "المشهد العام", icon: "map" },
