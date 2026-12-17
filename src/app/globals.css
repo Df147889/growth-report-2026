@@ -5153,3 +5153,8 @@ a.sarrows__btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
 
 /* رايات المجالات ذات الأولوية بالذهبي في كل التقرير (نفس لون النجمة السابقة) */
 .catcard__flag,.catcard.is-key .catcard__flag,.catcards__legend .catcard__flag--key{color:#F2B01E}
+
+/* قائمة نقطية بعد نص القصة (مثل أسماء الصناديق) */
+.scard__list{list-style:disc;margin:8px 0 0;padding-inline-start:1.2em;display:grid;gap:4px;font-size:var(--step--1);line-height:1.7;color:var(--navy);font-weight:600}
+.scard__list li{display:list-item;list-style:disc}
+.scard__list li::marker{color:var(--blue)}

@@ -22,6 +22,7 @@ export type Card = {
   whatWasDone: string;
   result: string;
   emphasis?: string;
+  list?: string[];
   media?: string;
   figure?: string;
   contributors?: string[];
@@ -225,6 +226,13 @@ export function StoryCardBody({ s, priority = false }: { s: Card; priority?: boo
             <strong className="scard__impact">{s.result}</strong>
           )}
         </p>
+        {s.list?.length ? (
+          <ul className="scard__list">
+            {s.list.map((x) => (
+              <li key={x}>{x}</li>
+            ))}
+          </ul>
+        ) : null}
       </div>
       {s.contributors?.length ? (
         <div className="scard__people">

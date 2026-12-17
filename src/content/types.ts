@@ -79,6 +79,8 @@ export interface Story {
   result: string;
   /** جزء من النتيجة يظهر بخط عريض وحده (وبقية النتيجة بخط عادي). */
   emphasis?: string;
+  /** قائمة نقطية تظهر بعد النص (مثل أسماء الصناديق). */
+  list?: string[];
   department?: string;
   /** المساهمون في هذا النجاح (أسماء مؤقتة حتى تصل الأسماء الفعلية). */
   contributors?: string[];
@@ -98,6 +100,8 @@ export interface Achievement {
   result: string;
   /** جزء من النتيجة يظهر بخط عريض وحده (وبقية النتيجة بخط عادي). */
   emphasis?: string;
+  /** قائمة نقطية تظهر بعد النص (مثل أسماء الصناديق). */
+  list?: string[];
   department?: string;
   /** المساهمون في هذا النجاح (أسماء مؤقتة حتى تصل الأسماء الفعلية). */
   contributors?: string[];
