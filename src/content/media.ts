@@ -128,9 +128,9 @@ const items: MediaItem[] = [
     slot: "صورة منجز — تُعرض كاملة داخل الإطار",
   },
   {
-    id: "story-sixty-foundations",
-    src: "/images/final/stories/sixty-foundations.webp",
-    alt: "صفحات من مخرجات مشروع 60 مؤسسة أهلية",
+    id: "story-development-needs",
+    src: "/images/final/stories/development-needs.webp",
+    alt: "لوحات رصد الاحتياجات التنموية حسب المنطقة",
     fit: "contain", // صورة المنجز من ملف «قصص النجاح وصورها»: تُعرض كاملة دون قص
     ratio: "4 / 3",
     slot: "صورة منجز — تُعرض كاملة داخل الإطار",
