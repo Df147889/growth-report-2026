@@ -181,7 +181,7 @@ export const laterComparisons: Record<string, YearComparison[]> = {
     {
       id: "services-developed",
       label: "عدد الخدمات والمنتجات ونماذج الأعمال المطوّرة",
-      current: { year: "2026", value: 8, display: "8" },
+      current: { year: "2026", value: 9, display: "9" },
       previous: { year: "2025", value: 7, display: "7" },
       unit: "count",
       period: { kind: "period", label: "خلال العام" },
@@ -587,9 +587,12 @@ export const enablementPillar: Pillar = {
     intro:
       "يعمل قطاع النمو من خلال ركيزة التمكين الفاعل على تعزيز قدرات المنظمات غير الربحية والجهات المشرفة عليها عبر:",
     bullets: [
-      { lead: "تطوير قدرات المنظمات", rest: " على تنفيذ برامجها، وتيسير إصدار التصاريح لها." },
       { lead: "تمكين الجهات المشرفة", rest: " من أداء دورها وتطوير أدوات الإشراف الفني." },
-      { lead: "تطوير خدمات ومنتجات ونماذج أعمال", rest: " تدعم استدامة المنظمات." },
+      { lead: "تمكين المنظمات من التنفيذ", rest: ": دعمها في إطلاق برامجها بكفاءة عبر إجراءات تصريح أوضح وأسرع." },
+      {
+        lead: "تطوير خدمات ومنتجات ونماذج أعمال تدعم استدامة المنظمات",
+        rest: ": عبر تطوير خدمات ومنتجات ونماذج أعمال تعزز الاعتماد الذاتي للمنظمات واستمراريتها.",
+      },
     ],
     stakeholders: ["شركاء التجربة", "شركاء التمكين"],
     departments: ["تمكين القطاع غير الربحي والخاص", "تمكين الوحدات الإشرافية"],
@@ -609,11 +612,11 @@ export const enablementPillar: Pillar = {
       {
         id: "services-developed",
         label: "إجمالي عدد الخدمات والمنتجات ونماذج الأعمال التي تم تطويرها",
-        value: 8,
-        display: "8",
+        value: 9,
+        display: "9",
         unit: "count",
         target: { value: 8, display: "8" },
-        deviationDisplay: { text: "00%", dir: "same" },
+        reportedDeviation: "12.50%",
         period: { kind: "period", label: "2026" },
         source: { slide: 14 },
       },
