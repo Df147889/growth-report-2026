@@ -5138,3 +5138,7 @@ a.sarrows__btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .catcard__flag{position:absolute;top:8px;inset-inline-end:8px;width:15px;height:15px;color:var(--blue);z-index:1}
 .catcards__legend .catcard__flag--key{position:static;display:inline-block;vertical-align:-2px;margin-inline-end:4px}
 .catcard.is-key .catcard__flag{color:#fff}
+
+/* أيقونة السيدات (حجاب): بحجم أيقونة الشخص وقاعدتها عند حافة الدائرة */
+.scard__avatar svg.scard__woman{width:58px;height:58px;margin-block-start:22px}
+.scard__people-list--many .scard__avatar svg.scard__woman{width:47px;height:47px;margin-block-start:18px}
