@@ -877,12 +877,11 @@ export const satisfactionPillar: Pillar = {
       {
         id: "beneficiary-satisfaction",
         label: "رضا المستفيدين من خدمات المنظمات غير الربحية",
-        value: 0,
-        display: "00%",
+        value: 90,
+        display: "90%",
         unit: "percent",
         target: { value: 85, display: "85%" },
-        // المحقق ونسبة الاختلاف كما وردت في التقرير «00» حتى تُستكمل
-        deviationDisplay: { text: "00%", dir: "up" },
+        reportedDeviation: "5.88%",
         period: { kind: "period", label: "2026" },
         source: { slide: 19 },
       },
