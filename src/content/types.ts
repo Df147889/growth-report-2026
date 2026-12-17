@@ -77,6 +77,8 @@ export interface Story {
   title: string;
   whatWasDone: string;
   result: string;
+  /** جزء من النتيجة يظهر بخط عريض وحده (وبقية النتيجة بخط عادي). */
+  emphasis?: string;
   department?: string;
   /** المساهمون في هذا النجاح (أسماء مؤقتة حتى تصل الأسماء الفعلية). */
   contributors?: string[];
@@ -94,6 +96,8 @@ export interface Achievement {
   title: string;
   whatWasDone: string;
   result: string;
+  /** جزء من النتيجة يظهر بخط عريض وحده (وبقية النتيجة بخط عادي). */
+  emphasis?: string;
   department?: string;
   /** المساهمون في هذا النجاح (أسماء مؤقتة حتى تصل الأسماء الفعلية). */
   contributors?: string[];

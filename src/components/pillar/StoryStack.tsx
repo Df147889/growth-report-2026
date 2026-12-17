@@ -21,6 +21,7 @@ export type Card = {
   title: string;
   whatWasDone: string;
   result: string;
+  emphasis?: string;
   media?: string;
   figure?: string;
   contributors?: string[];
@@ -201,11 +202,20 @@ export function StoryCardBody({ s, priority = false }: { s: Card; priority?: boo
         {s.kickerSuffix ? <small> {s.kickerSuffix}</small> : null}
       </p>
       <h3 className="scard__title">{s.title}</h3>
-      {/* ما الذي تم والنتيجة في نص واحد بعنوان «الأثر»، والنتيجة بارزة */}
+      {/* ما الذي تم والنتيجة في نص واحد، والنتيجة بارزة */}
       <div className="scard__block scard__block--impact">
-        <h4 className="scard__h">الأثر</h4>
         <p className="scard__p">
-          {s.whatWasDone} <strong className="scard__impact">{s.result}</strong>
+          {s.whatWasDone ? <>{s.whatWasDone} </> : null}
+          {s.emphasis && s.result.includes(s.emphasis) ? (
+            // النتيجة بخط عادي، والجزء المهم منها فقط بخط عريض
+            <>
+              {s.result.slice(0, s.result.indexOf(s.emphasis))}
+              <strong className="scard__impact">{s.emphasis}</strong>
+              {s.result.slice(s.result.indexOf(s.emphasis) + s.emphasis.length)}
+            </>
+          ) : (
+            <strong className="scard__impact">{s.result}</strong>
+          )}
         </p>
       </div>
       {s.contributors?.length ? (
