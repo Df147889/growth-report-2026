@@ -121,7 +121,6 @@ function buildPages(): PageDef[] {
             {cover.title}
             <span className="cover__year num">{cover.year}</span>
           </h1>
-          <p className="cover__org">{cover.org}</p>
         </div>
       </div>
     ),

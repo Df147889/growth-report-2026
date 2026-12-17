@@ -9,7 +9,7 @@ export interface NavItem {
 }
 
 export const navItems: NavItem[] = [
-  { id: "cover", label: "الغلاف", icon: "home" },
+  { id: "cover", label: "الرئيسية", icon: "home" },
   { id: "about", label: "قطاع النمو", icon: "sector" },
   { id: "pillars", label: "ركائز قطاع النمو", icon: "layers" },
   {
