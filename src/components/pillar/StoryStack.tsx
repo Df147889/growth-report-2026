@@ -140,7 +140,7 @@ export function StoryStack({
               <li key={s.id}>
                 <button type="button" aria-current={i === index} onClick={() => go(i)}>
                   <span className="stories__idx num">{String(i + 1).padStart(2, "0")}</span>
-                  <span className="stories__idx-title">{s.title}</span>
+                  <span className="stories__idx-title">{s.kicker}</span>
                   <span className="stories__idx-bar" aria-hidden="true" />
                 </button>
               </li>
@@ -161,7 +161,7 @@ export function StoryStack({
                         aria-hidden={!front}
                         inert={!front}
                         aria-roledescription="بطاقة"
-                        aria-label={`${index + depth + 1} من ${n}: ${s.title}`}
+                        aria-label={`${index + depth + 1} من ${n}: ${s.kicker}`}
                         custom={dir}
                         style={{ zIndex: 10 - depth }}
                         initial={reduce ? false : { opacity: 0, x: -60, scale: 0.92 }}
@@ -206,13 +206,14 @@ export function StoryCardBody({ s, priority = false }: { s: Card; priority?: boo
   return (
     <>
     <div className="scard__text">
-      <p className="scard__kicker">
+      {/* العنوان الرئيسي وحده (هو نفسه في القائمة الجانبية)، دون عنوان فرعي */}
+      <h3 className="scard__kicker">
         {s.kicker}
         {s.kickerSuffix ? <small> {s.kickerSuffix}</small> : null}
-      </p>
-      <h3 className="scard__title">{s.title}</h3>
-      {/* ما الذي تم والنتيجة في نص واحد، والنتيجة بارزة */}
+      </h3>
+      {/* المنجز: ما الذي تم والنتيجة في نص واحد، والنتيجة بارزة */}
       <div className="scard__block scard__block--impact">
+        <h4 className="scard__h">المنجز</h4>
         <p className="scard__p">
           {s.whatWasDone ? <>{s.whatWasDone} </> : null}
           {s.emphasis && s.result.includes(s.emphasis) ? (

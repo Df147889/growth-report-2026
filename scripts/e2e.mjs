@@ -35,7 +35,7 @@ async function scrollTo(page, sel) {
   await page.waitForTimeout(1000);
 }
 
-const frontTitle = (page) => page.locator('#growth-stories .scard[data-front="true"] .scard__title').textContent();
+const frontTitle = (page) => page.locator('#growth-stories .scard[data-front="true"] .scard__kicker').textContent();
 
 /* ─────────── سطح المكتب ─────────── */
 {
@@ -192,11 +192,11 @@ const frontTitle = (page) => page.locator('#growth-stories .scard[data-front="tr
   const total = (await page.locator("#growth-stories .stories__counter").innerText()).split("/")[1].trim();
   for (let k = 0; k < Number(total) - 1; k++) { await page.locator("#growth-stories").getByRole("button", { name: "القصة التالية" }).click(); await page.waitForTimeout(450); }
   const last = await page.locator('#growth-stories .scard[data-front="true"]').innerText();
-  check("منجزات الركيزة بالترتيب المعتمد", total === "10" && last.includes("تطوير نموذج تشاركي لرصد الاحتياجات التنموية") && (await page.locator("#growth-achievements").count()) === 0, total);
+  check("منجزات الركيزة بالترتيب المعتمد", total === "08" && last.includes("تأسيس 12 جمعية شبابية") && (await page.locator("#growth-achievements").count()) === 0, total);
   await page.screenshot({ path: `${SHOTS}/d-10-achievement-card.png` });
 
   // الركيزتان الثانية والثالثة: المؤشرات وقصص النجاح بطريقة الركيزة الأولى، بلا «مشهد عام» حتى تصل بياناته
-  for (const [id, kpis, cards, lastTitle, subs] of [["enablement", 4, "13", "معالجة معاملات الديوان الملكي", 3], ["satisfaction", 4, "06", "تحليل الطلبات الإلكترونية المرفوضة", 3]]) {
+  for (const [id, kpis, cards, lastTitle, subs] of [["enablement", 4, "13", "310 معاملات واردة من الديوان الملكي", 3], ["satisfaction", 4, "06", "533 ألف طلب إلكتروني مرفوض", 3]]) {
     await page.locator(`.rail a[href="#${id}"]`).click();
     await page.waitForTimeout(1600);
     const top = await page.evaluate((i) => document.getElementById(i).getBoundingClientRect().top, id);
@@ -222,7 +222,7 @@ const frontTitle = (page) => page.locator('#growth-stories .scard[data-front="tr
   const look = await page.evaluate(() => ["growth", "enablement", "satisfaction"].map((id) => {
     const sec = document.getElementById(id + "-stories");
     const st = (sel) => { const el = sec.querySelector(sel); if (!el) return "none"; const c = getComputedStyle(el); return [c.color, c.backgroundColor, c.fontSize, c.fontWeight, c.opacity].join(","); };
-    return [".shead__title", ".shead__main .kicker", ".stories__counter", ".stories__idx-title", ".stories__idx", ".scard", ".scard__media", ".scard__kicker", ".scard__title", ".stack__hint"].map(st).join(" | ");
+    return [".shead__title", ".shead__main .kicker", ".stories__counter", ".stories__idx-title", ".stories__idx", ".scard", ".scard__media", ".scard__kicker", ".stack__hint"].map(st).join(" | ");
   }));
   check("قسم قصص النجاح متطابق الشكل في الركائز الثلاث (عدا لون الخلفية)", look[0] === look[1] && look[1] === look[2] && !look[0].includes("none"), look.join("\n   "));
   await noHorizontalScroll(page, "سطح المكتب");
