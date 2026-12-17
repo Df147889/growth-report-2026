@@ -14,16 +14,19 @@ const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 export function FixedStage() {
   const frame = useRef<HTMLIFrameElement>(null);
   const [scale, setScale] = useState(0);
-  // الجوال بالطول: التقرير بعرض الشاشة كاملًا (تصميمه المتجاوب) بدل تصغير الصفحة الثابتة
-  const [mobile, setMobile] = useState(false);
+  // الشاشة الطولية (الجوال): نفس الصفحة بعرض الشاشة، وتظهر الأقسام التي فوق وتحت كأنه PDF طويل.
+  // stageH = ارتفاع الإطار بوحدات الصفحة (أكبر من 810 في الجوال)
+  const [stageH, setStageH] = useState(H);
   // رابط قسم معيّن (#...) يُمرَّر إلى التقرير داخل الإطار
   const [src, setSrc] = useState<string>();
   useEffect(() => setSrc(`${BASE}/report/?v=${process.env.NEXT_PUBLIC_BUILD_ID ?? ""}${window.location.hash}`), []);
 
   useEffect(() => {
     const fit = () => {
-      setScale(Math.min(window.innerWidth / W, window.innerHeight / H));
-      setMobile(window.innerWidth < 760 && window.innerHeight > window.innerWidth);
+      const tall = window.innerHeight > window.innerWidth;
+      const s = tall ? window.innerWidth / W : Math.min(window.innerWidth / W, window.innerHeight / H);
+      setScale(s);
+      setStageH(tall ? Math.max(H, Math.round(window.innerHeight / s)) : H);
     };
     fit();
     window.addEventListener("resize", fit);
@@ -52,6 +55,8 @@ export function FixedStage() {
       st.textContent = "html,body{scrollbar-width:none;-ms-overflow-style:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}";
       doc.head.appendChild(st);
     }
+    // المقاسات المرتبطة بارتفاع الشاشة تُحسب دائمًا على ارتفاع الصفحة (810)، حتى لو كان الإطار أطول في الجوال
+    doc?.documentElement.style.setProperty("--vh", `${H / 100}px`);
     win?.focus();
   };
 
@@ -66,19 +71,19 @@ export function FixedStage() {
         placeItems: "center",
       }}
     >
-      <div style={mobile ? { position: "absolute", inset: 0 } : { width: W * scale, height: H * scale, position: "relative", visibility: scale ? "visible" : "hidden" }}>
+      <div style={{ width: W * scale, height: stageH * scale, position: "relative", visibility: scale ? "visible" : "hidden" }}>
         {src ? (
         <iframe
           ref={frame}
           src={src}
           title="التقرير السنوي لقطاع النمو 2026"
           onLoad={onLoad}
-          style={mobile ? { position: "absolute", inset: 0, width: "100%", height: "100%", border: 0, background: "#fff" } : {
+          style={{
             position: "absolute",
             top: 0,
             right: 0,
             width: W,
-            height: H,
+            height: stageH,
             border: 0,
             transform: `scale(${scale})`,
             transformOrigin: "top right",

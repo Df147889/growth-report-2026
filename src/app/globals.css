@@ -955,14 +955,14 @@ a:hover > .arrow-btn {
 /* ───────────── الغلاف ───────────── */
 .cover {
   position: relative;
-  min-height: 100svh;
+  min-height: calc(100*var(--vh,1svh));
   display: grid;
   align-items: end;
   overflow: hidden;
   color: #fff;
   background: var(--teal);
   padding: var(--gutter);
-  padding-block: clamp(120px, 16vh, 180px) clamp(32px, 6vh, 64px);
+  padding-block: clamp(120px, calc(16*var(--vh,1vh)), 180px) clamp(32px, calc(6*var(--vh,1vh)), 64px);
 }
 .cover__media {
   position: absolute;
@@ -990,7 +990,7 @@ a:hover > .arrow-btn {
 }
 .cover__top {
   position: absolute;
-  top: clamp(20px, 4vh, 36px);
+  top: clamp(20px, calc(4*var(--vh,1vh)), 36px);
   inset-inline: var(--gutter);
   display: flex;
   justify-content: space-between;
@@ -1500,7 +1500,7 @@ a:hover > .arrow-btn {
 @media (min-width: 900px) {
   .prail {
     display: flex;
-    height: clamp(480px, 64vh, 580px);
+    height: clamp(480px, calc(64*var(--vh,1vh)), 580px);
   }
   .prail__item {
     flex: 1 1 0;
@@ -1629,7 +1629,7 @@ a.ptile:hover {
 @media (min-width: 960px) {
   .opener__grid {
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-    min-height: min(82vh, 780px);
+    min-height: min(calc(82*var(--vh,1vh)), 780px);
     gap: var(--s-8);
   }
 }
@@ -1729,7 +1729,7 @@ a.ptile:hover {
 .opener__media .media {
   border-radius: 320px 320px var(--r-l) var(--r-l);
   aspect-ratio: 4 / 5;
-  max-height: 78vh;
+  max-height: calc(78*var(--vh,1vh));
   width: 100%;
 }
 .opener__lines {
@@ -1790,7 +1790,7 @@ a.ptile:hover {
   .mapx__stage-col {
     order: 2;
     position: sticky;
-    top: max(var(--s-5), calc(50vh - 340px));
+    top: max(var(--s-5), calc(calc(50*var(--vh,1vh)) - 340px));
   }
 }
 .mapx__stage-col {
@@ -1808,7 +1808,7 @@ a.ptile:hover {
 }
 @media (min-width: 1000px) {
   .mapx__svg {
-    max-height: min(66vh, 600px);
+    max-height: min(calc(66*var(--vh,1vh)), 600px);
   }
 }
 .mapx__svg--loading {
@@ -2178,8 +2178,8 @@ a.ptile:hover {
 }
 @media (min-width: 1000px) {
   .mapx__steps {
-    gap: 32vh;
-    padding-block: 6vh 10vh;
+    gap: calc(32*var(--vh,1vh));
+    padding-block: calc(6*var(--vh,1vh)) calc(10*var(--vh,1vh));
   }
 }
 @media (max-width: 999px) {
@@ -2811,7 +2811,7 @@ a.ptile:hover {
   padding: 0;
   margin: 0;
   width: 100vw;
-  height: 100dvh;
+  height: calc(100*var(--vh,1dvh));
   max-width: none;
   max-height: none;
   background: var(--navy);
@@ -2881,7 +2881,7 @@ a.ptile:hover {
 }
 @media (max-width: 999px) {
   .reader__body {
-    grid-template-rows: 34vh 1fr;
+    grid-template-rows: calc(34*var(--vh,1vh)) 1fr;
   }
 }
 .reader__media {
@@ -3491,7 +3491,7 @@ a.ptile:hover {
 @media (max-width:699px){.mk{padding:2px 5px 3px;border-radius:6px}.mk__count{font-size:.66rem}.mk__trend{font-size:.56rem;gap:2px}.mk__trend .tri{width:8px;height:5px}}
 
 /* الغلاف: العنوان في المنتصف */
-.cover{align-items:center;padding-block:clamp(120px,16vh,180px)}
+.cover{align-items:center;padding-block:clamp(120px,calc(16*var(--vh,1vh)),180px)}
 .cover__inner{grid-template-columns:minmax(0,1fr);justify-items:center}
 .cover__body{justify-items:center;text-align:center;margin-inline:auto}
 .cover__year{text-align:center}
@@ -3499,7 +3499,7 @@ a.ptile:hover {
 .cover__actions{justify-content:center}
 
 /* ───────────── التمهيد + إدارات القطاع (مشهد واحد) ───────────── */
-.sector{padding-block:clamp(56px,8vh,96px)}
+.sector{padding-block:clamp(56px,calc(8*var(--vh,1vh)),96px)}
 .sector__grid{display:grid;gap:var(--s-7);align-items:center}
 @media (min-width:1000px){.sector__grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:var(--s-7)}}
 .sector__text{display:grid;gap:var(--s-4);align-content:center}
@@ -3744,7 +3744,7 @@ html[dir="rtl"] .folder__tab{clip-path:none}
 .folder.is-open .folder__body{padding:8px 8px calc(8px + var(--overlap))}
 
 /* ───────────── افتتاحية الركيزة: مضغوطة بلا صورة، وأقسامها بطاقات أيقونات ───────────── */
-.opener{padding-block:clamp(36px,6vh,64px) clamp(28px,4vh,48px);min-height:0}
+.opener{padding-block:clamp(36px,calc(6*var(--vh,1vh)),64px) clamp(28px,calc(4*var(--vh,1vh)),48px);min-height:0}
 .opener__grid{grid-template-columns:minmax(0,1fr)!important;gap:0}
 .opener__text{display:grid;gap:var(--s-3);max-width:none}
 .opener__tag{display:flex;align-items:baseline;gap:var(--s-2)}
@@ -3769,8 +3769,8 @@ html[dir="rtl"] .folder__tab{clip-path:none}
 /* البطاقات داخل الملف تحتفظ بنصها الكحلي */
 .folder__content-inner :is(.icard,.ccard,.dist,.ach,.ibrief,.scard,.mtip){color:var(--navy)}
 /* أقسام أقصر داخل الملف حتى تظهر كاملة في الشاشة */
-.folder__content-inner .scene{padding-block:clamp(40px,6vh,72px)}
-.folder__content-inner .opener{padding-block:clamp(36px,6vh,64px) clamp(16px,2vh,24px)}
+.folder__content-inner .scene{padding-block:clamp(40px,calc(6*var(--vh,1vh)),72px)}
+.folder__content-inner .opener{padding-block:clamp(36px,calc(6*var(--vh,1vh)),64px) clamp(16px,calc(2*var(--vh,1vh)),24px)}
 .folder__tab::after{content:none}
 
 
@@ -3779,12 +3779,12 @@ html[dir="rtl"] .folder__tab{clip-path:none}
 .folder.is-open>.folder__tab{position:relative!important;top:auto!important}
 
 /* ───────────── فاصل الركائز: تعريف بعرض الشاشة، وقسم يظهر كاملًا في الشاشة ───────────── */
-.pillars{padding-block:clamp(40px,7vh,80px)}
+.pillars{padding-block:clamp(40px,calc(7*var(--vh,1vh)),80px)}
 .pillars .shead__main{max-width:none}
 .pillars .shead__title{font-size:var(--step-3)}
 .pillars .shead__lead{max-width:none;font-size:var(--step-0)}
 @media (min-width:900px){
-  .prail{height:clamp(300px,calc(100svh - 420px),460px)}
+  .prail{height:clamp(300px,calc(calc(100*var(--vh,1svh)) - 420px),460px)}
   .ptile__text{padding:var(--s-5)}
   .ptile__def,.prail__item:not(.is-active) .ptile__def{line-height:1.75}
 }
@@ -3793,7 +3793,7 @@ html[dir="rtl"] .folder__tab{clip-path:none}
   .prail{gap:var(--s-2)}
   .ptile{min-height:0;height:auto;transition:min-height .5s var(--ease-out)}
   .prail__item .ptile{min-height:92px}
-  .prail__item.is-active .ptile{min-height:clamp(230px,38svh,300px)}
+  .prail__item.is-active .ptile{min-height:clamp(230px,calc(38*var(--vh,1svh)),300px)}
   .ptile__text{position:absolute;padding:var(--s-4)}
   .prail__item:not(.is-active) .ptile__more{grid-template-rows:0fr}
   .prail__item:not(.is-active) .ptile__more-inner{opacity:0}
@@ -3806,7 +3806,7 @@ html[dir="rtl"] .folder__tab{clip-path:none}
   .pillars{padding-block:28px}
   .pillars .shead{margin-block-end:var(--s-4)}
   .pillars .shead__lead{font-size:.92rem;line-height:1.75}
-  .prail__item.is-active .ptile{min-height:clamp(210px,30svh,260px)}
+  .prail__item.is-active .ptile{min-height:clamp(210px,calc(30*var(--vh,1svh)),260px)}
   .prail__item .ptile{min-height:80px}
 }
 
@@ -3815,8 +3815,8 @@ html[dir="rtl"] .folder__tab{clip-path:none}
 .hub-scene>.container{margin-inline:auto}
 
 /* ═════════ نموّ موجّه: مقدمة ← رقم رئيسي ← رسوم بيانية (بطاقات بيضاء على لون الملف) ═════════ */
-.folder__content-inner .opener{padding-block:clamp(32px,5vh,56px) 0}
-.folder__content-inner .gsnap__scene{padding-block:var(--s-4) clamp(40px,6vh,72px)}
+.folder__content-inner .opener{padding-block:clamp(32px,calc(5*var(--vh,1vh)),56px) 0}
+.folder__content-inner .gsnap__scene{padding-block:var(--s-4) clamp(40px,calc(6*var(--vh,1vh)),72px)}
 .gsnap__inner{display:grid;gap:var(--s-5)}
 .gsnap__lead{display:grid;gap:var(--s-5);margin-block-end:var(--s-3)}
 .gsnap__intro{max-width:68ch;font-size:var(--step-0);line-height:1.9;color:var(--fc-soft,var(--ink-soft))}
@@ -3961,7 +3961,7 @@ html[dir="rtl"] .tchart__bar{border-radius:4px 0 0 4px}
 @media (max-width:699px){.ctip__box--media{width:168px}}
 
 /* ═════════ نموّ موجّه (2): الخريطة يسار العنوان، والرسمان متجاوران ═════════ */
-.folder__content-inner .gsnap__scene{padding-block:clamp(32px,5vh,56px) clamp(40px,6vh,72px)}
+.folder__content-inner .gsnap__scene{padding-block:clamp(32px,calc(5*var(--vh,1vh)),56px) clamp(40px,calc(6*var(--vh,1vh)),72px)}
 .gsnap__inner{gap:var(--s-6)}
 .gsnap__top{display:grid;gap:var(--s-6)}
 .gsnap__lead{gap:var(--s-3);margin:0;align-content:center}
@@ -4096,7 +4096,7 @@ html[dir="rtl"] .tchart__bar{border-radius:4px 0 0 4px}
   .ptile__def,.prail__item:not(.is-active) .ptile__def{width:auto;max-width:none}
 }
 @media (max-width:899px){
-  .prail__item.is-active .ptile,.prail__item .ptile{min-height:clamp(260px,40svh,320px)}
+  .prail__item.is-active .ptile,.prail__item .ptile{min-height:clamp(260px,calc(40*var(--vh,1svh)),320px)}
 }
 
 /* مركز مخطط الإدارات: الشعار كاملًا والنص في المنتصف */
@@ -4553,7 +4553,7 @@ a.sarrows__btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
 /* ───────────── عرض «شريحة»: المشهد العام والمؤشرات يملآن الشاشة دون تمرير داخلي (شاشات العرض) ───────────── */
 @media (min-width:1100px) and (min-height:620px){
   /* المشهد العام */
-  .gsnap__scene{height:calc(100svh - 64px);min-height:0;padding-block:18px 22px;box-sizing:border-box}
+  .gsnap__scene{height:calc(calc(100*var(--vh,1svh)) - 64px);min-height:0;padding-block:18px 22px;box-sizing:border-box}
   .gsnap__inner{height:100%;display:flex;flex-direction:column;gap:14px}
   .gsnap__top{flex:none;margin:0}
   .gsnap__lead{gap:4px}
@@ -4587,7 +4587,7 @@ a.sarrows__btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
   .gsnap__trio .catcard__name{font-size:.74rem;line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 
   /* المؤشرات */
-  .indicators{height:calc(100svh - 64px);padding-block:18px 22px!important;box-sizing:border-box}
+  .indicators{height:calc(calc(100*var(--vh,1svh)) - 64px);padding-block:18px 22px!important;box-sizing:border-box}
   .indicators>.container{height:100%;display:flex;flex-direction:column;gap:14px}
   .indicators .shead{flex:none;margin:0}
   .indicators .shead__title{font-size:var(--step-3)}
@@ -4663,8 +4663,8 @@ a.sarrows__btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
   .gsnap__pair.gsnap__trio{flex:none;grid-template-rows:auto;align-items:stretch}
   .gsnap__trio>*{height:auto}
   .gsnap__trio .gcard{height:auto}
-  .gmap>.gmap__stage{flex:none;height:clamp(300px,calc(100svh - 360px),500px)}
-  .gsnap__trio .pie__pair{flex:none;height:clamp(240px,calc(100svh - 440px),380px)}
+  .gmap>.gmap__stage{flex:none;height:clamp(300px,calc(calc(100*var(--vh,1svh)) - 360px),500px)}
+  .gsnap__trio .pie__pair{flex:none;height:clamp(240px,calc(calc(100*var(--vh,1svh)) - 440px),380px)}
   .gsnap__trio .catcards__list{flex:none;grid-auto-rows:auto}
   .gsnap__trio .catcard__hit{padding:10px 12px}
   .indicators{height:auto}
@@ -4680,8 +4680,8 @@ a.sarrows__btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
 @media (min-width:1100px) and (min-height:620px){
   .gsnap__trio>*{align-self:stretch;display:flex;flex-direction:column}
   .gsnap__trio>*>.gcard,.gsnap__trio>.gcard{flex:1}
-  .gmap>.gmap__stage{height:clamp(300px,calc(100svh - 470px),470px)}
-  .gsnap__trio .pie__pair{flex:1;height:auto;min-height:clamp(240px,calc(100svh - 470px),380px)}
+  .gmap>.gmap__stage{height:clamp(300px,calc(calc(100*var(--vh,1svh)) - 470px),470px)}
+  .gsnap__trio .pie__pair{flex:1;height:auto;min-height:clamp(240px,calc(calc(100*var(--vh,1svh)) - 470px),380px)}
 }
 /* المؤشرات: المربع اليمين بنفس ارتفاع بوكسات المؤشرات، والمفاتيح تحتها */
 @media (min-width:1100px) and (min-height:620px){
@@ -4795,7 +4795,7 @@ a.sarrows__btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
 @media (min-width:1100px) and (min-height:620px){
   .gsnap__trio .pie__legend{display:grid;grid-template-columns:repeat(2,max-content);justify-content:center;gap:8px 24px}
   .gsnap__trio .pie__plot{justify-content:center;gap:14px}
-  .gsnap__trio .pie__pair{flex:0 0 auto;min-height:0;height:clamp(230px,calc(100svh - 500px),380px)}
+  .gsnap__trio .pie__pair{flex:0 0 auto;min-height:0;height:clamp(230px,calc(calc(100*var(--vh,1svh)) - 500px),380px)}
 }
 /* الغلاف: مسافة بين العنوان والسنة حتى لا تزاحم السنةُ حروفَ «التقرير السنوي» النازلة */
 .cover__year{margin-top:.18em}
@@ -4971,7 +4971,7 @@ a.sarrows__btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
 /* قائمة القصص الجانبية: ارتفاع ثابت يتمرر داخليًا مهما زاد عدد المنجزات، ومحاذاة مع أعلى البطاقة */
 @media (min-width:1000px){
   .stories__layout{align-items:start}
-  .stories__index{position:relative;max-height:min(var(--stories-h,560px),68vh);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent;padding-inline-end:4px;align-content:start}
+  .stories__index{position:relative;max-height:min(var(--stories-h,560px),calc(68*var(--vh,1vh)));overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent;padding-inline-end:4px;align-content:start}
   .stories__index button{padding:var(--s-3) var(--s-4)}
 }
 

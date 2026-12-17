@@ -119,7 +119,11 @@ export function SectionArrows() {
       raf = requestAnimationFrame(() => {
         const r = readStops();
         setS(r);
-        setOnCover(window.scrollY < window.innerHeight * 0.5);
+        {
+          // ارتفاع الصفحة: 810 داخل العرض الثابت (حتى لو كان الإطار أطول في الجوال)، وإلا ارتفاع النافذة
+          const vh = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--vh")) * 100 || window.innerHeight;
+          setOnCover(window.scrollY < vh * 0.5);
+        }
         if (!restoring.current) savePosition(r.cur);
       });
     };
