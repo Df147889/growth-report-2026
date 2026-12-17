@@ -5218,3 +5218,6 @@ a.sarrows__btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .prail{position:relative}
 .ptile__bg .ptile__cover{position:absolute;max-width:none;object-fit:cover;transform:scale(1.32);transform-origin:50% 58%;display:block}
 @media (max-width:759px){.ptile__bg .ptile__cover{transform:scale(1.15)}}
+/* طبقة لونية أغمق فوق صورة الركائز */
+.prail .ptile .ptile__shade,.prail .prail__item.is-active .ptile .ptile__shade{
+  background:linear-gradient(to top,rgb(var(--pc) / .98) 0%,rgb(var(--pc) / .92) 40%,rgb(var(--pc) / .82) 75%,rgb(var(--pc) / .76) 100%)}
