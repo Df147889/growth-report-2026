@@ -15,20 +15,24 @@ function readStops(): { prev: string | null; next: string | null } {
   const items = STOPS.map((id) => ({ id, el: document.getElementById(id) })).filter(
     (s): s is { id: string; el: HTMLElement } => !!s.el,
   );
-  // قسمان يبدآن من الموضع نفسه (الركيزة وأول أقسامها) يُعدّان محطة واحدة
-  const stops: { id: string; top: number | null }[] = [];
+  // أقسام الركائز المغلقة لا تُعدّ محطات، فلا يفتح السهم ركيزة أخرى ويقفز إليها
+  // وقسمان يبدآن من الموضع نفسه (الركيزة وأول أقسامها) يُعدّان محطة واحدة
+  const stops: { id: string; top: number }[] = [];
   for (const s of items) {
-    const top = isShown(s.el) ? s.el.getBoundingClientRect().top - pad : null;
+    if (!isShown(s.el)) continue;
+    const top = s.el.getBoundingClientRect().top - pad;
     const last = stops[stops.length - 1];
-    if (last && top != null && last.top != null && Math.abs(top - last.top) < 12) continue;
+    if (last && Math.abs(top - last.top) < 12) continue;
     stops.push({ id: s.id, top });
   }
+  // القسم الحالي: آخر قسم بلغ أعلى الشاشة، أو ظهر قريبًا منه (فتح ملف قد يوقفه أدنى قليلًا)
+  const near = Math.min(160, window.innerHeight * 0.2);
   let cur = -1;
   stops.forEach((s, i) => {
-    if (s.top != null && s.top <= 12) cur = i;
+    if (s.top <= near) cur = i;
   });
   const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
-  const curTop = cur >= 0 ? stops[cur].top! : 0;
+  const curTop = cur >= 0 ? stops[cur].top : 0;
   const prevIndex = cur >= 0 && curTop < -12 ? cur : cur - 1;
   return {
     prev: prevIndex >= 0 ? stops[prevIndex].id : null,
