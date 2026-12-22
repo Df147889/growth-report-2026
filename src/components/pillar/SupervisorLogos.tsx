@@ -6,7 +6,7 @@ export function SupervisorLogos({
   data,
   id,
 }: {
-  data: { title: string; source?: string; items: { name: string; logo: string }[] };
+  data: { title: string; source?: string; items: { name: string; logo: string; count?: string }[] };
   id: string;
 }) {
   return (
@@ -22,9 +22,12 @@ export function SupervisorLogos({
           <li key={s.name} className="sup__item" title={s.name}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={asset(s.logo)!} alt={s.name} loading="lazy" decoding="async" />
+            {/* عدد المنظمات غير الربحية التابعة للوحدة */}
+            {s.count ? <span className={`sup__count ${/\d/.test(s.count) ? "num" : "is-none"}`}>{s.count}</span> : null}
           </li>
         ))}
       </ul>
+      {data.items.some((s) => s.count) ? <p className="hint-note">الرقم تحت كل شعار: عدد المنظمات غير الربحية التابعة</p> : null}
     </figure>
   );
 }
