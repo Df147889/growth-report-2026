@@ -882,11 +882,12 @@ export const satisfactionPillar: Pillar = {
       {
         id: "supervisory-satisfaction",
         label: "رضا الوحدات الإشرافية عن المركز",
-        value: 0,
-        display: "00%",
+        // بطلب المستخدم: المستهدف 80% والمحقق 81% — نسبة النمو (81−80)/80
+        value: 81,
+        display: "81%",
         unit: "percent",
-        target: { value: 85, display: "85%" },
-        deviationDisplay: { text: "00%", dir: "up" },
+        target: { value: 80, display: "80%" },
+        reportedDeviation: "1.25%",
         period: { kind: "period", label: "2026" },
         source: { slide: 19 },
       },
