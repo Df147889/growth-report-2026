@@ -34,15 +34,21 @@ export function SnapshotScene({ pillar, sectionId }: { pillar: Pillar; sectionId
             </div>
           </div>
 
-          <div className={`gsnap__pair gsnap__trio${snapshot.entityTypes || snapshot.supervisors || snapshot.trend ? "" : " gsnap__trio--duo"}`}>
+          {/* الوحدات الإشرافية: مربع مستقل بعرض الصفحة فوق الخريطة والتوزيع */}
+          {snapshot.supervisors ? (
+            <Reveal className="gsnap__sup">
+              <SupervisorLogos data={snapshot.supervisors} id={`${sectionId}-supervisors`} />
+            </Reveal>
+          ) : null}
+
+          <div
+            // محطة لسهم التنقل عندما يسبقها مربع الوحدات الإشرافية
+            id={snapshot.supervisors ? `${sectionId}-more` : undefined}
+            className={`gsnap__pair gsnap__trio${snapshot.entityTypes || snapshot.trend ? "" : " gsnap__trio--duo"}`}
+          >
             {snapshot.entityTypes ? (
               <Reveal className="gsnap__types">
                 <EntityTypeChart data={snapshot.entityTypes} id={`${sectionId}-types`} />
-              </Reveal>
-            ) : null}
-            {snapshot.supervisors ? (
-              <Reveal className="gsnap__types">
-                <SupervisorLogos data={snapshot.supervisors} id={`${sectionId}-supervisors`} />
               </Reveal>
             ) : null}
             {snapshot.regionGrowth ? (

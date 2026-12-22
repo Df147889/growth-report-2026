@@ -11,7 +11,8 @@ import { IconArrowDown, IconArrowUp } from "../Icons";
  * فيفتحها الرابط (SiteChrome) ويمرّر إليه. وآخر محطة التذييل.
  */
 const STOPS = [
-  ...navItems.flatMap((n) => (n.children?.length ? n.children.map((c) => c.id) : [n.id])),
+  // بعد كل قسم محطة اختيارية «-more» (مثل الخريطة تحت مربع الوحدات الإشرافية)، تُتجاهل إن لم توجد
+  ...navItems.flatMap((n) => (n.children?.length ? n.children.flatMap((c) => [c.id, `${c.id}-more`]) : [n.id])),
   "footer", // آخر محطة: بعد قصص نجاح آخر ركيزة ينزل السهم إلى التذييل
 ];
 
@@ -20,7 +21,8 @@ const isShown = (el: HTMLElement) => !el.closest(".folder:not(.is-open) .folder_
 
 function readStops(): { prev: string | null; next: string | null; cur: string | null } {
   const pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
-  const tops = STOPS.map((id) => {
+  const ids = STOPS.filter((id) => document.getElementById(id));
+  const tops = ids.map((id) => {
     const el = document.getElementById(id);
     return el && isShown(el) ? sectionScrollY(el) - window.scrollY : null;
   });
@@ -33,14 +35,14 @@ function readStops(): { prev: string | null; next: string | null; cur: string | 
   tops.forEach((t, i) => {
     if (t != null && t <= limit) cur = i;
   });
-  if (cur < 0) return { prev: null, next: STOPS[0] ?? null, cur: null };
+  if (cur < 0) return { prev: null, next: ids[0] ?? null, cur: null };
   const curTop = tops[cur]!;
   // داخل قسم طويل: السهم يرجع إلى بدايته أولًا (إلا في أعلى الصفحة)
   const prevIndex = curTop < -12 && window.scrollY > 2 ? cur : cur - 1;
   return {
-    prev: prevIndex >= 0 ? STOPS[prevIndex] : null,
-    next: cur + 1 < STOPS.length ? STOPS[cur + 1] : null,
-    cur: STOPS[cur],
+    prev: prevIndex >= 0 ? ids[prevIndex] : null,
+    next: cur + 1 < ids.length ? ids[cur + 1] : null,
+    cur: ids[cur],
   };
 }
 

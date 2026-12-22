@@ -5242,3 +5242,17 @@ html.pdf-flow .site-footer__pdf{visibility:hidden}
   .gsnap__trio .sup__count{bottom:2px;font-size:.64rem}
   .gsnap__trio .sup__count.is-none{font-size:.56rem}
 }
+/* الوحدات الإشرافية: مربع مستقل بعرض الصفحة؛ العنوان والعدد في سطر، ثم الشعارات وأعدادها */
+.gsnap__sup .sup{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:20px;row-gap:14px}
+.gsnap__sup .sup>.gcard__head{margin:0}
+.gsnap__sup .sup__hero{margin:0;justify-self:start}
+.gsnap__sup .sup__hero .gsnap__hero-value{line-height:1}
+.gsnap__sup .sup__grid,.gsnap__sup .sup>.hint-note{grid-column:1/-1}
+.gsnap__sup .sup__grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (min-width:700px){.gsnap__sup .sup__grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media (min-width:1100px){.gsnap__sup .sup__grid{grid-template-columns:repeat(11,minmax(0,1fr))}}
+.gsnap__sup .sup__item{aspect-ratio:4/3}
+.gsnap__sup .sup__item:has(.sup__count) img{inset:8px 10px 30px;width:calc(100% - 20px);height:calc(100% - 38px)}
+.gsnap__sup .sup__count{bottom:7px;font-size:.95rem}
+.gsnap__sup .sup__count.is-none{font-size:.78rem}
+.gsnap__sup .sup>.hint-note{margin:0}
