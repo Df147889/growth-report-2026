@@ -5256,3 +5256,4 @@ html.pdf-flow .site-footer__pdf{visibility:hidden}
 .gsnap__sup .sup__count{bottom:7px;font-size:.95rem}
 .gsnap__sup .sup__count.is-none{font-size:.78rem}
 .gsnap__sup .sup>.hint-note{margin:0}
+@media (max-width:699px){.gsnap__sup .sup{grid-template-columns:minmax(0,1fr);row-gap:8px}}

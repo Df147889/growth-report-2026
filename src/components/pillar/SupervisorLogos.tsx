@@ -27,7 +27,6 @@ export function SupervisorLogos({
           </li>
         ))}
       </ul>
-      {data.items.some((s) => s.count) ? <p className="hint-note">الرقم تحت كل شعار: عدد المنظمات غير الربحية التابعة</p> : null}
     </figure>
   );
 }
