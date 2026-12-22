@@ -869,12 +869,13 @@ export const satisfactionPillar: Pillar = {
     items: [
       {
         id: "beneficiary-satisfaction",
-        label: "رضا المستفيدين من خدمات المنظمات غير الربحية",
-        value: 90,
-        display: "90%",
+        // تعليق المراجعة: التسمية والمحقق 90.14%
+        label: "نسبة رضا المستفيدين من خدمات المنظمات غير الربحية (الإدارة العامة لتجربة المتعاملين)",
+        value: 90.14,
+        display: "90.14%",
         unit: "percent",
         target: { value: 85, display: "85%" },
-        reportedDeviation: "5.88%",
+        reportedDeviation: "6.05%",
         period: { kind: "period", label: "2026" },
         source: { slide: 19 },
       },
@@ -886,6 +887,18 @@ export const satisfactionPillar: Pillar = {
         unit: "percent",
         target: { value: 85, display: "85%" },
         deviationDisplay: { text: "00%", dir: "up" },
+        period: { kind: "period", label: "2026" },
+        source: { slide: 19 },
+      },
+      {
+        // مؤشر مضاف بطلب المستخدم
+        id: "supervisory-enablement-satisfaction",
+        label: "رضا الوحدات الإشرافية عن الإدارة العامة لتمكين الوحدات الإشرافية بقطاع النمو",
+        value: 95,
+        display: "95%",
+        unit: "percent",
+        target: { value: 80, display: "80%" },
+        reportedDeviation: "18.75%",
         period: { kind: "period", label: "2026" },
         source: { slide: 19 },
       },
@@ -903,11 +916,12 @@ export const satisfactionPillar: Pillar = {
       {
         id: "customer-satisfaction",
         label: "رضا المتعاملين عن خدمات المركز",
-        value: 79,
-        display: "79%",
+        // تعليق المراجعة: المحقق 81.6%
+        value: 81.6,
+        display: "81.6%",
         unit: "percent",
         target: { value: 80, display: "80%" },
-        reportedDeviation: "-1.25%",
+        reportedDeviation: "2.00%",
         period: { kind: "period", label: "2026" },
         source: { slide: 19 },
       },
