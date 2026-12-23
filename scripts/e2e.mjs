@@ -95,7 +95,7 @@ const frontTitle = (page) => page.locator('#growth-stories .scard[data-front="tr
   await scrollTo(page, "#growth-snapshot");
   check("حُذف عنوان «المشهد العام» من داخل المحتوى", (await page.locator("#growth-snapshot").getByText("المشهد العام لقطاع النمو في 2026").count()) === 0);
   const hero = await page.locator("#growth-snapshot .gsnap__hero").innerText();
-  check("الرقم الرئيسي ومصدره", hero.includes("8,410") && !hero.includes("المصدر"), hero.replace(/\n/g, " | "));
+  check("الرقم الرئيسي ومصدره", hero.includes("8,461") && !hero.includes("المصدر"), hero.replace(/\n/g, " | "));
   const lay = await page.evaluate(() => {
     const r = (s) => document.querySelector(s)?.getBoundingClientRect();
     const [lead, map, pie, cats] = [r(".gsnap__lead"), r(".gmap"), r(".pie"), r(".catcards")];
@@ -149,13 +149,13 @@ const frontTitle = (page) => page.locator('#growth-stories .scard[data-front="tr
   await scrollTo(page, ".gsnap__pair");
   await page.waitForTimeout(800);
   const totals = await page.locator("#growth-snapshot .pie__total").allInnerTexts();
-  check("المجموع في الدائرة وأربعة أنواع بلا شارة النمو", totals.join(",") === "8,410" && (await page.locator("#growth-snapshot .pie__growth").count()) === 0 && (await page.locator("#growth-snapshot .pie__key").count()) === 4 && !(await page.locator("#growth-snapshot .pie__legend").innerText()).match(/\d/), totals.join(","));
+  check("المجموع في الدائرة وأربعة أنواع بلا شارة النمو", totals.join(",") === "8,461" && (await page.locator("#growth-snapshot .pie__growth").count()) === 0 && (await page.locator("#growth-snapshot .pie__key").count()) === 4 && !(await page.locator("#growth-snapshot .pie__legend").innerText()).match(/\d/), totals.join(","));
   await page.locator("#growth-snapshot .pie__key").nth(1).hover();
   await page.waitForTimeout(300);
   check("المرور على نوع يبرزه في الدائرة", (await page.locator("#growth-snapshot .pie__key.is-dim").count()) === 3);
   await page.locator("#growth-snapshot .pie__seg").nth(0).hover({ position: { x: 3, y: 3 }, force: true }).catch(() => {});
   const segLabels = await page.locator("#growth-snapshot .pie__seg-label").allTextContents();
-  check("أعداد 2026 على الشرائح، ولا جدول", segLabels.join(",") === "6,416,1,277,696,21" && (await page.locator("#growth-snapshot .pie__table").count()) === 0, segLabels.join(","));
+  check("أعداد 2026 على الشرائح، ولا جدول", segLabels.join(",") === "6,446,1,288,699,28" && (await page.locator("#growth-snapshot .pie__table").count()) === 0, segLabels.join(","));
   await page.mouse.move(5, 5);
   check("حُذفت شارة 2026 من الدائرة", (await page.locator("#growth-snapshot .pie__year").count()) === 0);
   const firstCard = await page.locator("#growth-snapshot .catcard").first().innerText();
@@ -320,7 +320,7 @@ const frontTitle = (page) => page.locator('#growth-stories .scard[data-front="tr
   await scrollTo(page, "#growth-snapshot");
   await page.waitForTimeout(200);
   const v = await page.locator("#growth-snapshot .gsnap__hero-value [aria-hidden]").textContent();
-  check("تقليل الحركة: الرقم الافتتاحي يظهر مباشرة بقيمته الحقيقية", v === "8,410", v ?? "");
+  check("تقليل الحركة: الرقم الافتتاحي يظهر مباشرة بقيمته الحقيقية", v === "8,461", v ?? "");
   await ctx.close();
 }
 
