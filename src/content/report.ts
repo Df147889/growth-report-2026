@@ -35,7 +35,7 @@ export const about = {
   audiences: [
     { id: "interested", name: "شركاء النمو", detail: "المؤسسون المحتملون من الأفراد والقطاع الخاص.", icon: "team" },
     { id: "gov", name: "شركاء التمكين", detail: "الوحدات المعنية بالقطاع غير الربحي في الجهات الحكومية.", icon: "bank" },
-    { id: "clients", name: "شركاء التجربة", detail: "المتعاملون مع المركز والمتواصلون معه عبر مختلف قنواته", icon: "handshake" },
+    { id: "clients", name: "شركاء التجربة", detail: "المتعاملون مع المركز والمتواصلون معه عبر مختلف قنواته.", icon: "handshake" },
   ] as const,
   source: { slide: 3 },
 };
@@ -520,6 +520,8 @@ export const enablementPillar: Pillar = {
       source: "المصدر: موقع المركز الوطني لتنمية القطاع غير الربحي", // نص واجهة
       items: [
         { name: "المركز الوطني لتنمية القطاع غير الربحي", logo: "/images/supervisory/00.webp", count: "477" },
+      // بطلب المستخدم: وزارة الاستثمار أولًا بين الوحدتين اللتين عددهما «لا يوجد»
+      { name: "وزارة الإستثمار", logo: "/images/supervisory/32.webp", count: "لا يوجد" },
       { name: "رئاسة الشؤون الدينية بالمسجد الحرام والمسجد النبوي", logo: "/images/supervisory/01.webp", count: "لا يوجد" },
         { name: "وزارة الموارد البشرية والتنمية الاجتماعية", logo: "/images/supervisory/02.webp", count: "2,738" },
         { name: "وزارة الشؤون الإسلامية والدعوة والإرشاد", logo: "/images/supervisory/03.webp", count: "1,103" },
@@ -551,7 +553,6 @@ export const enablementPillar: Pillar = {
         { name: "هيئة تنمية البحث والتطوير والابتكار", logo: "/images/supervisory/29.webp", count: "13" },
         { name: "الهيئة الوطنية للأمن السيبراني", logo: "/images/supervisory/30.webp", count: "5" },
         { name: "وكالة الفضاء السعودية", logo: "/images/supervisory/31.webp", count: "8" },
-        { name: "وزارة الإستثمار", logo: "/images/supervisory/32.webp", count: "لا يوجد" },
       ],
     },
     regionGrowth: {

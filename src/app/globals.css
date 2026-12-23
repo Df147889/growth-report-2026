@@ -5243,9 +5243,9 @@ html.pdf-flow .site-footer__pdf{visibility:hidden}
   .gsnap__trio .sup__count.is-none{font-size:.56rem}
 }
 /* الوحدات الإشرافية: مربع مستقل بعرض الصفحة؛ العنوان والعدد في سطر، ثم الشعارات وأعدادها */
-.gsnap__sup .sup{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:20px;row-gap:14px}
+.gsnap__sup .sup{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:20px;row-gap:14px}
 .gsnap__sup .sup>.gcard__head{margin:0}
-.gsnap__sup .sup__hero{margin:0;justify-self:start}
+.gsnap__sup .sup__hero{margin:0;justify-self:end;display:flex;align-items:baseline;gap:10px}
 .gsnap__sup .sup__hero .gsnap__hero-value{line-height:1}
 .gsnap__sup .sup__grid,.gsnap__sup .sup>.hint-note{grid-column:1/-1}
 .gsnap__sup .sup__grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}

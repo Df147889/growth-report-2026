@@ -18,7 +18,7 @@ export function SupervisorLogos({
       {/* عدد الوحدات الإشرافية */}
       <div className="gsnap__hero sup__hero">
         <span className="gsnap__hero-value num">{data.items.length}</span>
-        
+        <span className="gsnap__hero-label">وحدة إشرافية</span>
       </div>
       <ul className="sup__grid">
         {items.map((s) => (
