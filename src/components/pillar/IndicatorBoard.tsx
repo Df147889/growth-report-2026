@@ -23,7 +23,7 @@ const FALLBACK_ICONS = [IconGrowth, IconTarget, IconBank, IconLicense, IconTeam,
 const pct = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 /** نسبة الاختلاف عن المستهدف: كما وردت في التقرير، وإلا تُحسب. */
-function difference(ind: Indicator) {
+export function difference(ind: Indicator) {
   if (ind.deviationDisplay) return ind.deviationDisplay;
   const t = ind.target;
   if (!t) return null;
@@ -40,7 +40,7 @@ function DirMark({ dir }: { dir: "up" | "down" | "same" }) {
 }
 
 /** مفتاح الرموز فوق البطاقات. */
-function DiffLegend() {
+export function DiffLegend() {
   return (
     <ul className="kpi-legend" aria-label="مفتاح الرموز">
       {(["up", "same", "down"] as const).map((d) => (
@@ -54,7 +54,7 @@ function DiffLegend() {
 }
 
 /** بطاقة المؤشر: أيقونة واسم، ثم المستهدف والمحقق في خانتين متطابقتين، ونسبة الاختلاف شارة صغيرة بجانب المحقق. */
-function IndicatorCard({ ind, delay, index }: { ind: Indicator; delay: number; index: number }) {
+export function IndicatorCard({ ind, delay, index }: { ind: Indicator; delay: number; index: number }) {
   const Icon = ICONS[ind.id] ?? FALLBACK_ICONS[index % FALLBACK_ICONS.length];
   const diff = difference(ind);
   return (

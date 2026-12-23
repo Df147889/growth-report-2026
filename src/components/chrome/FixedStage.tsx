@@ -11,7 +11,7 @@ const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
  * يعرض التقرير داخل إطار بمقاس ثابت، ثم يكبّره أو يصغّره كاملًا ليناسب الشاشة
  * دون أن يتغيّر ترتيب المحتوى (مثل ملف PDF تفاعلي).
  */
-export function FixedStage() {
+export function FixedStage({ path = "/report/", title = "التقرير السنوي لقطاع النمو 2026" }: { path?: string; title?: string } = {}) {
   const frame = useRef<HTMLIFrameElement>(null);
   const [scale, setScale] = useState(0);
   // الشاشة الطولية (الجوال): نفس الصفحة بعرض الشاشة، وتظهر الأقسام التي فوق وتحت كأنه PDF طويل.
@@ -19,7 +19,7 @@ export function FixedStage() {
   const [stageH, setStageH] = useState(H);
   // رابط قسم معيّن (#...) يُمرَّر إلى التقرير داخل الإطار
   const [src, setSrc] = useState<string>();
-  useEffect(() => setSrc(`${BASE}/report/?v=${process.env.NEXT_PUBLIC_BUILD_ID ?? ""}${window.location.hash}`), []);
+  useEffect(() => setSrc(`${BASE}${path}?v=${process.env.NEXT_PUBLIC_BUILD_ID ?? ""}${window.location.hash}`), [path]);
 
   useEffect(() => {
     const fit = () => {
@@ -76,7 +76,7 @@ export function FixedStage() {
         <iframe
           ref={frame}
           src={src}
-          title="التقرير السنوي لقطاع النمو 2026"
+          title={title}
           onLoad={onLoad}
           style={{
             position: "absolute",

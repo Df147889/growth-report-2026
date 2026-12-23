@@ -3,7 +3,7 @@
  * المصدر: «هيكل التقرير السنوي لقطاع النمو2.pptx». رقم الشريحة مذكور في كل عنصر (source.slide).
  * النصوص منقولة كما وردت في التقرير. أي نص كُتب للواجهة فقط موسوم بتعليق «نص واجهة».
  */
-import type { Department, Pillar, PillarSummary, RegionDataset, YearComparison } from "./types";
+import type { Department, Indicator, Pillar, PillarSummary, RegionDataset, YearComparison } from "./types";
 
 export const meta = {
   org: "المركز الوطني لتنمية القطاع غير الربحي",
@@ -1076,6 +1076,18 @@ export const events = {
       photos: ["/images/final/events/breakfast-2.webp"], // الصورتان متكررتان: صورة واحدة
     },
   ],
+};
+
+/* ───────────── ملخص المؤشرات: مؤشرات إضافية من «ملخص الملاحظات» (البند 3) ───────────── */
+export const summaryExtra = {
+  title: "مؤشرات مؤسسية", // نص واجهة
+  items: [
+    { id: "annual-report-approval", label: "اعتماد التقرير السنوي للمركز من مجلس الإدارة", value: 100, display: "100%", unit: "percent", target: { value: 100, display: "100%" }, reportedDeviation: "0.00%", period: { kind: "period", label: "2026" }, source: { slide: 0, note: "ملخص الملاحظات" } },
+    { id: "talent-retention", label: "مؤشر الاحتفاظ بالكفاءات", value: 97, display: "97%", unit: "percent", target: { value: 85, display: "85%" }, reportedDeviation: "14.12%", period: { kind: "period", label: "2026" }, source: { slide: 0, note: "ملخص الملاحظات" } },
+    { id: "overtime-rationalization", label: "نسبة ترشيد نفقات خارج الدوام", value: 100, display: "100%", unit: "percent", target: { value: 100, display: "100%" }, reportedDeviation: "0.00%", period: { kind: "period", label: "2026" }, source: { slide: 0, note: "ملخص الملاحظات" } },
+    { id: "risk-reviews", label: "نسبة عمليات المراقبة والمراجعة المنفذة على سجلات المخاطر", value: 100, display: "100%", unit: "percent", target: { value: 100, display: "100%" }, reportedDeviation: "0.00%", period: { kind: "period", label: "2026" }, source: { slide: 0, note: "ملخص الملاحظات" } },
+    { id: "audit-closure", label: "نسبة ملاحظات المراجعة الداخلية التي تم إغلاقها", value: 100, display: "100%", unit: "percent", target: { value: 100, display: "100%" }, reportedDeviation: "0.00%", period: { kind: "period", label: "2026" }, source: { slide: 0, note: "ملخص الملاحظات" } },
+  ] as Indicator[],
 };
 
 export const pillars: PillarSummary[] = [growthPillar, enablementPillar, satisfactionPillar];

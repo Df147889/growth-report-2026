@@ -39,6 +39,9 @@ jobs:
           node scripts/pdf-flow.mjs "http://localhost:4173/${{ github.event.repository.name }}/report/" pdf-tiles
           pip install --quiet pymupdf
           python3 scripts/pdf-stitch.py pdf-tiles out/growth-report-2026.pdf
+          # ملخص المؤشرات: ملف PDF مستقل من صفحته — زر التحميل في صفحة الملخص
+          node scripts/pdf-flow.mjs "http://localhost:4173/${{ github.event.repository.name }}/indicators/" pdf-tiles-sum
+          python3 scripts/pdf-stitch.py pdf-tiles-sum out/indicators-summary-2026.pdf
       - run: touch out/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:

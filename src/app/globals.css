@@ -5432,3 +5432,47 @@ html.pdf-flow .evstage {
 .evstage .evstage__kicker {
   font-size: var(--step-3);
 }
+
+/* ───────────── تبويب «ملخص المؤشرات» وحده على يسار الشريط العلوي ───────────── */
+.rail__summary {
+  display: none;
+}
+@media (min-width:1100px){
+  .rail,.rail:hover,.rail:focus-within{justify-content:flex-start}
+  .rail__summary{display:flex;align-items:center;gap:8px;margin-inline-start:auto;height:40px;padding-inline:14px 16px;border-radius:999px;
+    background:#337BA8;color:#fff;font-size:.86rem;font-weight:700;text-decoration:none;white-space:nowrap;transition:background-color .24s,color .24s}
+  .rail__summary:hover{background:#306e95}
+  .rail__summary.is-current{background:#fff;color:#202B45}
+}
+.sheet .rail__summary{display:flex;align-items:center;gap:10px;margin-top:var(--s-4);padding:var(--s-3) var(--s-4);border-radius:var(--r-m);background:#337BA8;color:#fff;font-weight:700;text-decoration:none}
+
+/* ───────────── صفحة ملخص المؤشرات ───────────── */
+.isum{
+  max-width:1320px;margin:0 auto;padding:calc(58px + var(--s-6)) var(--gutter) var(--s-8,64px);
+  display:grid;gap:var(--s-6);
+}
+.isum__mhead{display:none}
+@media (max-width:1099px){
+  .isum{padding-top:var(--s-5)}
+  .isum__mhead{display:block;padding:var(--s-4) var(--gutter);background:#202B45}
+  .isum__mhead a{color:#fff;font-weight:700;text-decoration:none}
+}
+.isum__hero{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--s-5) var(--s-6);
+  padding:clamp(24px,3vw,44px);border-radius:var(--r-xl);background:#202B45;color:#fff;
+}
+.isum__kicker{margin:0 0 6px;color:var(--blue-50);font-weight:700}
+.isum__title{margin:0;font-size:var(--step-5);line-height:1.15;color:#fff}
+.isum__stats{grid-column:1/-1;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s-3)}
+.isum__stats li{display:grid;gap:2px;padding:var(--s-4) var(--s-5);border-radius:var(--r-m);background:rgba(255,255,255,.07)}
+.isum__stat-n{font-size:var(--step-4);font-weight:700;line-height:1.1}
+.isum__stat-l{color:rgba(255,255,255,.78);font-weight:600}
+.isum .kpi-legend{justify-self:start;margin:0}
+.isum__group{display:grid;gap:var(--s-4)}
+.isum__gname{display:flex;align-items:baseline;gap:12px;margin:0;font-size:var(--step-3);color:var(--navy)}
+.isum__gnum{color:var(--blue)}
+.isum__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-4);margin:0;padding:0;list-style:none}
+
+@media (max-width:899px){.isum__grid{grid-template-columns:repeat(2,minmax(0,1fr))}.isum__stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:599px){.isum__grid{grid-template-columns:minmax(0,1fr)}.isum__hero{grid-template-columns:minmax(0,1fr)}.isum__pdf{justify-self:start}}
+html.pdf-flow .isum__pdf,html.pdf-flow .isum__mhead{visibility:hidden}

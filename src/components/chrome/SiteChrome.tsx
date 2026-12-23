@@ -22,7 +22,7 @@ import {
 } from "../Icons";
 import { SectionArrows } from "./SectionArrows";
 
-const navIcons: Record<NavIcon, typeof IconHome> = {
+export const navIcons: Record<NavIcon, typeof IconHome> = {
   home: IconHome,
   sector: IconSector,
   layers: IconLayers,
@@ -116,6 +116,21 @@ function Toc({ state, onNavigate }: { state: ScrollState; onNavigate?: () => voi
         );
       })}
     </ol>
+  );
+}
+
+/** تبويب «ملخص المؤشرات»: صفحة مستقلة، وحده على يسار الشريط العلوي. */
+export function SummaryTab({ current = false }: { current?: boolean }) {
+  return (
+    <a
+      href={asset("/summary/")!}
+      target="_top"
+      className={`rail__summary ${current ? "is-current" : ""}`}
+      aria-current={current ? "page" : undefined}
+    >
+      <IconChart width={18} height={18} aria-hidden="true" />
+      ملخص المؤشرات
+    </a>
   );
 }
 
@@ -219,6 +234,7 @@ export function SiteChrome() {
           <img src={asset("/brand/mark-white.svg")!} alt="" width={26} height={26} />
         </a>
         <Toc state={state} />
+        <SummaryTab />
       </nav>
 
       <div className="topbar" data-hidden={onCover}>
@@ -261,6 +277,7 @@ export function SiteChrome() {
             </button>
           </div>
           <Toc state={state} onNavigate={() => sheetRef.current?.close()} />
+          <SummaryTab />
         </div>
       </dialog>
 
