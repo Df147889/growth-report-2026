@@ -282,8 +282,8 @@ const items: MediaItem[] = [
   },
   {
     id: "story-riyadh-emirate-files",
-    src: "/images/final/stories/riyadh-emirate-files.webp",
-    alt: "شعار إمارة منطقة الرياض",
+    src: "/images/final/stories/riyadh-emirate-royal-court.webp",
+    alt: "شعارا إمارة منطقة الرياض والديوان الملكي",
     fit: "contain", // صورة المنجز من ملف «قصص النجاح وصورها»: تُعرض كاملة دون قص
     ratio: "4 / 3",
     slot: "صورة منجز — تُعرض كاملة داخل الإطار",

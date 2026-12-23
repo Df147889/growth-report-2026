@@ -19,6 +19,7 @@ export type Card = {
   id: string;
   kicker: string;
   kickerLead?: string;
+  kickerLeadUnit?: string;
   kickerSuffix?: string;
   indexLabel?: string;
   title: string;
@@ -174,7 +175,7 @@ export function StoryStack({
                         aria-hidden={!front}
                         inert={!front}
                         aria-roledescription="بطاقة"
-                        aria-label={`${index + depth + 1} من ${n}: ${s.kickerLead ? `${s.kickerLead} ` : ""}${s.kicker}`}
+                        aria-label={`${index + depth + 1} من ${n}: ${s.kickerLead ? `${s.kickerLead} ${s.kickerLeadUnit ? `${s.kickerLeadUnit} ` : ""}` : ""}${s.kicker}`}
                         custom={dir}
                         style={{ zIndex: 10 - depth }}
                         initial={reduce ? false : { opacity: 0, x: -60, scale: 0.92 }}
@@ -222,7 +223,12 @@ export function StoryCardBody({ s, priority = false }: { s: Card; priority?: boo
     <div className="scard__text">
       {/* العنوان الرئيسي وحده (هو نفسه في القائمة الجانبية)، دون عنوان فرعي */}
       <h3 className="scard__kicker">
-        {s.kickerLead ? <span className="scard__kicker-lead num">{s.kickerLead}</span> : null}
+        {s.kickerLead ? (
+          <span className="scard__kicker-lead">
+            <span className="num">{s.kickerLead}</span>
+            {s.kickerLeadUnit ? <span className="scard__kicker-unit">{s.kickerLeadUnit}</span> : null}
+          </span>
+        ) : null}
         {s.kicker}
         {s.kickerSuffix ? <small> {s.kickerSuffix}</small> : null}
       </h3>

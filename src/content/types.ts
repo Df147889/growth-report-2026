@@ -80,6 +80,8 @@ export interface Story {
   kickerSuffix?: string;
   /** رقم كبير في سطر مستقل قبل العنوان (مثل «95%»). */
   kickerLead?: string;
+  /** كلمة صغيرة بجانب الرقم الكبير (مثل «معاملة»). */
+  kickerLeadUnit?: string;
   title: string;
   whatWasDone: string;
   result: string;
