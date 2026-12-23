@@ -1057,7 +1057,7 @@ export const events = {
       id: "bowling",
       name: "فعالية البولينج",
       text: "تنظيم فعالية رياضية وترفيهية بمركز كويز، لتعزيز روح المنافسة الإيجابية، وتشجيع التفاعل بين الموظفين، وترسيخ ثقافة العمل الجماعي.",
-      photos: ["/images/final/events/bowling-1.webp", "/images/final/events/bowling-2.webp"],
+      photos: ["/images/final/events/bowling-2.webp"], // الصورتان متكررتان: صورة واحدة
     },
     {
       id: "lunch",
@@ -1072,7 +1072,7 @@ export const events = {
       id: "breakfast",
       name: "مبادرة الفطور الأسبوعي",
       text: "تنظيم لقاء اجتماعي أسبوعي يجمع موظفي قطاع النمو على مائدة الإفطار، بهدف تعزيز التواصل بين الزملاء، وتقوية العلاقات بين الإدارات، وإيجاد مساحة للتفاعل الاجتماعي بعيدًا عن إطار العمل الرسمي",
-      photos: ["/images/final/events/breakfast-1.webp", "/images/final/events/breakfast-2.webp"],
+      photos: ["/images/final/events/breakfast-2.webp"], // الصورتان متكررتان: صورة واحدة
     },
   ],
 };

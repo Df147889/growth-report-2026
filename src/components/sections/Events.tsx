@@ -20,7 +20,7 @@ export function Events() {
   // تبديل صورتي الفعالية كل 5 ثوانٍ، ويبدأ من الأولى عند تغيير الفعالية
   useEffect(() => {
     setPhoto(0);
-    if (flow || items[active].split) return;
+    if (flow || items[active].split || items[active].photos.length < 2) return;
     const t = window.setInterval(() => setPhoto((p) => (p + 1) % 2), 5000);
     return () => window.clearInterval(t);
   }, [active, flow]);
@@ -30,7 +30,7 @@ export function Events() {
       {flow ? (
         <div className="events__flow">
           {items.map((e, i) => (
-            <EventStage key={e.id} e={e} eager={i === 0} split photo={0} />
+            <EventStage key={e.id} e={e} eager={i === 0} split={e.photos.length > 1} photo={0} />
           ))}
         </div>
       ) : (
@@ -73,7 +73,8 @@ function EventStage({
         ))}
       </div>
       <div className="evstage__shade" aria-hidden="true" />
-      <h2 className="evstage__kicker">{events.title}</h2>
+      {/* بحجم عنوان «ركائز قطاع النمو» نفسه */}
+      <h2 className="shead__title evstage__kicker">{events.title}</h2>
       <div className="evstage__body">
         <h3 id={`event-${e.id}-name`} className="evstage__name">
           {e.name}

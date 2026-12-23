@@ -5426,3 +5426,9 @@ html.pdf-flow .evstage {
   height: 100%;
   min-height: 0;
 }
+.evstage .evstage__kicker {
+  color: #fff;
+}
+.evstage .evstage__kicker {
+  font-size: var(--step-3);
+}
