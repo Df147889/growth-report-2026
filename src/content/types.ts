@@ -243,7 +243,7 @@ export interface PillarSnapshot {
   headline?: { value: number; display: string; label: string; period: Period; source?: string };
   entityTypes?: EntityTypeGrowth;
   /** الجهات المشرفة (شعارات فقط، والاسم نص بديل للشعار). */
-  supervisors?: { title: string; source?: string; items: { name: string; logo: string; count?: string }[] };
+  supervisors?: { title: string; source?: string; note?: string; items: { name: string; logo: string; count?: string }[] };
   /** يحل محل «التوزيع حسب نوع المنظمة» في البطاقة الوسطى */
   trend?: QuarterTrend;
   /** رضا المتعاملين حسب الخدمة: البطاقة الأولى بدل التوزيع حسب النوع */

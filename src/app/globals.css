@@ -5530,3 +5530,31 @@ html.pdf-flow .isum__pdf,html.pdf-flow .isum__mhead{visibility:hidden}
 /* مربع الوحدات الإشرافية بنفس خلفية بطاقة رضا المتعاملين، والشعارات على مربعات بيضاء */
 .gcard.sup{background:#E4EEF6}
 .gcard.sup .sup__item{background:#fff}
+
+/* ملخص المؤشرات: الرقم الرئيسي ثم عدد مؤشرات كل ركيزة بتصميم بطاقات الركائز */
+.isum__title{font-size:var(--step-4)}
+.isum__overview{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,4fr);gap:var(--s-3)}
+.isum__total{display:grid;align-content:center;gap:2px;padding:var(--s-4) var(--s-5);border-radius:var(--r-m);background:rgba(255,255,255,.07)}
+.isum__total-n{font-size:var(--step-5);font-weight:700;line-height:1;justify-self:start}
+.isum__total-l{font-weight:700;font-size:var(--step-1)}
+.isum__status{list-style:none;margin:var(--s-2) 0 0;padding:0;display:grid;gap:2px;color:rgba(255,255,255,.78);font-size:var(--step--1);font-weight:600}
+.isum__status .num{color:#fff;font-weight:700}
+.isum__prail{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s-3);position:relative}
+.isum__ptile{position:relative;overflow:hidden;border-radius:var(--r-m);min-height:170px}
+.isum__ptile a{position:absolute;inset:0;display:grid;align-content:end;gap:2px;padding:var(--s-4) var(--s-5);color:#fff;text-decoration:none;isolation:isolate}
+.isum__pcover{position:absolute;max-width:none;object-fit:cover;object-position:50% 60%;z-index:-2}
+.isum__pshade{position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(32,43,69,.92) 0%,rgba(32,43,69,.55) 55%,rgba(32,43,69,.3) 100%);transition:background-color .4s}
+.isum__ptile a:hover .isum__pshade{background-color:rgba(51,123,168,.25)}
+.isum__pnum{color:var(--blue-50);font-weight:700;justify-self:start;direction:rtl}
+.isum__pname{font-size:var(--step-1);font-weight:700;white-space:nowrap}
+.isum__pcount{color:rgba(255,255,255,.86);font-weight:600}
+.isum__pcount .num{font-size:var(--step-3);font-weight:700;color:#fff}
+@media (max-width:899px){.isum__overview{grid-template-columns:minmax(0,1fr)}.isum__prail{grid-template-columns:repeat(2,minmax(0,1fr))}.isum__ptile{min-height:140px}}
+.sup__note{margin:0;font-size:var(--step--1);font-weight:700;color:var(--navy)}
+.isum__hero{gap:var(--s-4) var(--s-6);padding:clamp(20px,2.4vw,34px) clamp(24px,3vw,44px)}
+.isum__ptile{min-height:132px}
+.isum__ptile a{padding:var(--s-3) var(--s-4)}
+.isum__total{padding:var(--s-3) var(--s-5)}
+.isum__total-n{font-size:var(--step-4)}
+.isum__status{margin-top:4px}
+@media (max-width:899px){.isum__pname{white-space:normal;line-height:1.3}}

@@ -6,7 +6,7 @@ export function SupervisorLogos({
   data,
   id,
 }: {
-  data: { title: string; source?: string; items: { name: string; logo: string; count?: string }[] };
+  data: { title: string; source?: string; note?: string; items: { name: string; logo: string; count?: string }[] };
   id: string;
 }) {
   // تعليق المراجعة: الترتيب حسب عدد المنظمات غير الربحية من الأعلى إلى الأقل، و«لا يوجد» في الآخر
@@ -30,6 +30,7 @@ export function SupervisorLogos({
           </li>
         ))}
       </ul>
+      {data.note ? <figcaption className="sup__note">{data.note}</figcaption> : null}
     </figure>
   );
 }
