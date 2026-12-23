@@ -9,6 +9,9 @@ export function SupervisorLogos({
   data: { title: string; source?: string; items: { name: string; logo: string; count?: string }[] };
   id: string;
 }) {
+  // تعليق المراجعة: الترتيب حسب عدد المنظمات غير الربحية من الأعلى إلى الأقل، و«لا يوجد» في الآخر
+  const n = (c?: string) => (c && /\d/.test(c) ? Number(c.replace(/[^\d]/g, "")) : -1);
+  const items = [...data.items].sort((a, b) => n(b.count) - n(a.count));
   return (
     <figure className="gcard sup" aria-labelledby={id}>
       <ChartHead id={id} title={data.title} />
@@ -18,7 +21,7 @@ export function SupervisorLogos({
         
       </div>
       <ul className="sup__grid">
-        {data.items.map((s) => (
+        {items.map((s) => (
           <li key={s.name} className="sup__item" title={s.name}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={asset(s.logo)!} alt={s.name} loading="lazy" decoding="async" />
