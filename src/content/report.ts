@@ -1117,7 +1117,7 @@ export const events = {
       id: "workshop",
       name: "ورشة أولويات قطاع النمو",
       text: "إقامة ورشة عمل بمقر جمعية تنامي، لمناقشة الأفكار والمقترحات التطويرية، وتبادل وجهات النظر، وتعزيز مشاركة الموظفين في تطوير أعمال القطاع",
-      photos: ["/images/final/events/workshop-b.webp"], // الصورة الظاهرة في الشريحة
+      photos: ["/images/final/events/workshop-g.webp", "/images/final/events/workshop-b.webp"],
     },
     {
       id: "bowling",
