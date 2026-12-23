@@ -71,7 +71,7 @@ export function SnapshotScene({ pillar, sectionId }: { pillar: Pillar; sectionId
                         ) : (
                           <span className="gsnap__hero-value num">{h.display}</span>
                         )}
-                        <p className="gsnap__hero-label">{h.label}</p>
+                        {h.label ? <p className="gsnap__hero-label">{h.label}</p> : null}
                       </div>
                     ) : null
                   }

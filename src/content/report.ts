@@ -823,7 +823,7 @@ export const satisfactionPillar: Pillar = {
     headline: {
       value: 90,
       display: "90%",
-      label: "رضا المستفيدين من خدمات المنظمات غير الربحية",
+      label: "", // حُذف النص بجانب النسبة بطلب المستخدم (العنوان يوضحه)
       period: { kind: "period", label: "2026" },
     },
     // رضا المتعاملين عن خدمات المركز (بيانات المستخدم: 2026 حتى نوفمبر)
@@ -844,7 +844,7 @@ export const satisfactionPillar: Pillar = {
     },
     // من جدول «نسبة الرضا» حسب المنطقة (اللون حسب النسبة)
     regionGrowth: {
-      title: "رضا المستفيدين حسب المنطقة", // عنوان معاد صياغته بطلب المستخدم
+      title: "رضا المستفيدين عن خدمات المنظمات غير الربحية حسب المنطقة", // بطلب المستخدم
       legendTitle: "نسبة الرضا",
       note: "",
       source: "",
@@ -869,7 +869,7 @@ export const satisfactionPillar: Pillar = {
     },
     // من جدول «نسبة الرضا» حسب التصنيف
     categories: {
-      title: "رضا المستفيدين حسب تصنيف المنظمة", // عنوان معاد صياغته بطلب المستخدم
+      title: "رضا المستفيدين عن خدمات المنظمات غير الربحية حسب تصنيف المنظمة", // بطلب المستخدم
       source: "",
       years: ["2026"],
       highlight: ["الصحة", "التعليم والأبحاث", "الثقافة والترفيه", "البيئة"],
@@ -1055,7 +1055,7 @@ export const satisfactionPillar: Pillar = {
   achievements: [],
 };
 
-/* ───────────── الفعاليات (البوربوينت: الشرائح 59–66) ───────────── */
+/* ───────────── لحظات نتشاركها (البوربوينت المحدّث: الشرائح 54–61) ───────────── */
 export const events = {
   title: "لحظات نتشاركها",
   items: [
@@ -1063,34 +1063,34 @@ export const events = {
       id: "kashta",
       name: "كشتة قطاع النمو",
       text: "إقامة ملتقى شتوي لموظفي قطاع النمو، تخلله عدد من الأنشطة التفاعلية والترفيهية، بهدف تعزيز العلاقات المهنية والاجتماعية، وتنمية روح الفريق في بيئة غير رسمية.",
-      photos: ["/images/final/events/kashta-1.webp", "/images/final/events/kashta-2.webp"],
+      photos: ["/images/final/events/kashta-a.webp", "/images/final/events/kashta-b.webp"],
     },
     {
       id: "workshop",
-      name: "ورشة العصف الذهني",
+      name: "ورشة أولويات قطاع النمو",
       text: "إقامة ورشة عمل بمقر جمعية تنامي، لمناقشة الأفكار والمقترحات التطويرية، وتبادل وجهات النظر، وتعزيز مشاركة الموظفين في تطوير أعمال القطاع",
-      photos: ["/images/final/events/workshop-1.webp", "/images/final/events/workshop-2.webp"],
+      photos: ["/images/final/events/workshop-a.webp", "/images/final/events/workshop-b.webp"],
     },
     {
       id: "bowling",
       name: "فعالية البولينج",
       text: "تنظيم فعالية رياضية وترفيهية بمركز كويز، لتعزيز روح المنافسة الإيجابية، وتشجيع التفاعل بين الموظفين، وترسيخ ثقافة العمل الجماعي.",
-      photos: ["/images/final/events/bowling-2.webp"], // الصورتان متكررتان: صورة واحدة
+      photos: ["/images/final/events/bowling-a.webp"], // الصورة الظاهرة في الشريحة
     },
     {
       id: "lunch",
-      name: "مبادرة الغداء الشتوي",
+      name: "الغداء الشتوي",
       text: "تنظيم لقاء اجتماعي لموظفي قطاع النمو ضمن المبادرات الداخلية للقطاع، بهدف تعزيز التفاعل بين الزملاء، وكسر روتين العمل اليومي، وإضفاء أجواء اجتماعية إيجابية على بيئة العمل",
-      photos: ["/images/final/events/lunch-1.webp", "/images/final/events/lunch-2.webp"],
+      photos: ["/images/final/events/lunch-a.webp", "/images/final/events/lunch-b.webp"],
       focus: "50% 72%",
       // صورتان طوليتان: تظهران جنبًا إلى جنب كما في الشريحة
       split: true,
     },
     {
       id: "breakfast",
-      name: "مبادرة الفطور الأسبوعي",
+      name: "الفطور الأسبوعي",
       text: "تنظيم لقاء اجتماعي أسبوعي يجمع موظفي قطاع النمو على مائدة الإفطار، بهدف تعزيز التواصل بين الزملاء، وتقوية العلاقات بين الإدارات، وإيجاد مساحة للتفاعل الاجتماعي بعيدًا عن إطار العمل الرسمي",
-      photos: ["/images/final/events/breakfast-2.webp"], // الصورتان متكررتان: صورة واحدة
+      photos: ["/images/final/events/breakfast-a.webp"], // الصورة الظاهرة في الشريحة
     },
   ],
 };
