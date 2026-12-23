@@ -63,7 +63,10 @@ function IndicatorCard({ ind, delay, index }: { ind: Indicator; delay: number; i
         <span className="kpi__icon" aria-hidden="true">
           <Icon width={24} height={24} />
         </span>
-        <p className="kpi__label">{ind.label}</p>
+        <p className="kpi__label">
+          {ind.label}
+          {ind.labelNote ? <small className="kpi__label-note">{ind.labelNote}</small> : null}
+        </p>
       </div>
       <dl className="kpi__pair">
         {ind.target ? (

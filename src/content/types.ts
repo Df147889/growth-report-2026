@@ -53,6 +53,8 @@ export interface YearComparison {
 export interface Indicator {
   id: string;
   label: string;
+  /** تكملة للاسم بخط عادي وأصغر تحت العنوان العريض. */
+  labelNote?: string;
   value: number;
   display: string;
   unit: "count" | "percent";
