@@ -32,14 +32,22 @@ function PillarCounts() {
   useEffect(() => {
     const rail = railRef.current;
     if (!rail) return;
+    // الصورة مكبرة حتى يملأ المبنى المربعات الأربعة، والجزء الظاهر منها هو الواجهة الزجاجية ولوحة المركز
+    const RATIO = 1620 / 2880;
     const place = () => {
+      const W = rail.clientWidth;
+      const H = rail.clientHeight;
+      const w = Math.max(W * 1.95, H / 0.58 / RATIO);
+      const h = w * RATIO;
+      const x = (w - W) / 2;
+      const y = Math.min(Math.max(h * (W > 700 ? 0.64 : 0.7) - H / 2, 0), h - H);
       rail.querySelectorAll<HTMLElement>(".isum__ptile").forEach((li) => {
         const img = li.querySelector<HTMLElement>(".isum__pcover");
         if (!img) return;
-        img.style.width = `${rail.clientWidth}px`;
-        img.style.height = `${rail.clientHeight}px`;
-        img.style.left = `${-li.offsetLeft}px`;
-        img.style.top = `${-li.offsetTop}px`;
+        img.style.width = `${w}px`;
+        img.style.height = `${h}px`;
+        img.style.left = `${-li.offsetLeft - x}px`;
+        img.style.top = `${-li.offsetTop - y}px`;
       });
     };
     place();
