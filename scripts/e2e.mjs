@@ -95,7 +95,7 @@ const frontTitle = (page) => page.locator('#growth-stories .scard[data-front="tr
   await scrollTo(page, "#growth-snapshot");
   check("حُذف عنوان «المشهد العام» من داخل المحتوى", (await page.locator("#growth-snapshot").getByText("المشهد العام لقطاع النمو في 2026").count()) === 0);
   const hero = await page.locator("#growth-snapshot .gsnap__hero").innerText();
-  check("الرقم الرئيسي ومصدره", hero.includes("8,461") && !hero.includes("المصدر"), hero.replace(/\n/g, " | "));
+  check("الرقم الرئيسي ومصدره", hero.includes("8,474") && !hero.includes("المصدر"), hero.replace(/\n/g, " | "));
   const lay = await page.evaluate(() => {
     const r = (s) => document.querySelector(s)?.getBoundingClientRect();
     const [lead, map, pie, cats] = [r(".gsnap__lead"), r(".gmap"), r(".pie"), r(".catcards")];
@@ -115,7 +115,7 @@ const frontTitle = (page) => page.locator('#growth-stories .scard[data-front="tr
   await page.locator('#growth-snapshot path.gregion[aria-label^="القصيم"]').hover();
   await page.waitForTimeout(400);
   const tip = await page.locator(".ctip-float").innerText();
-  check("التمرير على منطقة يعرض الاسم والعدد والنسبة", tip.includes("القصيم") && tip.includes("+19.9%") && tip.includes("837") && tip.includes("139"), tip.replace(/\n/g, " | "));
+  check("التمرير على منطقة يعرض الاسم والعدد والنسبة", tip.includes("القصيم") && tip.includes("+20.3%") && tip.includes("840") && tip.includes("142"), tip.replace(/\n/g, " | "));
   const align = await page.locator(".ctip-float .ctip__box").evaluate((el) => getComputedStyle(el).textAlign);
   check("نص التلميح محاذى لليمين", align === "right", align);
   {
@@ -141,7 +141,7 @@ const frontTitle = (page) => page.locator('#growth-stories .scard[data-front="tr
   await page.keyboard.press("Enter");
   await page.waitForTimeout(300);
   const tip2 = await page.locator(".ctip-float").innerText();
-  check("اختيار منطقة بلوحة المفاتيح", tip2.includes("حائل") && tip2.includes("+8%"), tip2.replace(/\n/g, " | "));
+  check("اختيار منطقة بلوحة المفاتيح", tip2.includes("حائل") && tip2.includes("+8.2%"), tip2.replace(/\n/g, " | "));
   check("حُذفت الخطوط والدوائر الزخرفية", (await page.locator(".brand-lines, .hub__links, .audience__shape, .cover__stats, .cover__eyebrow").count()) === 0);
   check("لا نصوص مؤقتة أو تجريبية", !(await page.locator("body").innerText()).match(/مؤقت|بانتظار|توضيحي|مكان صورة|مكان فيديو/));
 
@@ -149,20 +149,20 @@ const frontTitle = (page) => page.locator('#growth-stories .scard[data-front="tr
   await scrollTo(page, ".gsnap__pair");
   await page.waitForTimeout(800);
   const totals = await page.locator("#growth-snapshot .pie__total").allInnerTexts();
-  check("المجموع في الدائرة وأربعة أنواع بلا شارة النمو", totals.join(",") === "8,461" && (await page.locator("#growth-snapshot .pie__growth").count()) === 0 && (await page.locator("#growth-snapshot .pie__key").count()) === 4 && !(await page.locator("#growth-snapshot .pie__legend").innerText()).match(/\d/), totals.join(","));
+  check("المجموع في الدائرة وأربعة أنواع بلا شارة النمو", totals.join(",") === "8,474" && (await page.locator("#growth-snapshot .pie__growth").count()) === 0 && (await page.locator("#growth-snapshot .pie__key").count()) === 4 && !(await page.locator("#growth-snapshot .pie__legend").innerText()).match(/\d/), totals.join(","));
   await page.locator("#growth-snapshot .pie__key").nth(1).hover();
   await page.waitForTimeout(300);
   check("المرور على نوع يبرزه في الدائرة", (await page.locator("#growth-snapshot .pie__key.is-dim").count()) === 3);
   await page.locator("#growth-snapshot .pie__seg").nth(0).hover({ position: { x: 3, y: 3 }, force: true }).catch(() => {});
   const segLabels = await page.locator("#growth-snapshot .pie__seg-label").allTextContents();
-  check("أعداد 2026 على الشرائح، ولا جدول", segLabels.join(",") === "6,446,1,288,699,28" && (await page.locator("#growth-snapshot .pie__table").count()) === 0, segLabels.join(","));
+  check("أعداد 2026 على الشرائح، ولا جدول", segLabels.join(",") === "6,449,1,297,700,28" && (await page.locator("#growth-snapshot .pie__table").count()) === 0, segLabels.join(","));
   await page.mouse.move(5, 5);
   check("حُذفت شارة 2026 من الدائرة", (await page.locator("#growth-snapshot .pie__year").count()) === 0);
   const firstCard = await page.locator("#growth-snapshot .catcard").first().innerText();
-  check("بطاقات التصنيفات: الاسم وعدد كل السنوات وأيقونة", (await page.locator("#growth-snapshot .catcard").count()) === 11 && firstCard.includes("الخدمات الاجتماعية") && firstCard.includes("1,860") && (await page.locator("#growth-snapshot .catcard.is-priority .catcard__flag").count()) === 4 && (await page.locator("#growth-snapshot .catcard__icon svg").count()) === 11 && (await page.locator("#growth-snapshot .catcards__extra").count()) === 0, firstCard.replace(/\n/g, " | "));
+  check("بطاقات التصنيفات: الاسم وعدد كل السنوات وأيقونة", (await page.locator("#growth-snapshot .catcard").count()) === 11 && firstCard.includes("الخدمات الاجتماعية") && firstCard.includes("1,873") && (await page.locator("#growth-snapshot .catcard.is-priority .catcard__flag").count()) === 4 && (await page.locator("#growth-snapshot .catcard__icon svg").count()) === 11 && (await page.locator("#growth-snapshot .catcards__extra").count()) === 0, firstCard.replace(/\n/g, " | "));
   check("لا «أخرى» ولا إجمالي في التصنيفات", (await page.locator("#growth-snapshot .catcards").getByText("أخرى").count()) === 0);
   const meta = await page.locator("#growth-snapshot .catcard").first().locator(".catcard__meta").innerText();
-  check("بطاقة التصنيف تعرض عدد 2026 ونسبة الزيادة دون تمرير", meta.includes("2026") && meta.includes("233") && meta.includes("14.3%"), meta.replace(/\n/g, " | "));
+  check("بطاقة التصنيف تعرض عدد 2026 ونسبة الزيادة دون تمرير", meta.includes("2026") && meta.includes("243") && meta.includes("14.9%"), meta.replace(/\n/g, " | "));
   await page.screenshot({ path: `${SHOTS}/d-06-pair.png` });
   await scrollTo(page, "#growth-indicators");
   await page.screenshot({ path: `${SHOTS}/d-07-indicators.png` });
@@ -264,11 +264,11 @@ const frontTitle = (page) => page.locator('#growth-stories .scard[data-front="tr
   await page.locator('#growth-snapshot path.gregion[aria-label^="الرياض"]').tap();
   await page.waitForTimeout(500);
   const tip = await page.locator(".ctip-float").innerText();
-  check("اللمس على منطقة في الجوال يعرض نسبتها", tip.includes("الرياض") && tip.includes("+18.6%"), tip.replace(/\n/g, " | "));
+  check("اللمس على منطقة في الجوال يعرض نسبتها", tip.includes("الرياض") && tip.includes("+19.3%"), tip.replace(/\n/g, " | "));
   await page.locator("#growth-snapshot .gmap__pick select").selectOption("SA-12");
   await page.waitForTimeout(500);
   const tip3 = await page.locator(".ctip-float").innerText();
-  check("اختيار المنطقة من القائمة في الجوال", tip3.includes("الجوف") && tip3.includes("+25.9%"), tip3.replace(/\n/g, " | "));
+  check("اختيار المنطقة من القائمة في الجوال", tip3.includes("الجوف") && tip3.includes("+27%"), tip3.replace(/\n/g, " | "));
   await scrollTo(page, ".pie");
   await page.waitForTimeout(800);
   await page.screenshot({ path: `${SHOTS}/m-04a-pie.png` });
@@ -320,7 +320,7 @@ const frontTitle = (page) => page.locator('#growth-stories .scard[data-front="tr
   await scrollTo(page, "#growth-snapshot");
   await page.waitForTimeout(200);
   const v = await page.locator("#growth-snapshot .gsnap__hero-value [aria-hidden]").textContent();
-  check("تقليل الحركة: الرقم الافتتاحي يظهر مباشرة بقيمته الحقيقية", v === "8,461", v ?? "");
+  check("تقليل الحركة: الرقم الافتتاحي يظهر مباشرة بقيمته الحقيقية", v === "8,474", v ?? "");
   await ctx.close();
 }
 
