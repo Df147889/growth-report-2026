@@ -1150,7 +1150,8 @@ export const summaryExtra = {
   items: [
     { id: "annual-report-approval", label: "اعتماد التقرير السنوي للمركز من مجلس الإدارة", value: 100, display: "100%", unit: "percent", target: { value: 100, display: "100%" }, reportedDeviation: "0.00%", period: { kind: "period", label: "2026" }, source: { slide: 0, note: "ملخص الملاحظات" } },
     { id: "talent-retention", label: "مؤشر الاحتفاظ بالكفاءات", value: 97, display: "97%", unit: "percent", target: { value: 85, display: "85%" }, reportedDeviation: "14.12%", period: { kind: "period", label: "2026" }, source: { slide: 0, note: "ملخص الملاحظات" } },
-    { id: "overtime-rationalization", label: "نسبة ترشيد نفقات خارج الدوام", value: 100, display: "100%", unit: "percent", target: { value: 100, display: "100%" }, reportedDeviation: "0.00%", period: { kind: "period", label: "2026" }, source: { slide: 0, note: "ملخص الملاحظات" } },
+    // «الأقل أفضل»: المنفق 4% من حد لا يتجاوز 100%، فالسهم سهم تجاوز المستهدف
+    { id: "overtime-rationalization", label: "نسبة ترشيد نفقات خارج الدوام", labelNote: "الأقل أفضل · المنفق من الميزانية المرصودة، والمستهدف ألا يتجاوز 100%", value: 4, display: "4%", unit: "percent", target: { value: 100, display: "≤ 100%" }, deviationDisplay: { text: "96.00%", dir: "up" }, period: { kind: "period", label: "2026" }, source: { slide: 0, note: "ملخص الملاحظات" } },
     { id: "risk-reviews", label: "نسبة عمليات المراقبة والمراجعة المنفذة على سجلات المخاطر", value: 100, display: "100%", unit: "percent", target: { value: 100, display: "100%" }, reportedDeviation: "0.00%", period: { kind: "period", label: "2026" }, source: { slide: 0, note: "ملخص الملاحظات" } },
     { id: "audit-closure", label: "نسبة ملاحظات المراجعة الداخلية التي تم إغلاقها", value: 100, display: "100%", unit: "percent", target: { value: 100, display: "100%" }, reportedDeviation: "0.00%", period: { kind: "period", label: "2026" }, source: { slide: 0, note: "ملخص الملاحظات" } },
   ] as Indicator[],
