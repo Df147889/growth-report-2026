@@ -330,8 +330,8 @@ const items: MediaItem[] = [
   },
   {
     id: "story-supervisory-enablement-satisfaction",
-    src: "/images/final/stories/supervisory-enablement-satisfaction.webp",
-    alt: "لقاء الإدارة العامة لتمكين الوحدات الإشرافية مع ممثلي الوحدات الإشرافية",
+    src: "/images/final/stories/supervisory-enablement-office.webp",
+    alt: "مكتب تواصل مجهز بالهواتف والسماعات",
     fit: "contain", // صورة من المستخدم: تُعرض كاملة دون قص
     ratio: "4 / 3",
     slot: "صورة منجز — تُعرض كاملة داخل الإطار",
