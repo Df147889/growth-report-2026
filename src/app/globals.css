@@ -5558,3 +5558,4 @@ html.pdf-flow .isum__pdf,html.pdf-flow .isum__mhead{visibility:hidden}
 .isum__total-n{font-size:var(--step-4)}
 .isum__status{margin-top:4px}
 @media (max-width:899px){.isum__pname{white-space:normal;line-height:1.3}}
+.isum__ptile{min-height:150px}

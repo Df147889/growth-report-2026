@@ -8,7 +8,7 @@ import { navItems } from "@/content/navigation";
 import { enablementPillar, growthPillar, meta, satisfactionPillar, summaryExtra } from "@/content/report";
 import type { Indicator } from "@/content/types";
 import { navIcons, SummaryTab } from "../chrome/SiteChrome";
-import { DiffLegend, difference, IndicatorCard } from "../pillar/IndicatorBoard";
+import { DiffLegend, IndicatorCard } from "../pillar/IndicatorBoard";
 import { SiteFooter } from "../sections/SiteFooter";
 import { IconArrowDown } from "../Icons";
 
@@ -21,7 +21,6 @@ const groups: { id: string; number: string; name: string; items: Indicator[] }[]
   { id: "corporate", number: "04", name: summaryExtra.title, items: summaryExtra.items },
 ];
 const all = groups.flatMap((g) => g.items);
-const count = (dir: "up" | "same" | "down") => all.filter((i) => difference(i)?.dir === dir).length;
 const coverSrc = getMedia("cover").src ?? "";
 
 /** تمييز العدد في العربية: مؤشر واحد، مؤشران، 3–10 مؤشرات، 11 فأكثر مؤشرًا. */
@@ -105,11 +104,6 @@ function SummaryNav() {
 
 export function IndicatorsSummary() {
   usePdfFlow();
-  const stats = [
-    { n: count("up"), label: "تجاوزت المستهدف" },
-    { n: count("same"), label: "حققت المستهدف" },
-    { n: count("down"), label: "لم تحقق المستهدف" },
-  ];
   return (
     <>
       <SummaryNav />
@@ -126,17 +120,10 @@ export function IndicatorsSummary() {
             </span>
           </a>
           <div className="isum__overview">
-            {/* الرقم الرئيسي: عدد المؤشرات، وتحته حالتها */}
+            {/* الرقم الرئيسي: عدد المؤشرات */}
             <div className="isum__total">
               <span className="isum__total-n num">{all.length}</span>
               <span className="isum__total-l">{countLabel(all.length)}</span>
-              <ul className="isum__status">
-                {stats.map((s) => (
-                  <li key={s.label}>
-                    <span className="num">{s.n}</span> {s.label}
-                  </li>
-                ))}
-              </ul>
             </div>
             <PillarCounts />
           </div>
