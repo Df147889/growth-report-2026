@@ -1071,19 +1071,19 @@ export const events = {
       id: "kashta",
       name: "كشتة قطاع النمو",
       text: "إقامة ملتقى شتوي لموظفي قطاع النمو، تخلله عدد من الأنشطة التفاعلية والترفيهية، بهدف تعزيز العلاقات المهنية والاجتماعية، وتنمية روح الفريق في بيئة غير رسمية.",
-      photos: ["/images/final/events/kashta-a.webp", "/images/final/events/kashta-b.webp"],
+      photos: ["/images/final/events/kashta-b.webp"], // الصورة الظاهرة في الشريحة
     },
     {
       id: "workshop",
       name: "ورشة أولويات قطاع النمو",
       text: "إقامة ورشة عمل بمقر جمعية تنامي، لمناقشة الأفكار والمقترحات التطويرية، وتبادل وجهات النظر، وتعزيز مشاركة الموظفين في تطوير أعمال القطاع",
-      photos: ["/images/final/events/workshop-c.webp", "/images/final/events/workshop-b.webp"],
+      photos: ["/images/final/events/workshop-b.webp"], // الصورة الظاهرة في الشريحة
     },
     {
       id: "bowling",
       name: "فعالية البولينج",
       text: "تنظيم فعالية رياضية وترفيهية بمركز كويز، لتعزيز روح المنافسة الإيجابية، وتشجيع التفاعل بين الموظفين، وترسيخ ثقافة العمل الجماعي.",
-      photos: ["/images/final/events/bowling-a.webp"], // الصورة الظاهرة في الشريحة
+      photos: ["/images/final/events/bowling-b.webp"], // الصورة الظاهرة في الشريحة
     },
     {
       id: "lunch",

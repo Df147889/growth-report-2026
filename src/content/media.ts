@@ -258,8 +258,8 @@ const items: MediaItem[] = [
   },
   {
     id: "story-enablers-page",
-    src: "/images/final/stories/enablers-page.webp",
-    alt: "بطاقات مقدمي الخدمات في صفحة خدمات ممكني القطاع",
+    src: "/images/final/stories/enablers-portal.webp",
+    alt: "صفحة خدمات ممكني القطاع غير الربحي في بوابة المركز",
     fit: "contain", // صورة المنجز من ملف «قصص النجاح وصورها»: تُعرض كاملة دون قص
     ratio: "4 / 3",
     slot: "صورة منجز — تُعرض كاملة داخل الإطار",
