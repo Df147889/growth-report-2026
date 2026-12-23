@@ -78,6 +78,8 @@ export interface Story {
   indexLabel?: string;
   /** إضافة صغيرة بجانب العنوان العريض (مثل «في الرياض»). */
   kickerSuffix?: string;
+  /** رقم كبير في سطر مستقل قبل العنوان (مثل «95%»). */
+  kickerLead?: string;
   title: string;
   whatWasDone: string;
   result: string;

@@ -5522,3 +5522,5 @@ html.pdf-flow .isum__pdf,html.pdf-flow .isum__mhead{visibility:hidden}
 .ssat .ssat__track{background:#fff}
 /* تجربة متميزة: اسم التصنيف في سطرين بدل قصّه (العمود أضيق وبلا سطر 2026) */
 #satisfaction-snapshot .gsnap__trio .catcards .catcard__name{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.35}
+/* رقم كبير في سطر مستقل أعلى عنوان القصة */
+.scard__kicker-lead{display:block;text-align:right;font-size:var(--step-5);line-height:1.1;margin-block-end:4px}
