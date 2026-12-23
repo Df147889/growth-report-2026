@@ -901,7 +901,7 @@ export const satisfactionPillar: Pillar = {
       {
         id: "beneficiary-satisfaction",
         // تعليق المراجعة: التسمية والمحقق 90.14%
-        label: "نسبة رضا المستفيدين من خدمات المنظمات غير الربحية (الإدارة العامة لتجربة المتعاملين)",
+        label: "نسبة رضا المستفيدين من خدمات المنظمات غير الربحية",
         value: 90.14,
         display: "90.14%",
         unit: "percent",
