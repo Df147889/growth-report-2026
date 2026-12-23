@@ -227,6 +227,7 @@ export function StoryCardBody({ s, priority = false }: { s: Card; priority?: boo
       {/* المنجز: ما الذي تم والنتيجة في نص واحد، والنتيجة بارزة */}
       <div className="scard__block scard__block--impact">
         <h4 className="scard__h">المنجز</h4>
+        {s.whatWasDone || s.result ? (
         <p className="scard__p">
           {s.whatWasDone ? <>{s.whatWasDone} </> : null}
           {s.emphasis && s.result.includes(s.emphasis) ? (
@@ -236,12 +237,13 @@ export function StoryCardBody({ s, priority = false }: { s: Card; priority?: boo
               <strong className="scard__impact">{s.emphasis}</strong>
               {s.result.slice(s.result.indexOf(s.emphasis) + s.emphasis.length)}
             </>
-          ) : (
+          ) : s.result ? (
             <strong className="scard__impact">{s.result}</strong>
-          )}
+          ) : null}
         </p>
+        ) : null}
         {s.list?.length ? (
-          <ul className="scard__list">
+          <ul className={`scard__list ${s.list.length >= 6 ? "scard__list--cols" : ""}`}>
             {s.list.map((x) => (
               <li key={x}>{x}</li>
             ))}

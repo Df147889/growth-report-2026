@@ -192,11 +192,11 @@ const frontTitle = (page) => page.locator('#growth-stories .scard[data-front="tr
   const total = (await page.locator("#growth-stories .stories__counter").innerText()).split("/")[1].trim();
   for (let k = 0; k < Number(total) - 1; k++) { await page.locator("#growth-stories").getByRole("button", { name: "القصة التالية" }).click(); await page.waitForTimeout(450); }
   const last = await page.locator('#growth-stories .scard[data-front="true"]').innerText();
-  check("منجزات الركيزة بالترتيب المعتمد", total === "08" && last.includes("تأسيس 12 جمعية شبابية") && (await page.locator("#growth-achievements").count()) === 0, total);
+  check("منجزات الركيزة بالترتيب المعتمد", total === "09" && last.includes("تأسيس 12 جمعية شبابية") && (await page.locator("#growth-achievements").count()) === 0, total);
   await page.screenshot({ path: `${SHOTS}/d-10-achievement-card.png` });
 
   // الركيزتان الثانية والثالثة: المؤشرات وقصص النجاح بطريقة الركيزة الأولى، بلا «مشهد عام» حتى تصل بياناته
-  for (const [id, kpis, cards, lastTitle, subs] of [["enablement", 3, "13", "310 معاملات واردة من الديوان الملكي", 3], ["satisfaction", 6, "06", "78.57% معدل قبول الطلبات", 3]]) {
+  for (const [id, kpis, cards, lastTitle, subs] of [["enablement", 5, "09", "3 مؤشرات تجاوزت مستهدفات مركز أداء", 3], ["satisfaction", 6, "07", "78.57% معدل قبول الطلبات", 3]]) {
     await page.locator(`.rail a[href="#${id}"]`).click();
     await page.waitForTimeout(1600);
     const top = await page.evaluate((i) => document.getElementById(i).getBoundingClientRect().top, id);

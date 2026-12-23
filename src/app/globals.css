@@ -5257,3 +5257,112 @@ html.pdf-flow .site-footer__pdf{visibility:hidden}
 .gsnap__sup .sup__count.is-none{font-size:.78rem}
 .gsnap__sup .sup>.hint-note{margin:0}
 @media (max-width:699px){.gsnap__sup .sup{grid-template-columns:minmax(0,1fr);row-gap:8px}}
+
+/* ───────────── الفعاليات ───────────── */
+.events__layout {
+  display: grid;
+  gap: var(--s-6);
+}
+.events__tabs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s-2);
+  align-content: start;
+}
+.events__tab {
+  width: 100%;
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-3);
+  text-align: start;
+  padding: var(--s-4);
+  border: 0;
+  border-radius: var(--r-m);
+  background: var(--surface);
+  color: var(--ink-soft);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.24s, color 0.24s;
+}
+.events__tab:hover {
+  color: var(--navy);
+}
+.events__tab[aria-selected="true"] {
+  background: var(--navy);
+  color: #fff;
+}
+.events__tab-num {
+  color: var(--blue);
+}
+.events__tab[aria-selected="true"] .events__tab-num {
+  color: var(--blue-50);
+}
+.events__panels {
+  display: grid;
+  gap: var(--s-7);
+}
+.events__panel {
+  display: grid;
+  gap: var(--s-4);
+}
+.events__name {
+  margin: 0 0 var(--s-2);
+  font-size: 1.5rem;
+  color: var(--navy);
+}
+.events__desc {
+  margin: 0;
+  color: var(--ink-soft);
+  line-height: 1.8;
+}
+.events__photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-4);
+}
+.events__photos img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  border-radius: var(--r-l);
+  display: block;
+}
+@media (max-width: 699px) {
+  .events__tabs {
+    grid-auto-flow: column;
+    grid-auto-columns: max-content;
+    overflow-x: auto;
+    padding-bottom: var(--s-2);
+  }
+  .events__photos img {
+    height: 180px;
+  }
+}
+@media (min-width: 1000px) {
+  .events__layout {
+    grid-template-columns: minmax(0, 0.42fr) minmax(0, 1.58fr);
+    gap: var(--s-7);
+  }
+}
+@media (min-width:1100px) and (min-height:620px){
+  .events__photos img {
+    height: calc(42*var(--vh,1vh));
+  }
+}
+html.pdf-flow .events__layout {
+  grid-template-columns: 1fr;
+}
+/* قائمة طويلة (6 عناصر فأكثر) في عمودين على الشاشات العريضة حتى تبقى البطاقة بارتفاعها */
+@media (min-width: 700px) {
+  .scard__list--cols {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 2em;
+  }
+}
+/* الفعاليات: مسافة علوية أقل في وضع الشرائح حتى يظهر القسم كاملًا */
+@media (min-width:1100px) and (min-height:620px){
+  .events.scene { padding-block: 40px; }
+}

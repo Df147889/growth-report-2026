@@ -217,6 +217,14 @@ const items: MediaItem[] = [
     slot: "صورة منجز — تُعرض كاملة داخل الإطار",
   },
   {
+    id: "story-villages-rajhi",
+    src: "/images/final/stories/villages-rajhi.webp",
+    alt: "اجتماع مبادرة القرى التنموية مع مؤسسة سليمان الراجحي الخيرية",
+    fit: "contain", // صورة المنجز من البوربوينت (شريحة 33)
+    ratio: "4 / 3",
+    slot: "صورة منجز — تُعرض كاملة داخل الإطار",
+  },
+  {
     id: "story-supervisory-unit",
     src: "/images/final/stories/supervisory-unit.webp",
     alt: "شعار رئاسة الشؤون الدينية بالمسجد الحرام والمسجد النبوي",

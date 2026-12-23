@@ -42,4 +42,5 @@ export const navItems: NavItem[] = [
       { id: "satisfaction-stories", label: "قصص النجاح", icon: "book" },
     ],
   },
+  { id: "events", label: "الفعاليات", icon: "star" },
 ];
