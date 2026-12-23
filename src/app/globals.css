@@ -5489,3 +5489,18 @@ html.pdf-flow .isum__pdf,html.pdf-flow .isum__mhead{visibility:hidden}
   .rail__summary{height:36px;padding-inline:10px 12px;gap:6px;font-size:.8rem}
 }
 .isum__stats .isum__stat-n{justify-self:start;text-align:right}
+
+/* رضا المتعاملين عن خدمات المركز: الإجمالي ثم عمود لكل خدمة */
+.ssat{display:grid;gap:var(--s-3)}
+.ssat__hero{display:flex;align-items:baseline;gap:10px;margin:0}
+.ssat__hero .gsnap__hero-value{font-size:var(--step-4);color:var(--navy)}
+.ssat__hero .gsnap__hero-label{margin:0;white-space:nowrap;font-size:var(--step--1);font-weight:700;color:var(--navy)}
+.ssat__list{list-style:none;margin:0;padding:0;display:grid;gap:10px;align-content:space-evenly}
+.ssat__row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;align-items:baseline}
+.ssat__name{font-size:.8rem;font-weight:700;line-height:1.4;color:var(--navy)}
+.ssat__val{font-size:.84rem;font-weight:700;color:var(--blue)}
+.ssat__track{grid-column:1 / -1;display:block;height:8px;border-radius:999px;background:#E4EEF6;overflow:hidden}
+.ssat__bar{display:block;height:100%;border-radius:inherit;background:var(--blue)}
+@media (min-width:1000px){
+  .gsnap__trio .ssat{grid-template-rows:auto auto 1fr}
+}

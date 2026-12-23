@@ -223,6 +223,14 @@ export interface QuarterTrend {
   yMax: number;
 }
 
+/** نسب الرضا حسب الخدمة: إجمالي كبير ثم عمود أفقي لكل خدمة */
+export interface ServiceSatisfaction {
+  title: string;
+  description?: string;
+  total: { value: number; display: string; label: string };
+  items: { name: string; value: number; display: string }[];
+}
+
 export interface PillarSnapshot {
   /** اسم القسم في الفهرس الجانبي فقط. */
   kicker: string;
@@ -234,6 +242,8 @@ export interface PillarSnapshot {
   supervisors?: { title: string; source?: string; items: { name: string; logo: string; count?: string }[] };
   /** يحل محل «التوزيع حسب نوع المنظمة» في البطاقة الوسطى */
   trend?: QuarterTrend;
+  /** رضا المتعاملين حسب الخدمة: البطاقة الأولى بدل التوزيع حسب النوع */
+  services?: ServiceSatisfaction;
   regionGrowth?: RegionGrowth;
   categories?: CategoryShares;
   map?: RegionDataset;

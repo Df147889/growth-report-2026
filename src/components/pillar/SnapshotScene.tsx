@@ -2,6 +2,7 @@ import type { Pillar } from "@/content/types";
 import { CategoryChart } from "../charts/CategoryChart";
 import { EntityTypeChart } from "../charts/EntityTypeChart";
 import { QuarterTrendChart } from "../charts/QuarterTrendChart";
+import { ServiceSatisfactionChart } from "../charts/ServiceSatisfactionChart";
 import { CountUp, Reveal } from "../motion";
 import { MapExplorer } from "./MapExplorer";
 import { SupervisorLogos } from "./SupervisorLogos";
@@ -44,11 +45,16 @@ export function SnapshotScene({ pillar, sectionId }: { pillar: Pillar; sectionId
           <div
             // محطة لسهم التنقل عندما يسبقها مربع الوحدات الإشرافية
             id={snapshot.supervisors ? `${sectionId}-more` : undefined}
-            className={`gsnap__pair gsnap__trio${snapshot.entityTypes || snapshot.trend ? "" : " gsnap__trio--duo"}`}
+            className={`gsnap__pair gsnap__trio${snapshot.entityTypes || snapshot.trend || snapshot.services ? "" : " gsnap__trio--duo"}`}
           >
             {snapshot.entityTypes ? (
               <Reveal className="gsnap__types">
                 <EntityTypeChart data={snapshot.entityTypes} id={`${sectionId}-types`} />
+              </Reveal>
+            ) : null}
+            {snapshot.services ? (
+              <Reveal className="gsnap__types">
+                <ServiceSatisfactionChart data={snapshot.services} id={`${sectionId}-services`} />
               </Reveal>
             ) : null}
             {snapshot.regionGrowth ? (
