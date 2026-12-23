@@ -5526,6 +5526,7 @@ html.pdf-flow .isum__pdf,html.pdf-flow .isum__mhead{visibility:hidden}
 .scard__kicker-lead{display:flex;align-items:baseline;gap:12px;font-size:var(--step-5);line-height:1.1;margin-block-end:4px}
 .scard__kicker-lead .num{direction:ltr}
 .scard__kicker-unit{font-size:var(--step-2)}
+.scard__kicker-lead--text{display:block;font-size:var(--step-4);line-height:1.25;margin-block-end:2px}
 /* مربع الوحدات الإشرافية بنفس خلفية بطاقة رضا المتعاملين، والشعارات على مربعات بيضاء */
 .gcard.sup{background:#E4EEF6}
 .gcard.sup .sup__item{background:#fff}

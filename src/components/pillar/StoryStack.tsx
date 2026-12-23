@@ -154,7 +154,7 @@ export function StoryStack({
               <li key={s.id}>
                 <button type="button" aria-current={i === index} onClick={() => go(i)}>
                   <span className="stories__idx num">{String(i + 1).padStart(2, "0")}</span>
-                  <span className="stories__idx-title">{s.indexLabel ?? s.kicker}</span>
+                  <span className="stories__idx-title">{s.indexLabel ?? [s.kickerLead, s.kickerLeadUnit, s.kicker].filter(Boolean).join(" ")}</span>
                   <span className="stories__idx-bar" aria-hidden="true" />
                 </button>
               </li>
@@ -224,8 +224,8 @@ export function StoryCardBody({ s, priority = false }: { s: Card; priority?: boo
       {/* العنوان الرئيسي وحده (هو نفسه في القائمة الجانبية)، دون عنوان فرعي */}
       <h3 className="scard__kicker">
         {s.kickerLead ? (
-          <span className="scard__kicker-lead">
-            <span className="num">{s.kickerLead}</span>
+          <span className={`scard__kicker-lead${/^[\d+]/.test(s.kickerLead) ? "" : " scard__kicker-lead--text"}`}>
+            {/^[\d+]/.test(s.kickerLead) ? <span className="num">{s.kickerLead}</span> : s.kickerLead}
             {s.kickerLeadUnit ? <span className="scard__kicker-unit">{s.kickerLeadUnit}</span> : null}
           </span>
         ) : null}
