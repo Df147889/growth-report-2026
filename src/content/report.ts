@@ -1041,7 +1041,7 @@ export const satisfactionPillar: Pillar = {
 
 /* ───────────── الفعاليات (البوربوينت: الشرائح 59–66) ───────────── */
 export const events = {
-  title: "الفعاليات",
+  title: "لحظات نتشاركها",
   items: [
     {
       id: "kashta",
