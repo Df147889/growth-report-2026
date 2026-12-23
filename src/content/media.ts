@@ -329,6 +329,14 @@ const items: MediaItem[] = [
     slot: "صورة منجز — تُعرض كاملة داخل الإطار",
   },
   {
+    id: "story-supervisory-enablement-satisfaction",
+    src: "/images/final/stories/supervisory-enablement-satisfaction.webp",
+    alt: "لقاء الإدارة العامة لتمكين الوحدات الإشرافية مع ممثلي الوحدات الإشرافية",
+    fit: "contain", // صورة من المستخدم: تُعرض كاملة دون قص
+    ratio: "4 / 3",
+    slot: "صورة منجز — تُعرض كاملة داخل الإطار",
+  },
+  {
     id: "story-first-contact",
     src: "/images/final/stories/first-contact-quarters.webp",
     alt: "نسبة الحل من أول تواصل خلال أرباع 2026",
