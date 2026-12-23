@@ -923,18 +923,6 @@ export const satisfactionPillar: Pillar = {
         source: { slide: 19 },
       },
       {
-        // مؤشر مضاف بطلب المستخدم
-        id: "supervisory-enablement-satisfaction",
-        label: "رضا الوحدات الإشرافية عن الإدارة العامة لتمكين الوحدات الإشرافية بقطاع النمو",
-        value: 95,
-        display: "95%",
-        unit: "percent",
-        target: { value: 80, display: "80%" },
-        reportedDeviation: "18.75%",
-        period: { kind: "period", label: "2026" },
-        source: { slide: 19 },
-      },
-      {
         id: "tickets-sla",
         label: "نسبة تذاكر الشكاوى والاستفسارات المغلقة ضمن اتفاقية مستوى الخدمة",
         value: 91,
@@ -1003,6 +991,18 @@ export const satisfactionPillar: Pillar = {
       media: "story-first-contact",
       // النص من ملف «قصص النجاح وصورها» شريحة 13
       source: { slide: 13, note: "قصص النجاح وصورها" },
+    },
+    {
+      // بطلب المستخدم: نُقل من المؤشرات إلى قصة نجاح بعد القصة 3 — مكان جاهز للنص والصورة والمساهمين
+      id: "supervisory-enablement-satisfaction-story",
+      kicker: "95% رضا الوحدات الإشرافية عن الإدارة العامة لتمكين الوحدات الإشرافية بقطاع النمو",
+      indexLabel: "95% رضا الوحدات الإشرافية عن الإدارة العامة لتمكين الوحدات الإشرافية",
+      title: "رضا الوحدات الإشرافية عن الإدارة العامة لتمكين الوحدات الإشرافية",
+      whatWasDone: "",
+      result: "",
+      contributors: [],
+      figure: "95%",
+      source: { slide: 19, note: "كان مؤشرًا في شريحة المؤشرات" },
     },
     {
       // ترتيب البوربوينت (شريحة 54): منجزا الإمارة والديوان الملكي في منجز واحد، ضمن تجربة متميزة
